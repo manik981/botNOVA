@@ -20,6 +20,9 @@ export interface IngestJobDeps {
   markProcessing: (documentId: string) => Promise<void>;
   downloadPdfBytes: (storagePath: string) => Promise<Uint8Array>;
   extractPages?: typeof extractPdfPages;
+  describePdfImages?: (
+    bytes: Uint8Array
+  ) => Promise<Array<{ index: number; description: string }>>;
   embedChunks: (contents: string[]) => Promise<{ embeddings: number[][]; model: string }>;
   insertChunks: (
     rows: Array<{
@@ -40,6 +43,7 @@ export interface IngestJobResult {
   pageCount?: number;
   tokenCount?: number;
   chunkCount?: number;
+  imageCount?: number;
   error?: string;
   statusCode: number;
 }
@@ -60,7 +64,25 @@ export async function runDocumentIngestion(
       input.maxPages || BOTNOVA_LIMITS.MAX_PAGES
     );
 
-    const { chunks, totalTokens } = chunkPages(pages);
+    // Best-effort vision descriptions for embedded PDF images & diagrams
+    let imageDescriptions: Array<{ index: number; description: string }> = [];
+    if (deps.describePdfImages) {
+      try {
+        imageDescriptions = await deps.describePdfImages(bytes);
+      } catch {
+        imageDescriptions = [];
+      }
+    }
+
+    const enrichedPages = [...pages];
+    for (const img of imageDescriptions) {
+      enrichedPages.push({
+        pageNumber: Math.max(1, pageCount),
+        text: `[Image / Diagram #${img.index}]\n${img.description}`,
+      });
+    }
+
+    const { chunks, totalTokens } = chunkPages(enrichedPages);
     if (chunks.length === 0 || totalTokens === 0) {
       throw new PdfValidationError(
         "No readable text chunks could be extracted from this PDF.",
@@ -107,6 +129,7 @@ export async function runDocumentIngestion(
       pageCount,
       tokenCount: totalTokens,
       chunkCount: chunks.length,
+      imageCount: imageDescriptions.length,
       statusCode: 200,
     };
   } catch (err) {

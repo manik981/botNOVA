@@ -7,6 +7,7 @@ import {
   formatVectorLiteral,
 } from "@/lib/embeddings/gemini";
 import { handleUnexpectedRouteError, jsonError } from "@/lib/http";
+import { extractAndDescribePdfImages } from "@/lib/pdf/images";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { ingestDocumentSchema } from "@/lib/validation/schemas";
@@ -109,6 +110,11 @@ export async function POST(request: NextRequest) {
           const arrayBuffer = await blob.arrayBuffer();
           return new Uint8Array(arrayBuffer);
         },
+        async describePdfImages(bytes) {
+          return extractAndDescribePdfImages(bytes, {
+            maxImages: BOTNOVA_LIMITS.MAX_PDF_IMAGES,
+          });
+        },
         async embedChunks(contents) {
           return embedTextsWithGemini(contents, {
             taskType: "RETRIEVAL_DOCUMENT",
@@ -169,6 +175,7 @@ export async function POST(request: NextRequest) {
       pageCount: result.pageCount,
       tokenCount: result.tokenCount,
       chunkCount: result.chunkCount,
+      imageCount: result.imageCount ?? 0,
     });
   } catch (err) {
     return handleUnexpectedRouteError(err);

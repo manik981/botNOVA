@@ -18,7 +18,7 @@ export default function GlobalErrorBoundary({
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-[var(--paper)] px-5 text-center">
       <BotNovaMark size={48} />
-      <h1 className="mt-5 font-[family-name:var(--font-newsreader)] text-2xl font-normal text-[var(--ink)]">
+      <h1 className="mt-5 text-2xl font-bold tracking-[-0.02em] text-[var(--ink)]">
         Something went wrong on this page.
       </h1>
       <p className="mt-2 max-w-md text-sm text-[var(--ink-muted)]">

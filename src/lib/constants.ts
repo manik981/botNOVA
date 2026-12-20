@@ -2,6 +2,8 @@ export const BOTNOVA_LIMITS = {
   MAX_FILE_BYTES: 10 * 1024 * 1024, // 10 MB (10,485,760 bytes)
   MAX_PAGES: 50,
   MAX_TOKENS_INGESTED: 100_000,
+  MAX_PDF_IMAGES: 6,
+  MIN_PDF_IMAGE_BYTES: 6 * 1024, // Skip tiny icons/bullets < 6 KB
   TRIAL_MSG_LIMIT: 100,
   TRIAL_TTL_HOURS: 72,
   CLEANUP_AFTER_HOURS: 48,
@@ -21,10 +23,10 @@ export const BOTNOVA_LIMITS = {
 } as const;
 
 export const PRIVACY_NOTICE =
-  "Free trial is for public brochures and FAQs only — do not upload confidential or sensitive internal documents.";
+  "Free trial is for public brochures and FAQs only — please do not upload private or confidential documents.";
 
 export const ABSTENTION_MESSAGE =
-  "Yeh information provided documents mein nahi mili. Apna email ya phone number chhodiye, team aapko reply kar degi.";
+  "I could not find this in the uploaded documents. Leave your email or phone number and the team will get back to you.";
 
 export const DEFAULT_WELCOME_MSG =
   "Hi! Ask me anything from the uploaded documents.";

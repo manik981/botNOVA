@@ -1,22 +1,21 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
-  --font-display: var(--font-newsreader), Georgia, Cambria, serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 :root {
-  --paper: #fafaf7;
+  --paper: #ffffff;
   --surface: #ffffff;
-  --surface-warm: #f3f1eb;
-  --line: #e4e1d8;
-  --line-strong: #cfcac0;
-  --ink: #121210;
-  --ink-muted: #5a574f;
-  --pine: #0f5c4d;
-  --pine-hover: #0b4a3e;
-  --pine-tint: #e8f3f0;
+  --surface-warm: #f4f6f6;
+  --line: #e2e6e6;
+  --line-strong: #cdd4d4;
+  --ink: #111516;
+  --ink-muted: #566060;
+  --pine: #2a6361;
+  --pine-hover: #1f4c4b;
+  --pine-tint: #eaf2f1;
   --amber-ink: #8a4b08;
   --amber-tint: #fbf2e1;
 }
@@ -36,7 +35,7 @@
 
   ::selection {
     background-color: var(--pine-tint);
-    color: var(--pine);
+    color: var(--ink);
   }
 }
 
@@ -54,10 +53,10 @@
   0%,
   100% {
     transform: scaleX(1);
-    opacity: 0.14;
+    opacity: 0.16;
   }
   50% {
-    transform: scaleX(0.86);
+    transform: scaleX(0.84);
     opacity: 0.08;
   }
 }
@@ -69,7 +68,7 @@
     transform: scaleY(1);
   }
   95% {
-    transform: scaleY(0.18);
+    transform: scaleY(0.15);
   }
 }
 

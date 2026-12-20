@@ -142,13 +142,13 @@ interface BotNovaLogoProps {
 
 export function BotNovaLogo({
   size = "md",
-  color = "#0F5C4D",
+  color = "#2A6361",
   showTagline = false,
   animated = false,
 }: BotNovaLogoProps) {
   const iconSize = size === "sm" ? 28 : size === "lg" ? 44 : 34;
   const textSize =
-    size === "sm" ? "text-[15px]" : size === "lg" ? "text-[23px]" : "text-[18px]";
+    size === "sm" ? "text-[15px]" : size === "lg" ? "text-[22px]" : "text-[18px]";
 
   return (
     <span className="inline-flex items-center gap-2.5 select-none">
@@ -160,13 +160,13 @@ export function BotNovaLogo({
       />
       <span className="flex flex-col leading-none">
         <span
-          className={`${textSize} font-semibold tracking-[-0.03em] text-[#121210]`}
+          className={`${textSize} font-bold tracking-[-0.03em] text-[#111516]`}
         >
           Bot<span style={{ color }}>Nova</span>
         </span>
         {showTagline && (
-          <span className="mt-1 font-mono text-[10px] uppercase tracking-[0.08em] text-[#66635A]">
-            Cited RAG Studio
+          <span className="mt-1 text-[11px] font-medium text-[#566060]">
+            PDF chat helper
           </span>
         )}
       </span>

@@ -195,8 +195,8 @@ export function LoginForm({ nextPath, setupWarning }: LoginFormProps) {
         </button>
       </form>
 
-      <p className="mt-5 text-center font-mono text-[11px] text-[var(--ink-muted)]">
-        Secured with Supabase Auth
+      <p className="mt-5 text-center text-xs text-[var(--ink-muted)]">
+        Sign in safely with your email and password.
       </p>
     </div>
   );

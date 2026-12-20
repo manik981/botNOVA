@@ -262,7 +262,7 @@ export function EmbedChatClient({
             <h1 className="truncate text-sm font-semibold leading-tight">
               {config.name}
             </h1>
-            <p className="text-[11px] text-white/85">Document-only assistant</p>
+            <p className="text-[11px] text-white/85">Replies from uploaded PDFs</p>
           </div>
         </div>
         <button
@@ -437,8 +437,8 @@ export function EmbedChatClient({
         </>
       )}
 
-      <footer className="shrink-0 border-t border-[var(--line)] bg-white px-3 py-1.5 text-center font-mono text-[10px] text-[var(--ink-muted)]">
-        Powered by <span className="font-semibold text-[var(--ink)]">BotNova</span> · Document-only answers
+      <footer className="shrink-0 border-t border-[var(--line)] bg-white px-3 py-1.5 text-center text-[10px] text-[var(--ink-muted)]">
+        Powered by <span className="font-semibold text-[var(--ink)]">BotNova</span> · Answers from PDFs only
       </footer>
     </div>
   );

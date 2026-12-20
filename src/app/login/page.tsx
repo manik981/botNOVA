@@ -22,7 +22,7 @@ export default async function LoginPage({
       <LoginForm nextPath={nextPath} setupWarning={setupWarning} />
       <Link
         href="/"
-        className="mt-6 font-mono text-xs text-[var(--ink-muted)] hover:text-[var(--ink)]"
+        className="mt-6 text-xs font-medium text-[var(--ink-muted)] hover:text-[var(--ink)]"
       >
         ← Back to BotNova
       </Link>

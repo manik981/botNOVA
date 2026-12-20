@@ -1,17 +1,11 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Newsreader } from "next/font/google";
+import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  variable: "--font-newsreader",
-  style: ["normal", "italic"],
+  variable: "--font-jakarta",
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -26,23 +20,23 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_APP_URL?.trim() || "https://bot-nova-ivory.vercel.app"
   ),
   title: {
-    default: "BotNova — Answers cited to your PDF. Nothing else.",
+    default: "BotNova — A chatbot that only uses your PDF",
     template: "%s · BotNova",
   },
   description:
-    "Turn any public brochure or FAQ PDF into a strict document-only support assistant with exact page citations, deterministic refusal with lead capture, and a one-line Shadow DOM embed.",
+    "Upload your brochure, FAQ, or price list. Customers get straight answers with page numbers. When something is missing, the bot asks for their email or phone instead of guessing.",
   openGraph: {
-    title: "BotNova — Answers cited to your PDF. Nothing else.",
+    title: "BotNova — A chatbot that only uses your PDF",
     description:
-      "Strict document-grounded AI assistants with page citations, lead capture on out-of-scope questions, and a 72-hour free trial.",
+      "Simple, accurate chat assistant built from your PDF. Free 72-hour trial, no card needed.",
     siteName: "BotNova",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "BotNova — Answers cited to your PDF. Nothing else.",
+    title: "BotNova — A chatbot that only uses your PDF",
     description:
-      "Upload a public PDF. Get cited answers, zero hallucinations, and a safe one-line embed script.",
+      "Upload a public PDF. Get clear answers with page numbers and paste one line of code on your website.",
   },
 };
 
@@ -52,10 +46,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} ${newsreader.variable} ${jetbrainsMono.variable}`}
-    >
+    <html lang="en" className={`${plusJakarta.variable} ${jetbrainsMono.variable}`}>
       <body className="min-h-screen bg-[var(--paper)] font-sans text-[var(--ink)] antialiased">
         {children}
       </body>

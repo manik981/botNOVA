@@ -355,6 +355,7 @@ export function DashboardClient({
         ok?: boolean;
         pageCount?: number;
         tokenCount?: number;
+        imageCount?: number;
         error?: string;
       };
 
@@ -366,7 +367,11 @@ export function DashboardClient({
       }
 
       setSuccessBanner(
-        `Indexed "${file.name}" (${ingestJson.pageCount ?? 0} pages, ~${(ingestJson.tokenCount ?? 0).toLocaleString()} tokens).`
+        `Added "${file.name}" (${ingestJson.pageCount ?? 0} pages${
+          ingestJson.imageCount && ingestJson.imageCount > 0
+            ? `, ${ingestJson.imageCount} image${ingestJson.imageCount === 1 ? "" : "s"} read`
+            : ""
+        }).`
       );
     } catch {
       setErrorBanner("Network error during upload or ingestion.");
@@ -495,7 +500,7 @@ export function DashboardClient({
     { id: "leads", label: `Leads (${leads.length})`, icon: Users },
     {
       id: "unanswered",
-      label: `Unanswered (${unansweredLogs.length})`,
+      label: `Missed (${unansweredLogs.length})`,
       icon: HelpCircle,
     },
   ];
@@ -783,8 +788,8 @@ export function DashboardClient({
                     Upload a public PDF brochure or FAQ
                   </h2>
                   <p className="mt-1 text-xs text-slate-500">
-                    Direct signed upload to private Storage · Max 10 MB · Max 50
-                    pages · Max 100,000 tokens per bot
+                    Max 10 MB · Max 50 pages · Reads text, tables &amp; embedded
+                    JPEG images/diagrams
                   </p>
                   <label className="mt-4 inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[var(--pine)] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[var(--pine-hover)]">
                     {uploading ? (
@@ -1015,7 +1020,7 @@ export function DashboardClient({
                       htmlFor="domain-input"
                       className="mb-1 block text-xs font-medium text-slate-700"
                     >
-                      Your Website (Smart Allowlist)
+                      Allowed Websites
                     </label>
                     <div className="flex gap-2">
                       <input
@@ -1133,7 +1138,7 @@ export function DashboardClient({
 
                   <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
                     <div className="border-b border-slate-200 bg-slate-50 px-4 py-2 text-xs font-semibold text-slate-600">
-                      Live Same-Origin Preview
+                      Live Preview
                     </div>
                     <div className="h-[460px]">
                       <iframe
@@ -1211,16 +1216,16 @@ export function DashboardClient({
               <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
                 <div className="border-b border-slate-200 px-5 py-3.5">
                   <h2 className="text-sm font-semibold text-slate-900">
-                    Unanswered Questions ({unansweredLogs.length})
+                    Missed Questions ({unansweredLogs.length})
                   </h2>
                   <p className="mt-0.5 text-xs text-slate-500">
-                    Review missed questions and similarity scores to improve your
-                    PDFs or calibrate MIN_SIMILARITY_THRESHOLD.
+                    Questions the bot could not answer from your PDF. Add these
+                    details to your file so it can reply next time.
                   </p>
                 </div>
                 {unansweredLogs.length === 0 ? (
                   <div className="p-8 text-center text-sm text-slate-500">
-                    No unanswered queries logged yet.
+                    No missed questions yet.
                   </div>
                 ) : (
                   <div className="overflow-x-auto">
