@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   buildFrameAncestorsCsp,
   checkRequestOrigin,
+  expandSmartDomainInput,
   normalizeAllowedOrigin,
   validateAllowedDomainsStrict,
 } from "@/lib/security/domains";
@@ -32,8 +33,30 @@ describe("Gate 3: Domain Allowlist, CSP & HMAC Session Tokens", () => {
       "https://*.bad.com",
       "ftp://nope.com",
     ]);
-    expect(checked.valid).toEqual(["https://valid.com"]);
+    expect(checked.valid).toEqual(["https://valid.com", "https://www.valid.com"]);
     expect(checked.invalid).toEqual(["https://*.bad.com", "ftp://nope.com"]);
+  });
+
+  it("auto-expands bare and www apex domains into both origins (including multi-part ccTLDs)", () => {
+    expect(expandSmartDomainInput("myclinic.com")).toEqual([
+      "https://myclinic.com",
+      "https://www.myclinic.com",
+    ]);
+    expect(expandSmartDomainInput("www.myclinic.com/about")).toEqual([
+      "https://myclinic.com",
+      "https://www.myclinic.com",
+    ]);
+    expect(expandSmartDomainInput("myclinic.co.in")).toEqual([
+      "https://myclinic.co.in",
+      "https://www.myclinic.co.in",
+    ]);
+    expect(expandSmartDomainInput("shop.myclinic.com")).toEqual([
+      "https://shop.myclinic.com",
+    ]);
+    expect(expandSmartDomainInput("http://localhost:3000")).toEqual([
+      "http://localhost:3000",
+    ]);
+    expect(expandSmartDomainInput("*.myclinic.com")).toEqual([]);
   });
 
   it("emits frame-ancestors 'self' only when allowed_domains is empty", () => {

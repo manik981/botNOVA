@@ -59,6 +59,73 @@ export function normalizeAllowedDomainsList(domains: readonly string[]): string[
   return Array.from(unique);
 }
 
+const MULTI_PART_PUBLIC_SUFFIXES = new Set([
+  "co.in",
+  "net.in",
+  "org.in",
+  "ac.in",
+  "gov.in",
+  "co.uk",
+  "org.uk",
+  "gov.uk",
+  "com.au",
+  "co.nz",
+  "co.jp",
+  "com.br",
+]);
+
+function isApexDomain(hostname: string): boolean {
+  const parts = hostname.toLowerCase().split(".").filter(Boolean);
+  if (parts.length < 2) return false;
+  if (parts.length === 2) return true;
+  if (parts.length === 3) {
+    const suffix = `${parts[1]}.${parts[2]}`;
+    return MULTI_PART_PUBLIC_SUFFIXES.has(suffix);
+  }
+  return false;
+}
+
+/**
+ * Smart domain expander for non-technical owners:
+ * - "myclinic.com" -> ["https://myclinic.com", "https://www.myclinic.com"]
+ * - "www.myclinic.com" -> ["https://myclinic.com", "https://www.myclinic.com"]
+ * - "https://myclinic.co.in/contact" -> ["https://myclinic.co.in", "https://www.myclinic.co.in"]
+ * - "shop.myclinic.com" -> ["https://shop.myclinic.com"]
+ * - "http://localhost:3000" -> ["http://localhost:3000"]
+ */
+export function expandSmartDomainInput(raw: string): string[] {
+  const normalized = normalizeAllowedOrigin(raw);
+  if (!normalized) return [];
+
+  let parsed: URL;
+  try {
+    parsed = new URL(normalized);
+  } catch {
+    return [];
+  }
+
+  const host = parsed.hostname.toLowerCase();
+  const isLocal = host === "localhost" || host === "127.0.0.1";
+  const isIpv4 = /^\d{1,3}(?:\.\d{1,3}){3}$/.test(host);
+  if (isLocal || isIpv4 || parsed.port) {
+    return [normalized];
+  }
+
+  // Only auto-expand HTTPS apex/www pairs (bare hostnames default to https:// in normalizeAllowedOrigin)
+  if (parsed.protocol === "https:") {
+    if (host.startsWith("www.")) {
+      const bare = host.slice(4);
+      if (isApexDomain(bare)) {
+        return [`https://${bare}`, `https://www.${bare}`];
+      }
+    } else if (isApexDomain(host)) {
+      return [`https://${host}`, `https://www.${host}`];
+    }
+  }
+
+  return [normalized];
+}
+
 export function validateAllowedDomainsStrict(domains: readonly string[]): {
   valid: string[];
   invalid: string[];
@@ -69,11 +136,13 @@ export function validateAllowedDomainsStrict(domains: readonly string[]): {
   for (const raw of domains) {
     const trimmed = raw.trim();
     if (!trimmed) continue;
-    const normalized = normalizeAllowedOrigin(trimmed);
-    if (!normalized) {
+    const expanded = expandSmartDomainInput(trimmed);
+    if (expanded.length === 0) {
       invalid.push(trimmed);
     } else {
-      validSet.add(normalized);
+      for (const origin of expanded) {
+        validSet.add(origin);
+      }
     }
   }
 

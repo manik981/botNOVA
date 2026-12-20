@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { LlmError } from "@/lib/llm/chat";
+import { generateGroundedAnswer, LlmError } from "@/lib/llm/chat";
 import { runChatPipeline } from "@/lib/rag/pipeline";
 
 const passingChunk = {
@@ -131,5 +131,40 @@ describe("Gate 4: Quota & 72-Hour Expiry Cutoff", () => {
     expect(consumeMessage).toHaveBeenCalledOnce();
     expect(refundMessage).toHaveBeenCalledOnce();
     expect(refundMessage).toHaveBeenCalledWith("bot-1");
+  });
+
+  it("disables reasoning tokens by default and retries without reasoning field on strict 400", async () => {
+    const sentBodies: Array<Record<string, unknown>> = [];
+    const fetchMock = vi.fn(async (_url: string | URL | Request, init?: RequestInit) => {
+      const parsed = JSON.parse(String(init?.body ?? "{}")) as Record<string, unknown>;
+      sentBodies.push(parsed);
+      if (sentBodies.length === 1) {
+        return new Response(
+          JSON.stringify({ error: { message: "Unknown field: reasoning" } }),
+          { status: 400, headers: { "Content-Type": "application/json" } }
+        );
+      }
+      return new Response(
+        JSON.stringify({
+          choices: [{ message: { content: "Support is Mon-Sat 9am to 6pm [faq.pdf · Page 2]." } }],
+        }),
+        { status: 200, headers: { "Content-Type": "application/json" } }
+      );
+    });
+
+    const answer = await generateGroundedAnswer({
+      question: "Support hours?",
+      history: [],
+      chunks: [passingChunk],
+      apiKey: "test-key",
+      baseUrl: "https://example.com/v1",
+      model: "test-model",
+      fetchImpl: fetchMock as unknown as typeof fetch,
+    });
+
+    expect(sentBodies).toHaveLength(2);
+    expect(sentBodies[0]?.reasoning).toEqual({ enabled: false });
+    expect(sentBodies[1]?.reasoning).toBeUndefined();
+    expect(answer).toContain("Support is Mon-Sat");
   });
 });

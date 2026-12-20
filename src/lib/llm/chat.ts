@@ -76,22 +76,38 @@ export async function generateGroundedAnswer(
     { role: "user", content: options.question },
   ];
 
-  let response: Response;
-  try {
-    response = await fetchImpl(`${config.baseUrl}/chat/completions`, {
+  async function postCompletion(includeReasoningDisable: boolean): Promise<Response> {
+    const payload: Record<string, unknown> = {
+      model: config.model,
+      messages,
+      temperature: 0.1,
+      max_tokens: 1024,
+    };
+    if (includeReasoningDisable) {
+      payload.reasoning = { enabled: false };
+    }
+    return fetchImpl(`${config.baseUrl}/chat/completions`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${config.apiKey}`,
       },
-      body: JSON.stringify({
-        model: config.model,
-        messages,
-        temperature: 0.1,
-        max_tokens: 512,
-      }),
+      body: JSON.stringify(payload),
       signal: AbortSignal.timeout(timeoutMs),
     });
+  }
+
+  let response: Response;
+  try {
+    response = await postCompletion(true);
+
+    // If a strict OpenAI-compatible provider rejects the `reasoning` field, retry once without it.
+    if (response.status === 400) {
+      const errBody = await response.clone().text().catch(() => "");
+      if (/reasoning|unknown field|unrecognized|extra_forbidden/i.test(errBody)) {
+        response = await postCompletion(false);
+      }
+    }
   } catch (err) {
     if (err instanceof Error && (err.name === "TimeoutError" || err.name === "AbortError")) {
       throw new LlmError("Chat provider request timed out.", "timeout");

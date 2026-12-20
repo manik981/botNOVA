@@ -1,0 +1,258 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import QRCode from "qrcode";
+import {
+  Check,
+  ChevronDown,
+  Copy,
+  Download,
+  Mail,
+  MessageCircle,
+} from "lucide-react";
+
+interface EmbedShareToolsProps {
+  botName: string;
+  publicBotId: string;
+  embedSnippet: string;
+  standaloneUrl: string;
+}
+
+type PlatformId = "wordpress" | "wix" | "shopify" | "custom";
+
+const PLATFORM_GUIDES: Record<
+  PlatformId,
+  { label: string; steps: [string, string, string] }
+> = {
+  wordpress: {
+    label: "WordPress",
+    steps: [
+      "Install the free 'WPCode' plugin (or open Theme File Editor → footer.php).",
+      "Paste the 1-line BotNova script inside the Footer Scripts box.",
+      "Click Save / Activate — the floating bot appears on every page.",
+    ],
+  },
+  wix: {
+    label: "Wix",
+    steps: [
+      "Open Wix Dashboard → Settings → Custom Code.",
+      "Click '+ Add Custom Code', paste the 1-line script, and choose 'Body - end'.",
+      "Select 'All pages' and click Apply.",
+    ],
+  },
+  shopify: {
+    label: "Shopify",
+    steps: [
+      "Go to Online Store → Themes → Edit code.",
+      "Open layout/theme.liquid and scroll right above the closing </body> tag.",
+      "Paste the 1-line BotNova script and click Save.",
+    ],
+  },
+  custom: {
+    label: "Custom",
+    steps: [
+      "Open your site's shared HTML template or layout file.",
+      "Paste the 1-line BotNova script right before the closing </body> tag.",
+      "Deploy your site — styling updates from BotNova reflect automatically.",
+    ],
+  },
+};
+
+export function EmbedShareTools({
+  botName,
+  publicBotId,
+  embedSnippet,
+  standaloneUrl,
+}: EmbedShareToolsProps) {
+  const [qrDataUrl, setQrDataUrl] = useState<string | null>(null);
+  const [copiedDevMsg, setCopiedDevMsg] = useState(false);
+  const [platformOpen, setPlatformOpen] = useState(false);
+  const [platform, setPlatform] = useState<PlatformId>("wordpress");
+
+  const devMessage = [
+    `Hi! Please paste this 1-line BotNova script right before </body> on our website to install "${botName}":`,
+    "",
+    embedSnippet,
+    "",
+    `Hosted preview link: ${standaloneUrl}`,
+  ].join("\n");
+
+  const whatsappHref = `https://wa.me/?text=${encodeURIComponent(devMessage)}`;
+  const mailtoHref = `mailto:?subject=${encodeURIComponent(
+    `Install BotNova chat widget (${botName})`
+  )}&body=${encodeURIComponent(devMessage)}`;
+
+  useEffect(() => {
+    let active = true;
+    QRCode.toDataURL(standaloneUrl, {
+      width: 240,
+      margin: 1,
+      color: { dark: "#121210", light: "#FFFFFF" },
+    })
+      .then((url) => {
+        if (active) setQrDataUrl(url);
+      })
+      .catch(() => {
+        if (active) setQrDataUrl(null);
+      });
+    return () => {
+      active = false;
+    };
+  }, [standaloneUrl]);
+
+  async function handleCopyDevMessage() {
+    try {
+      await navigator.clipboard.writeText(devMessage);
+      setCopiedDevMsg(true);
+      setTimeout(() => setCopiedDevMsg(false), 1800);
+    } catch {
+      // Clipboard blocked silently
+    }
+  }
+
+  function handleDownloadQr() {
+    if (!qrDataUrl) return;
+    const link = document.createElement("a");
+    link.href = qrDataUrl;
+    link.download = `botnova-qr-${publicBotId}.png`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  }
+
+  const activeGuide = PLATFORM_GUIDES[platform];
+
+  return (
+    <div className="space-y-4">
+      {/* 1-Click Send to My Developer */}
+      <div className="rounded-xl border border-[var(--line)] bg-[var(--paper)] p-3.5">
+        <p className="text-xs font-semibold text-[var(--ink)]">
+          Send to My Developer (1-Click)
+        </p>
+        <p className="mt-0.5 text-[11px] text-[var(--ink-muted)]">
+          Forward the pre-written install message straight to your freelancer or
+          agency.
+        </p>
+        <div className="mt-2.5 flex flex-wrap gap-2">
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#0f5c4d] px-3 py-1.5 text-xs font-medium text-white transition hover:bg-[#0b4a3e]"
+          >
+            <MessageCircle className="h-3.5 w-3.5" />
+            WhatsApp
+          </a>
+          <a
+            href={mailtoHref}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--line-strong)] bg-white px-3 py-1.5 text-xs font-medium text-[var(--ink)] transition hover:bg-[var(--surface-warm)]"
+          >
+            <Mail className="h-3.5 w-3.5" />
+            Email
+          </a>
+          <button
+            type="button"
+            onClick={() => void handleCopyDevMessage()}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--line-strong)] bg-white px-3 py-1.5 text-xs font-medium text-[var(--ink)] transition hover:bg-[var(--surface-warm)]"
+          >
+            {copiedDevMsg ? (
+              <Check className="h-3.5 w-3.5 text-[var(--pine)]" />
+            ) : (
+              <Copy className="h-3.5 w-3.5" />
+            )}
+            {copiedDevMsg ? "Copied!" : "Copy message"}
+          </button>
+        </div>
+      </div>
+
+      {/* Instant Downloadable QR Code for Hosted Link */}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--line)] bg-white p-3.5">
+        <div className="flex items-center gap-3 min-w-0">
+          {qrDataUrl ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={qrDataUrl}
+              alt={`QR code for ${botName}`}
+              className="h-16 w-16 shrink-0 rounded-lg border border-[var(--line)] bg-white p-1"
+            />
+          ) : (
+            <div className="h-16 w-16 shrink-0 rounded-lg border border-[var(--line)] bg-[var(--surface-warm)]" />
+          )}
+          <div className="min-w-0">
+            <p className="text-xs font-semibold text-[var(--ink)]">
+              Hosted Chat QR Code
+            </p>
+            <p className="mt-0.5 truncate font-mono text-[11px] text-[var(--ink-muted)]">
+              {standaloneUrl}
+            </p>
+            <p className="mt-0.5 text-[11px] text-[var(--ink-muted)]">
+              Print on flyers, counters, or brochures.
+            </p>
+          </div>
+        </div>
+        <button
+          type="button"
+          disabled={!qrDataUrl}
+          onClick={handleDownloadQr}
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[var(--line-strong)] bg-white px-3 py-1.5 text-xs font-medium text-[var(--ink)] transition hover:bg-[var(--surface-warm)] disabled:opacity-50"
+        >
+          <Download className="h-3.5 w-3.5" />
+          Download QR
+        </button>
+      </div>
+
+      {/* Collapsible 3-line platform install guide */}
+      <div className="rounded-xl border border-[var(--line)] bg-white">
+        <button
+          type="button"
+          aria-expanded={platformOpen}
+          onClick={() => setPlatformOpen((prev) => !prev)}
+          className="flex w-full items-center justify-between px-3.5 py-2.5 text-left text-xs font-semibold text-[var(--ink)]"
+        >
+          <span>Install steps: WordPress · Wix · Shopify · Custom</span>
+          <ChevronDown
+            className={`h-4 w-4 text-[var(--ink-muted)] transition-transform ${
+              platformOpen ? "rotate-180" : ""
+            }`}
+          />
+        </button>
+
+        {platformOpen && (
+          <div className="border-t border-[var(--line)] p-3.5">
+            <div
+              role="tablist"
+              aria-label="Website platform"
+              className="mb-3 flex flex-wrap gap-1.5"
+            >
+              {(Object.keys(PLATFORM_GUIDES) as PlatformId[]).map((pid) => {
+                const selected = pid === platform;
+                return (
+                  <button
+                    key={pid}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    onClick={() => setPlatform(pid)}
+                    className={`rounded-md border px-2.5 py-1 text-xs font-medium transition ${
+                      selected
+                        ? "border-[var(--ink)] bg-[var(--ink)] text-white"
+                        : "border-[var(--line)] bg-[var(--paper)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                    }`}
+                  >
+                    {PLATFORM_GUIDES[pid].label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <ol className="list-decimal space-y-1.5 pl-4 text-xs leading-relaxed text-[var(--ink-muted)]">
+              {activeGuide.steps.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ol>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
