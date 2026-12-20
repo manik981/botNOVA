@@ -125,6 +125,19 @@ export async function extractPdfPages(
   } | null = null;
 
   try {
+    // Provide minimal no-op globals on serverless Node environments lacking
+    // optional @napi-rs/canvas (we only extract text, never render canvases).
+    const g = globalThis as Record<string, unknown>;
+    if (typeof g.DOMMatrix === "undefined") {
+      g.DOMMatrix = class DOMMatrix {};
+    }
+    if (typeof g.ImageData === "undefined") {
+      g.ImageData = class ImageData {};
+    }
+    if (typeof g.Path2D === "undefined") {
+      g.Path2D = class Path2D {};
+    }
+
     // Dynamic import of pdfjs-dist legacy build for clean Node.js / Vercel execution
     const pdfjs = (await import("pdfjs-dist/legacy/build/pdf.mjs")) as {
       getDocument: (src: Record<string, unknown>) => {
@@ -197,6 +210,10 @@ export async function extractPdfPages(
     if (err instanceof PdfValidationError) {
       throw err;
     }
+    console.error(
+      "[BotNova PDF Parse Error]",
+      err instanceof Error ? `${err.name}: ${err.message}` : "UnknownError"
+    );
     throw new PdfValidationError(
       "Could not parse the PDF file. Please verify it is not encrypted or corrupted.",
       "PARSE_FAILED"

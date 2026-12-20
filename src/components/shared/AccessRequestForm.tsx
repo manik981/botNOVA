@@ -83,14 +83,14 @@ export function AccessRequestForm({
           value={contact}
           onChange={(e) => setContact(e.target.value)}
           placeholder="you@company.com or +91 98..."
-          className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+          className="w-full rounded-lg border border-[var(--line-strong)] bg-white px-3 py-2 text-sm text-[var(--ink)] placeholder:text-[#8c897f] focus:border-[var(--pine)] focus:outline-none focus:ring-2 focus:ring-[var(--pine)]/15"
         />
       </div>
 
       <div>
         <label
           htmlFor={`access-note-${botId ?? "general"}`}
-          className="mb-1 block text-xs font-medium text-slate-700"
+          className="mb-1 block text-xs font-medium text-[#4a4841]"
         >
           Optional note (expected traffic / use case)
         </label>
@@ -101,7 +101,7 @@ export function AccessRequestForm({
           value={note}
           onChange={(e) => setNote(e.target.value)}
           placeholder="Tell us about your website or expected monthly messages..."
-          className="w-full resize-none rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+          className="w-full resize-none rounded-lg border border-[var(--line-strong)] bg-white px-3 py-2 text-sm text-[var(--ink)] placeholder:text-[#8c897f] focus:border-[var(--pine)] focus:outline-none focus:ring-2 focus:ring-[var(--pine)]/15"
         />
       </div>
 

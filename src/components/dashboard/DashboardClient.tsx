@@ -39,6 +39,7 @@ import type {
   UnansweredLogRow,
   WidgetPosition,
 } from "@/lib/supabase/types";
+import { BotNovaLogo } from "@/components/brand/BotNovaLogo";
 import { AccessRequestForm } from "@/components/shared/AccessRequestForm";
 
 type TabId = "overview" | "documents" | "customize" | "leads" | "unanswered";
@@ -106,7 +107,7 @@ export function DashboardClient({
 
   // Customize form state
   const [editName, setEditName] = useState(initialBot?.name ?? "");
-  const [editColor, setEditColor] = useState(initialBot?.primary_color ?? "#2563eb");
+  const [editColor, setEditColor] = useState(initialBot?.primary_color ?? "#0f5c4d");
   const [editWelcome, setEditWelcome] = useState(
     initialBot?.welcome_msg ?? DEFAULT_WELCOME_MSG
   );
@@ -477,19 +478,16 @@ export function DashboardClient({
   ];
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-[var(--paper)]">
       {/* Top Bar */}
-      <header className="sticky top-0 z-20 border-b border-slate-200 bg-white">
+      <header className="sticky top-0 z-20 border-b border-[var(--line)] bg-[var(--paper)]/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3">
-            <Link href="/" className="flex items-center gap-2 font-bold text-slate-900">
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-white">
-                <Bot className="h-5 w-5" />
-              </span>
-              <span className="text-lg tracking-tight">BotNova</span>
+            <Link href="/" className="shrink-0">
+              <BotNovaLogo size="md" />
             </Link>
             {bot && (
-              <span className="hidden rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-xs font-medium text-slate-600 sm:inline">
+              <span className="hidden rounded-md border border-[var(--line)] bg-white px-2.5 py-0.5 font-mono text-xs text-[var(--ink-muted)] sm:inline">
                 {bot.name}
               </span>
             )}
@@ -578,7 +576,7 @@ export function DashboardClient({
               <button
                 type="submit"
                 disabled={creatingBot}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-60"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--pine)] px-4 py-2.5 text-sm font-medium text-white hover:bg-[var(--pine-hover)] disabled:opacity-60"
               >
                 {creatingBot ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -656,10 +654,10 @@ export function DashboardClient({
                       <Clock className="h-3.5 w-3.5" />
                       72-Hour Trial Countdown
                     </div>
-                    <p className="mt-3 text-lg font-bold text-slate-900">
+                    <p className="mt-3 text-lg font-bold text-slate-900" suppressHydrationWarning>
                       {countdown?.label}
                     </p>
-                    <p className="mt-1 text-xs text-slate-500">
+                    <p className="mt-1 text-xs text-slate-500" suppressHydrationWarning>
                       Expires {new Date(bot.expires_at).toLocaleString()}
                     </p>
                   </div>
@@ -671,10 +669,10 @@ export function DashboardClient({
                         {bot.msg_used} / {bot.msg_limit}
                       </span>
                     </div>
-                    <div className="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
+                    <div className="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-[var(--surface-warm)]">
                       <div
                         className={`h-full rounded-full transition-all ${
-                          quotaExceeded ? "bg-amber-500" : "bg-blue-600"
+                          quotaExceeded ? "bg-amber-600" : "bg-[var(--pine)]"
                         }`}
                         style={{
                           width: `${Math.min(
@@ -686,7 +684,7 @@ export function DashboardClient({
                     </div>
                     <p className="mt-2 text-xs text-slate-500">
                       Ingested tokens: {totalTokensReady.toLocaleString()} /{" "}
-                      {bot.max_tokens_ingested.toLocaleString()}
+                      {Number(bot.max_tokens_ingested ?? 0).toLocaleString()}
                     </p>
                   </div>
                 </div>
@@ -721,7 +719,7 @@ export function DashboardClient({
                     <button
                       type="button"
                       onClick={() => setActiveTab("documents")}
-                      className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+                      className="inline-flex items-center gap-2 rounded-lg bg-[var(--pine)] px-4 py-2 text-sm font-medium text-white hover:bg-[var(--pine-hover)]"
                     >
                       <Upload className="h-4 w-4" />
                       Upload PDF
@@ -765,7 +763,7 @@ export function DashboardClient({
                     Direct signed upload to private Storage · Max 10 MB · Max 50
                     pages · Max 100,000 tokens per bot
                   </p>
-                  <label className="mt-4 inline-flex cursor-pointer items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700">
+                  <label className="mt-4 inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[var(--pine)] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[var(--pine-hover)]">
                     {uploading ? (
                       <>
                         <Loader2 className="h-4 w-4 animate-spin" />
@@ -828,10 +826,10 @@ export function DashboardClient({
                             </p>
                             <p className="mt-0.5 text-xs text-slate-500">
                               {formatBytes(doc.size_bytes)}
-                              {doc.page_count !== null
+                              {typeof doc.page_count === "number"
                                 ? ` · ${doc.page_count} pages`
                                 : ""}
-                              {doc.token_count !== null
+                              {typeof doc.token_count === "number"
                                 ? ` · ~${doc.token_count.toLocaleString()} tokens`
                                 : ""}
                             </p>
@@ -918,7 +916,7 @@ export function DashboardClient({
                           value={
                             /^#[0-9a-fA-F]{6}$/.test(editColor)
                               ? editColor
-                              : "#2563eb"
+                              : "#0f5c4d"
                           }
                           onChange={(e) => setEditColor(e.target.value)}
                           className="h-9 w-10 cursor-pointer rounded border border-slate-300 bg-white p-0.5"
@@ -928,7 +926,7 @@ export function DashboardClient({
                           type="text"
                           value={editColor}
                           onChange={(e) => setEditColor(e.target.value)}
-                          placeholder="#2563eb"
+                          placeholder="#0f5c4d"
                           className="min-w-0 flex-1 rounded-lg border border-slate-300 px-2.5 py-2 font-mono text-xs focus:border-blue-600 focus:outline-none"
                         />
                       </div>
@@ -1070,7 +1068,7 @@ export function DashboardClient({
                       <button
                         type="button"
                         onClick={() => void copyToClipboard(embedSnippet, "snippet")}
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-blue-700"
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--pine)] px-3 py-1.5 text-xs font-medium text-white hover:bg-[var(--pine-hover)]"
                       >
                         {copiedSnippet ? (
                           <Check className="h-3.5 w-3.5" />
@@ -1154,7 +1152,10 @@ export function DashboardClient({
                             <td className="px-5 py-3 text-slate-600">
                               {lead.question || "—"}
                             </td>
-                            <td className="whitespace-nowrap px-5 py-3 text-xs text-slate-500">
+                            <td
+                              className="whitespace-nowrap px-5 py-3 text-xs text-slate-500"
+                              suppressHydrationWarning
+                            >
                               {new Date(lead.created_at).toLocaleString()}
                             </td>
                           </tr>
@@ -1199,11 +1200,14 @@ export function DashboardClient({
                               {log.question}
                             </td>
                             <td className="px-5 py-3 font-mono text-xs text-slate-600">
-                              {log.top_similarity !== null
+                              {typeof log.top_similarity === "number"
                                 ? log.top_similarity.toFixed(3)
                                 : "n/a"}
                             </td>
-                            <td className="whitespace-nowrap px-5 py-3 text-xs text-slate-500">
+                            <td
+                              className="whitespace-nowrap px-5 py-3 text-xs text-slate-500"
+                              suppressHydrationWarning
+                            >
                               {new Date(log.created_at).toLocaleString()}
                             </td>
                           </tr>

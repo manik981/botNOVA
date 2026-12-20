@@ -48,7 +48,7 @@ export function SafeMarkdown({ content }: SafeMarkdownProps) {
                 href={safe}
                 target="_blank"
                 rel="noopener noreferrer nofollow"
-                className="font-medium text-blue-600 underline hover:text-blue-700"
+                className="font-medium text-[#0f5c4d] underline decoration-[#0f5c4d]/40 hover:decoration-[#0f5c4d]"
               >
                 {children}
               </a>

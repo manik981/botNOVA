@@ -63,7 +63,9 @@ export async function POST(request: NextRequest) {
         size_bytes: parsed.data.sizeBytes,
         status: "uploading",
       })
-      .select("id, bot_id, file_name, storage_path, size_bytes, status, created_at")
+      .select(
+        "id, bot_id, file_name, storage_path, size_bytes, page_count, token_count, status, error_msg, created_at"
+      )
       .single();
 
     if (insertError || !docRow) {

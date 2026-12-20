@@ -30,28 +30,66 @@
 
   window.__botnovaWidgetMounted = true;
 
-  var DEFAULT_COLOR = "#2563eb";
+  var DEFAULT_COLOR = "#0f5c4d";
   var SAFE_HEX = /^#[0-9a-fA-F]{6}$/;
 
   function createSvgChatIcon() {
     var svgNS = "http://www.w3.org/2000/svg";
     var svg = document.createElementNS(svgNS, "svg");
-    svg.setAttribute("width", "24");
-    svg.setAttribute("height", "24");
-    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("width", "32");
+    svg.setAttribute("height", "28");
+    svg.setAttribute("viewBox", "0 0 64 56");
     svg.setAttribute("fill", "none");
-    svg.setAttribute("stroke", "currentColor");
-    svg.setAttribute("stroke-width", "2");
-    svg.setAttribute("stroke-linecap", "round");
-    svg.setAttribute("stroke-linejoin", "round");
     svg.setAttribute("aria-hidden", "true");
 
-    var path = document.createElementNS(svgNS, "path");
-    path.setAttribute(
-      "d",
-      "M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
-    );
-    svg.appendChild(path);
+    var leftOrb = document.createElementNS(svgNS, "ellipse");
+    leftOrb.setAttribute("cx", "7.5");
+    leftOrb.setAttribute("cy", "31.5");
+    leftOrb.setAttribute("rx", "4");
+    leftOrb.setAttribute("ry", "5.6");
+    leftOrb.setAttribute("fill", "#DCE6E6");
+    svg.appendChild(leftOrb);
+
+    var rightOrb = document.createElementNS(svgNS, "ellipse");
+    rightOrb.setAttribute("cx", "56.5");
+    rightOrb.setAttribute("cy", "29.5");
+    rightOrb.setAttribute("rx", "4");
+    rightOrb.setAttribute("ry", "5.6");
+    rightOrb.setAttribute("fill", "#DCE6E6");
+    svg.appendChild(rightOrb);
+
+    var shell = document.createElementNS(svgNS, "rect");
+    shell.setAttribute("x", "12");
+    shell.setAttribute("y", "9");
+    shell.setAttribute("width", "39");
+    shell.setAttribute("height", "36");
+    shell.setAttribute("rx", "12");
+    shell.setAttribute("fill", "#C5D4D4");
+    svg.appendChild(shell);
+
+    var screen = document.createElementNS(svgNS, "rect");
+    screen.setAttribute("x", "17.5");
+    screen.setAttribute("y", "14.5");
+    screen.setAttribute("width", "28");
+    screen.setAttribute("height", "25");
+    screen.setAttribute("rx", "8");
+    screen.setAttribute("fill", "#141819");
+    svg.appendChild(screen);
+
+    var eyeL = document.createElementNS(svgNS, "path");
+    eyeL.setAttribute("d", "M22.8 29.8C24.2 26.4 26.6 26.4 28 29.8");
+    eyeL.setAttribute("stroke", "#FFFFFF");
+    eyeL.setAttribute("stroke-width", "2.6");
+    eyeL.setAttribute("stroke-linecap", "round");
+    svg.appendChild(eyeL);
+
+    var eyeR = document.createElementNS(svgNS, "path");
+    eyeR.setAttribute("d", "M34.8 29.8C36.2 26.4 38.6 26.4 40 29.8");
+    eyeR.setAttribute("stroke", "#FFFFFF");
+    eyeR.setAttribute("stroke-width", "2.6");
+    eyeR.setAttribute("stroke-linecap", "round");
+    svg.appendChild(eyeR);
+
     return svg;
   }
 

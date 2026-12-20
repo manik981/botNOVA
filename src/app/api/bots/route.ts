@@ -83,7 +83,7 @@ export async function POST(request: NextRequest) {
         public_bot_id: publicBotId,
         owner_id: auth.user.id,
         name: parsed.data.name,
-        primary_color: parsed.data.primaryColor ?? "#2563eb",
+        primary_color: parsed.data.primaryColor ?? "#0f5c4d",
         welcome_msg: parsed.data.welcomeMsg ?? DEFAULT_WELCOME_MSG,
         position: parsed.data.position ?? "right",
         plan: "free",

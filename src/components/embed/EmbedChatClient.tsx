@@ -3,13 +3,13 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
   AlertTriangle,
-  Bot,
   CheckCircle2,
   FileText,
   Loader2,
   Send,
   X,
 } from "lucide-react";
+import { BotNovaMark } from "@/components/brand/BotNovaLogo";
 import { BOTNOVA_LIMITS } from "@/lib/constants";
 import type {
   ChatResponsePayload,
@@ -236,7 +236,7 @@ export function EmbedChatClient({
 
   const safeAccent = /^#[0-9a-fA-F]{6}$/.test(config.primaryColor)
     ? config.primaryColor
-    : "#2563eb";
+    : "#0f5c4d";
 
   return (
     <div className="flex h-dvh w-full flex-col bg-white text-slate-900">
@@ -254,8 +254,8 @@ export function EmbedChatClient({
               className="h-8 w-8 shrink-0 rounded-full border border-white/30 bg-white object-cover"
             />
           ) : (
-            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/20">
-              <Bot className="h-4 w-4 text-white" />
+            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/15">
+              <BotNovaMark size={24} />
             </span>
           )}
           <div className="min-w-0">
@@ -338,9 +338,9 @@ export function EmbedChatClient({
                   {msg.citations && msg.citations.length > 0 && (
                     <div className="mt-2.5 flex flex-wrap gap-1.5">
                       {msg.citations.map((c) => (
-                        <span
+                          <span
                           key={`${c.documentId}-${c.pageNumber ?? "na"}`}
-                          className="inline-flex items-center gap-1 rounded-md border border-blue-200 bg-blue-50 px-2 py-0.5 text-[11px] font-medium text-blue-700"
+                          className="inline-flex items-center gap-1 rounded border border-[#b9dad2] bg-[#e8f3f0] px-2 py-0.5 font-mono text-[11px] font-medium text-[#0f5c4d]"
                         >
                           <FileText className="h-3 w-3 shrink-0" />
                           <span className="max-w-[160px] truncate">{c.fileName}</span>
@@ -437,8 +437,8 @@ export function EmbedChatClient({
         </>
       )}
 
-      <footer className="shrink-0 border-t border-slate-100 bg-white px-3 py-1.5 text-center text-[10px] text-slate-400">
-        Powered by BotNova · Strict document-only answers
+      <footer className="shrink-0 border-t border-[var(--line)] bg-white px-3 py-1.5 text-center font-mono text-[10px] text-[var(--ink-muted)]">
+        Powered by <span className="font-semibold text-[var(--ink)]">BotNova</span> · Document-only answers
       </footer>
     </div>
   );

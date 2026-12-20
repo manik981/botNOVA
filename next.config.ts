@@ -2,6 +2,11 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   serverExternalPackages: ["pdfjs-dist"],
+  outputFileTracingIncludes: {
+    "/api/documents/ingest": [
+      "./node_modules/pdfjs-dist/legacy/build/**/*",
+    ],
+  },
   async headers() {
     return [
       {
