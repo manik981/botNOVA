@@ -166,7 +166,7 @@ export function BotNovaLogo({
         </span>
         {showTagline && (
           <span className="mt-1 text-[11px] font-medium text-[#566060]">
-            PDF chat helper
+            Chatbot builder
           </span>
         )}
       </span>

@@ -11,17 +11,17 @@ const STEPS = [
   {
     step: "1",
     title: "Upload your PDF",
-    text: "Pick a public brochure, FAQ, menu, or price list (up to 10 MB and 50 pages). BotNova reads text, tables, and embedded diagrams.",
+    text: "Pick a public brochure, FAQ, menu, or price list (up to 10 MB and 50 pages). BotNova builds a bot that reads text, tables, and embedded diagrams.",
   },
   {
     step: "2",
     title: "Add your website",
-    text: "Type your domain like myclinic.com. We lock your bot so it only opens on your own website.",
+    text: "Type your domain like myclinic.com. Your bot stays locked so it only opens on your own website.",
   },
   {
     step: "3",
-    title: "Paste one line of code",
-    text: "Copy the snippet into WordPress, Wix, Shopify, or any site — or send it straight to your developer on WhatsApp.",
+    title: "Add your bot in one line",
+    text: "Paste the generated code into WordPress, Wix, Shopify, or any site — or send it straight to your developer on WhatsApp.",
   },
 ];
 
@@ -95,21 +95,22 @@ export default function HomePage() {
             <div className="mb-5 inline-flex items-center gap-3 rounded-2xl bg-[var(--ink)] px-3.5 py-2.5 shadow-sm">
               <BotNovaMark size={38} animated />
               <div className="pr-1 leading-tight">
-                <p className="text-xs font-semibold text-white">Meet BotNova</p>
+                <p className="text-xs font-semibold text-white">BotNova Builder</p>
                 <p className="text-[11px] text-[#aeb8b8]">
-                  Answers from your PDF only
+                  Creates custom bots for your business
                 </p>
               </div>
             </div>
 
             <h1 className="text-4xl font-bold leading-[1.08] tracking-[-0.03em] text-[var(--ink)] sm:text-[3.25rem]">
-              A chatbot that only uses your PDF.
+              Build custom chatbots from your PDFs.
             </h1>
 
             <p className="mt-4 max-w-lg text-[1.05rem] leading-relaxed text-[var(--ink-muted)]">
-              Upload a brochure, FAQ, or price list. Visitors get fast answers
-              with the exact page number. If a question is not in your file, the
-              bot asks for their email or phone instead of making things up.
+              BotNova helps you create your own support bots from brochures,
+              FAQs, or price lists. Every bot you build answers only from your
+              PDF with page numbers — and asks for email or phone when something
+              is missing.
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -117,14 +118,14 @@ export default function HomePage() {
                 href="/login"
                 className="inline-flex items-center gap-2 rounded-xl bg-[var(--pine)] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[var(--pine-hover)]"
               >
-                Start free 72-hour trial
+                Build your free bot
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <a
                 href="#demo"
                 className="inline-flex items-center gap-2 rounded-xl border border-[var(--line-strong)] bg-white px-5 py-3 text-sm font-semibold text-[var(--ink)] transition hover:bg-[var(--surface-warm)]"
               >
-                See live demo
+                See a sample bot
               </a>
             </div>
 
@@ -200,11 +201,11 @@ export default function HomePage() {
           <div className="mx-auto max-w-6xl px-5 sm:px-8">
             <div className="mb-6 max-w-xl">
               <h2 className="text-2xl font-bold tracking-[-0.02em] text-[var(--ink)] sm:text-3xl">
-                Try it yourself
+                Try a sample bot built with BotNova
               </h2>
               <p className="mt-2 text-sm text-[var(--ink-muted)]">
-                Ask a question from the sample brochure, or try something that
-                is not in the file to see how BotNova responds.
+                See what your own customers will experience: ask from the sample
+                brochure, or ask something outside it.
               </p>
             </div>
             <LiveDemoSandbox liveBotId={liveBotId} />
@@ -272,10 +273,10 @@ export default function HomePage() {
               <BotNovaMark size={48} animated className="hidden shrink-0 sm:block" />
               <div>
                 <h2 className="text-2xl font-bold tracking-[-0.02em]">
-                  Ready to try your first PDF?
+                  Ready to build your first bot?
                 </h2>
                 <p className="mt-1 text-sm text-[#bcc5c5]">
-                  Free for 72 hours. Set it up in about two minutes.
+                  Free for 72 hours. Build and launch your bot in about two minutes.
                 </p>
               </div>
             </div>

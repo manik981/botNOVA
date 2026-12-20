@@ -20,23 +20,23 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_APP_URL?.trim() || "https://bot-nova-ivory.vercel.app"
   ),
   title: {
-    default: "BotNova — A chatbot that only uses your PDF",
+    default: "BotNova — Build custom chatbots from your PDFs",
     template: "%s · BotNova",
   },
   description:
-    "Upload your brochure, FAQ, or price list. Customers get straight answers with page numbers. When something is missing, the bot asks for their email or phone instead of guessing.",
+    "BotNova helps you build custom support chatbots from your brochures, FAQs, or price lists. Your bots answer only from your PDFs and ask for contact details instead of guessing.",
   openGraph: {
-    title: "BotNova — A chatbot that only uses your PDF",
+    title: "BotNova — Build custom chatbots from your PDFs",
     description:
-      "Simple, accurate chat assistant built from your PDF. Free 72-hour trial, no card needed.",
+      "Create your own PDF-powered website chatbot in minutes. Free 72-hour trial, no card needed.",
     siteName: "BotNova",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "BotNova — A chatbot that only uses your PDF",
+    title: "BotNova — Build custom chatbots from your PDFs",
     description:
-      "Upload a public PDF. Get clear answers with page numbers and paste one line of code on your website.",
+      "Create custom chatbots from your PDFs, get cited answers with page numbers, and add your bot to any site with one line of code.",
   },
 };
 

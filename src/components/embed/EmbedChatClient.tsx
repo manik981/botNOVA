@@ -438,7 +438,7 @@ export function EmbedChatClient({
       )}
 
       <footer className="shrink-0 border-t border-[var(--line)] bg-white px-3 py-1.5 text-center text-[10px] text-[var(--ink-muted)]">
-        Powered by <span className="font-semibold text-[var(--ink)]">BotNova</span> · Answers from PDFs only
+        Built with <span className="font-semibold text-[var(--ink)]">BotNova</span> · Answers from PDFs only
       </footer>
     </div>
   );
