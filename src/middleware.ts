@@ -5,20 +5,28 @@ import { buildFrameAncestorsCsp } from "@/lib/security/domains";
 
 async function fetchAllowedDomainsForEmbed(publicBotId: string): Promise<string[]> {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
-  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
-  if (!supabaseUrl || !serviceRoleKey) {
+  const secretKey =
+    process.env.SUPABASE_SECRET_KEY?.trim() ||
+    process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
+  if (!supabaseUrl || !secretKey) {
     return [];
   }
 
   try {
     const endpoint = `${supabaseUrl.replace(/\/+$/, "")}/rest/v1/bots?public_bot_id=eq.${encodeURIComponent(publicBotId)}&select=allowed_domains&limit=1`;
+    const headers: Record<string, string> = {
+      apikey: secretKey,
+      Accept: "application/json",
+    };
+    // Only send Authorization: Bearer for legacy JWT service_role keys;
+    // new sb_secret_* keys are non-JWTs and belong strictly in the apikey header.
+    if (secretKey.startsWith("eyJ")) {
+      headers.Authorization = `Bearer ${secretKey}`;
+    }
+
     const res = await fetch(endpoint, {
       method: "GET",
-      headers: {
-        apikey: serviceRoleKey,
-        Authorization: `Bearer ${serviceRoleKey}`,
-        Accept: "application/json",
-      },
+      headers,
       signal: AbortSignal.timeout(3000),
       cache: "no-store",
     });
@@ -59,9 +67,12 @@ export async function middleware(request: NextRequest) {
   // 2. Refresh Supabase SSR session & protect /dashboard routes
   if (pathname.startsWith("/dashboard")) {
     const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-    const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+    const supabasePublicKey =
+      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+      process.env.SUPABASE_PUBLISHABLE_KEY;
 
-    if (!supabaseUrl || !supabaseAnonKey) {
+    if (!supabaseUrl || !supabasePublicKey) {
       const loginUrl = new URL("/login", request.url);
       loginUrl.searchParams.set("reason", "setup");
       return NextResponse.redirect(loginUrl);
@@ -73,7 +84,7 @@ export async function middleware(request: NextRequest) {
       },
     });
 
-    const supabase = createServerClient(supabaseUrl, supabaseAnonKey, {
+    const supabase = createServerClient(supabaseUrl, supabasePublicKey, {
       cookies: {
         getAll() {
           return request.cookies.getAll();

@@ -79,8 +79,8 @@ export function LoginForm({ nextPath, setupWarning }: LoginFormProps) {
         <div className="mb-4 flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
           <span>
-            Supabase environment variables are missing. See{" "}
-            <code>docs/MANUAL_SETUP.md</code> to finish setup.
+            Supabase environment variables are missing. Configure them in your
+            environment settings.
           </span>
         </div>
       )}

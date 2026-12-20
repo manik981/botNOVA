@@ -289,6 +289,27 @@ begin
 end;
 $$;
 
+-- Explicit table grants (ensures compatibility with newer Supabase projects
+-- where SQL-Editor-created tables do not auto-grant privileges to service_role)
+grant usage on schema public to anon, authenticated, service_role;
+
+grant select, insert, update, delete on table
+  public.bots,
+  public.documents,
+  public.document_chunks,
+  public.leads,
+  public.unanswered_logs,
+  public.access_requests,
+  public.rate_limit_buckets
+to service_role;
+
+grant select, insert, update, delete on table public.bots to authenticated;
+grant select, insert, update, delete on table public.documents to authenticated;
+grant select, delete on table public.document_chunks to authenticated;
+grant select, delete on table public.leads to authenticated;
+grant select, delete on table public.unanswered_logs to authenticated;
+grant select on table public.access_requests to authenticated;
+
 -- Restrict RPC execution strictly to service_role (server-side only)
 revoke all on function public.match_chunks_hybrid(uuid, text, vector, int, int) from public, anon, authenticated;
 grant execute on function public.match_chunks_hybrid(uuid, text, vector, int, int) to service_role;

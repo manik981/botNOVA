@@ -29,16 +29,45 @@ export function getPublicAppUrl(): string {
 }
 
 export function getSupabasePublicConfig(): { url: string; anonKey: string } {
+  // Static process.env references are required so Next.js inlines NEXT_PUBLIC_* into client bundles.
+  const rawUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const rawKey =
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+    process.env.SUPABASE_PUBLISHABLE_KEY;
+
+  const urlParsed = z.string().url().safeParse(rawUrl);
+  if (!urlParsed.success) {
+    throw new EnvConfigError(
+      "Missing or invalid environment variable: NEXT_PUBLIC_SUPABASE_URL"
+    );
+  }
+  const keyParsed = nonEmpty.safeParse(rawKey);
+  if (!keyParsed.success) {
+    throw new EnvConfigError(
+      "Missing Supabase public key: set NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY (or NEXT_PUBLIC_SUPABASE_ANON_KEY)"
+    );
+  }
+
   return {
-    url: requireEnv("NEXT_PUBLIC_SUPABASE_URL", z.string().url()),
-    anonKey: requireEnv("NEXT_PUBLIC_SUPABASE_ANON_KEY"),
+    url: urlParsed.data,
+    anonKey: keyParsed.data,
   };
 }
 
 export function getSupabaseAdminConfig(): { url: string; serviceRoleKey: string } {
+  const url = requireEnv("NEXT_PUBLIC_SUPABASE_URL", z.string().url());
+  const rawSecret =
+    process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const secretParsed = nonEmpty.safeParse(rawSecret);
+  if (!secretParsed.success) {
+    throw new EnvConfigError(
+      "Missing Supabase server key: set SUPABASE_SECRET_KEY (or SUPABASE_SERVICE_ROLE_KEY)"
+    );
+  }
   return {
-    url: requireEnv("NEXT_PUBLIC_SUPABASE_URL", z.string().url()),
-    serviceRoleKey: requireEnv("SUPABASE_SERVICE_ROLE_KEY"),
+    url,
+    serviceRoleKey: secretParsed.data,
   };
 }
 
@@ -94,7 +123,7 @@ export function isLiveDemoConfigured(): boolean {
   return Boolean(
     getDemoBotPublicId() &&
       process.env.NEXT_PUBLIC_SUPABASE_URL &&
-      process.env.SUPABASE_SERVICE_ROLE_KEY &&
+      (process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY) &&
       process.env.GEMINI_API_KEY &&
       process.env.GEMINI_EMBEDDING_MODEL &&
       process.env.CHAT_API_KEY &&

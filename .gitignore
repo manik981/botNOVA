@@ -3,17 +3,21 @@
 /.pnp
 .pnp.*
 
-# Next.js
+# Next.js & Vercel
 /.next/
 /out/
+/.vercel
 
 # Testing
 /coverage
 
-# Env files (NEVER commit secrets)
+# Env files (NEVER commit secrets or templates to public repo)
 .env
-.env*.local
-!.env.example
+.env.*
+.env.example
+
+# Internal documentation (keep only README.md in public repo)
+/docs/
 
 # Debug & logs
 npm-debug.log*
@@ -24,5 +28,9 @@ yarn-error.log*
 # OS / Editor
 .DS_Store
 Thumbs.db
+.vscode/
+.idea/
+
+# TypeScript / Next generated
 *.tsbuildinfo
 next-env.d.ts
