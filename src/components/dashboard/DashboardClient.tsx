@@ -1132,6 +1132,7 @@ export function DashboardClient({
                         publicBotId={bot.public_bot_id}
                         embedSnippet={embedSnippet}
                         standaloneUrl={standaloneUrl}
+                        allowedDomains={bot.allowed_domains}
                       />
                     </div>
                   </div>

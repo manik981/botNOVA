@@ -16,6 +16,7 @@ interface EmbedShareToolsProps {
   publicBotId: string;
   embedSnippet: string;
   standaloneUrl: string;
+  allowedDomains?: readonly string[];
 }
 
 type PlatformId = "wordpress" | "wix" | "shopify" | "custom";
@@ -63,18 +64,29 @@ export function EmbedShareTools({
   publicBotId,
   embedSnippet,
   standaloneUrl,
+  allowedDomains = [],
 }: EmbedShareToolsProps) {
   const [qrDataUrl, setQrDataUrl] = useState<string | null>(null);
   const [copiedDevMsg, setCopiedDevMsg] = useState(false);
+  const [showDevPreview, setShowDevPreview] = useState(false);
   const [platformOpen, setPlatformOpen] = useState(false);
   const [platform, setPlatform] = useState<PlatformId>("wordpress");
 
+  const domainsNote =
+    allowedDomains.length > 0
+      ? allowedDomains.join(", ")
+      : "None added yet — add our website URL in BotNova → Allowed Websites first";
+
   const devMessage = [
-    `Hi! Please paste this 1-line BotNova script right before </body> on our website to install "${botName}":`,
+    `Hi! Please add our BotNova chat widget ("${botName}") to our website.`,
     "",
+    "1. Paste this 1 line right before </body> on all pages (or site footer):",
     embedSnippet,
     "",
-    `Hosted preview link: ${standaloneUrl}`,
+    "2. Safe setup: loads on first click inside Shadow DOM (no CSS conflicts or page slowdown).",
+    `3. Allowed website check: ${domainsNote}.`,
+    "",
+    `Live preview link: ${standaloneUrl}`,
   ].join("\n");
 
   const whatsappHref = `https://wa.me/?text=${encodeURIComponent(devMessage)}`;
@@ -165,7 +177,20 @@ export function EmbedShareTools({
             )}
             {copiedDevMsg ? "Copied!" : "Copy message"}
           </button>
+          <button
+            type="button"
+            aria-expanded={showDevPreview}
+            onClick={() => setShowDevPreview((v) => !v)}
+            className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-[var(--ink-muted)] hover:text-[var(--ink)]"
+          >
+            {showDevPreview ? "Hide note" : "Preview note"}
+          </button>
         </div>
+        {showDevPreview && (
+          <pre className="mt-2.5 overflow-x-auto whitespace-pre-wrap rounded-lg border border-[var(--line)] bg-white p-2.5 font-mono text-[11px] leading-relaxed text-[var(--ink)]">
+            {devMessage}
+          </pre>
+        )}
       </div>
 
       {/* Instant Downloadable QR Code for Hosted Link */}
