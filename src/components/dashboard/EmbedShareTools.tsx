@@ -72,10 +72,14 @@ export function EmbedShareTools({
   const [platformOpen, setPlatformOpen] = useState(false);
   const [platform, setPlatform] = useState<PlatformId>("wordpress");
 
-  const domainsNote =
-    allowedDomains.length > 0
-      ? allowedDomains.join(", ")
-      : "None added yet — add our website URL in BotNova → Allowed Websites first";
+  const hasNoDomains = allowedDomains.length === 0;
+  const onlyLocalDomains =
+    allowedDomains.length > 0 &&
+    allowedDomains.every((d) => /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(d));
+
+  const domainsNote = hasNoDomains
+    ? "NONE ADDED YET — add our website domain in BotNova → Allowed Websites and click Save Settings first"
+    : allowedDomains.join(", ");
 
   const devMessage = [
     `Hi! Please add our BotNova chat widget ("${botName}") to our website.`,
@@ -84,7 +88,7 @@ export function EmbedShareTools({
     embedSnippet,
     "",
     "2. Safe setup: loads on first click inside Shadow DOM (no CSS conflicts or page slowdown).",
-    `3. Allowed website check: ${domainsNote}.`,
+    `3. Allowed websites: ${domainsNote}.`,
     "",
     `Live preview link: ${standaloneUrl}`,
   ].join("\n");
@@ -186,10 +190,49 @@ export function EmbedShareTools({
             {showDevPreview ? "Hide note" : "Preview note"}
           </button>
         </div>
+        {hasNoDomains && (
+          <p className="mt-2 rounded-md border border-[#e7d4ad] bg-[var(--amber-tint)] px-2.5 py-1.5 text-[11px] font-medium text-[var(--amber-ink)]">
+            No website added yet. Add your site under{" "}
+            <strong>Allowed Websites</strong> first, or the widget will stay
+            blocked when your developer installs it.
+          </p>
+        )}
+        {!hasNoDomains && onlyLocalDomains && (
+          <p className="mt-2 rounded-md border border-[#e7d4ad] bg-[var(--amber-tint)] px-2.5 py-1.5 text-[11px] font-medium text-[var(--amber-ink)]">
+            Only local test URLs are saved right now. Add your real website
+            domain before forwarding to your developer.
+          </p>
+        )}
+
         {showDevPreview && (
-          <pre className="mt-2.5 overflow-x-auto whitespace-pre-wrap rounded-lg border border-[var(--line)] bg-white p-2.5 font-mono text-[11px] leading-relaxed text-[var(--ink)]">
-            {devMessage}
-          </pre>
+          <div className="mt-2.5 space-y-2 rounded-lg border border-[var(--line)] bg-white p-3 text-xs leading-relaxed text-[var(--ink)]">
+            <p>
+              Hi! Please add our BotNova chat widget (
+              <strong>&quot;{botName}&quot;</strong>) to our website.
+            </p>
+            <div>
+              <p className="font-medium">
+                1. Paste this 1 line right before{" "}
+                <code className="rounded bg-[var(--surface-warm)] px-1 font-mono text-[11px]">
+                  &lt;/body&gt;
+                </code>{" "}
+                on all pages (or site footer):
+              </p>
+              <code className="mt-1.5 block overflow-x-auto rounded-md border border-[#9fc8be] bg-[var(--pine-tint)] px-2.5 py-2 font-mono text-[11px] font-semibold text-[#163f3d]">
+                {embedSnippet}
+              </code>
+            </div>
+            <p className="text-[var(--ink-muted)]">
+              2. Safe setup: loads on first click inside Shadow DOM (no CSS
+              conflicts or page slowdown).
+            </p>
+            <p className={hasNoDomains || onlyLocalDomains ? "font-medium text-[var(--amber-ink)]" : "text-[var(--ink-muted)]"}>
+              3. Allowed websites: {domainsNote}.
+            </p>
+            <p className="text-[var(--ink-muted)] break-all">
+              Live preview link: <span className="font-mono text-[11px]">{standaloneUrl}</span>
+            </p>
+          </div>
         )}
       </div>
 

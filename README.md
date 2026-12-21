@@ -13,7 +13,7 @@
   - **1-Click "Send to My Developer":** Forward clear, ready-to-paste install instructions via WhatsApp, Email, or Copy (with live message preview and allowed-website status).
   - **Instant QR Code:** Downloadable `512×512` PNG QR code (`margin: 4` ISO quiet zone, error correction `M`) for each bot's hosted link.
   - **3-Line Platform Guide:** Collapsible install steps for WordPress, Wix, Shopify, and Custom sites.
-- **Free-Tier Limits (Server-Side):** `1` free bot per account, `10 MB` PDF, `50` pages, `100,000` estimated tokens, `100` messages (atomic counter + refund on upstream `5xx`/timeout), `72-hour` trial window, and daily cleanup cron (`GET /api/cron/cleanup`, `0 3 * * *`).
+- **Free-Tier Limits (Server-Side):** `1` free bot per account, `10 MB` PDF, `50` pages, `100,000` estimated tokens, `20` messages (atomic counter + refund on upstream `5xx`/timeout), `72-hour` trial window, and daily cleanup cron (`GET /api/cron/cleanup`, `0 3 * * *`).
 - **Safe Embed Widget:** Zero-dependency `public/widget.js` inside an open Shadow DOM (zero `innerHTML`), lazy-loaded iframe on first click, responsive mobile view, dynamic CSP `frame-ancestors`, and 15-minute HMAC-SHA256 session tokens.
 
 ## Local Development

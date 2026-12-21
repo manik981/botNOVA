@@ -580,7 +580,7 @@ export function DashboardClient({
             </h1>
             <p className="mt-1.5 text-sm text-slate-600">
               V1 free trial includes 1 bot, up to 10 MB / 50 pages / 100,000
-              tokens, 100 messages, and a 72-hour active window.
+              tokens, 20 messages, and a 72-hour active window.
             </p>
             <form onSubmit={handleCreateBot} className="mt-5 space-y-4">
               <div>
@@ -1050,7 +1050,20 @@ export function DashboardClient({
                       allow both <code>https://myclinic.com</code> and{" "}
                       <code>https://www.myclinic.com</code>.
                     </p>
-                    {editDomains.length > 0 && (
+                    {editDomains.length === 0 ? (
+                      <div
+                        role="status"
+                        className="mt-2.5 flex items-start gap-2 rounded-lg border border-[#e7d4ad] bg-[var(--amber-tint)] px-3 py-2 text-xs text-[var(--amber-ink)]"
+                      >
+                        <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                        <span>
+                          <strong>No website added yet.</strong> Your bot only
+                          works inside this preview until you add your website
+                          (for example <code>myclinic.com</code>) and click{" "}
+                          <strong>Save Settings</strong>.
+                        </span>
+                      </div>
+                    ) : (
                       <div className="mt-2 flex flex-wrap gap-1.5">
                         {editDomains.map((dom) => (
                           <span

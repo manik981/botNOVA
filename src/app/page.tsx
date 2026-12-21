@@ -40,7 +40,7 @@ const SAFETY_POINTS = [
   },
   {
     label: "Clear trial limits",
-    detail: "72 hours, 100 messages, and automatic cleanup 48 hours after expiry.",
+    detail: "72 hours, 20 messages, and automatic cleanup 48 hours after expiry.",
   },
 ];
 
@@ -130,7 +130,7 @@ export default function HomePage() {
             </div>
 
             <p className="mt-6 text-xs text-[var(--ink-muted)]">
-              No credit card · 100 free messages · Works on WordPress, Wix,
+              No credit card · 20 free messages · Works on WordPress, Wix,
               Shopify &amp; custom sites
             </p>
           </div>
@@ -295,7 +295,7 @@ export default function HomePage() {
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 sm:px-8">
           <BotNovaLogo size="sm" />
           <p className="text-xs text-[var(--ink-muted)]">
-            Free trial: 1 bot · 10 MB PDF · 50 pages · 100 messages · 72 hours
+            Free trial: 1 bot · 10 MB PDF · 50 pages · 20 messages · 72 hours
           </p>
         </div>
       </footer>

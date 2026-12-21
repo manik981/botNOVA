@@ -296,7 +296,7 @@ export function EmbedChatClient({
           </h2>
           <p className="mt-1.5 max-w-xs text-sm text-slate-600">
             {expiredReason === "quota"
-              ? "This trial bot has reached its 100-message limit. LLM calls are paused."
+              ? "This trial bot has reached its 20-message limit. Replies are paused."
               : expiredReason === "suspended"
                 ? "This assistant is currently paused by the owner."
                 : "This free-tier trial bot has expired. Request access below to keep it live."}

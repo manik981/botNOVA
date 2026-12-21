@@ -26,7 +26,7 @@ create table if not exists public.bots (
   status text not null default 'active' check (status in ('draft', 'active', 'expired', 'suspended')),
   -- Reserved for Phase 2 BYOK (unused in V1 UI)
   api_key_encrypted text,
-  msg_limit int not null default 100 check (msg_limit >= 0),
+  msg_limit int not null default 20 check (msg_limit >= 0),
   msg_used int not null default 0 check (msg_used >= 0),
   max_file_bytes bigint not null default 10485760 check (max_file_bytes > 0),
   max_pages int not null default 50 check (max_pages > 0),

@@ -135,7 +135,7 @@ export function buildExpiredResponse(
 ): ChatResponsePayload {
   const message =
     reason === "quota"
-      ? "This trial bot has reached its 100-message limit. Submit a request below to keep this bot live."
+      ? "This trial bot has reached its 20-message limit. Submit a request below to keep this bot live."
       : reason === "suspended"
         ? "This bot is currently unavailable."
         : "This 72-hour trial bot has expired. Submit a request below to keep this bot live.";
