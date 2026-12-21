@@ -268,7 +268,7 @@ export function EmbedChatClient({
             <h1 className="truncate text-sm font-semibold leading-tight">
               {config.name}
             </h1>
-            <p className="text-[11px] text-white/85">Replies from uploaded PDFs</p>
+            <p className="text-[11px] text-white/85">Online · Ready to help</p>
           </div>
         </div>
         <button
@@ -399,7 +399,7 @@ export function EmbedChatClient({
               <div className="flex justify-start">
                 <div className="inline-flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-3.5 py-2 text-xs text-slate-500">
                   <Loader2 className="h-3.5 w-3.5 animate-spin text-blue-600" />
-                  Checking documents...
+                  Thinking...
                 </div>
               </div>
             )}
@@ -444,7 +444,7 @@ export function EmbedChatClient({
       )}
 
       <footer className="shrink-0 border-t border-[var(--line)] bg-white px-3 py-1.5 text-center text-[10px] text-[var(--ink-muted)]">
-        Built with <span className="font-semibold text-[var(--ink)]">BotNova</span> · Answers from PDFs only
+        Built with <span className="font-semibold text-[var(--ink)]">BotNova</span>
       </footer>
     </div>
   );

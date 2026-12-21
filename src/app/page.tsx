@@ -156,7 +156,7 @@ export default function HomePage() {
                     <div className="leading-tight">
                       <p className="text-sm font-semibold">SolarCare Helper</p>
                       <p className="text-[11px] text-[#b4bebe]">
-                        Replies from your brochure PDF
+                        Online · Ready to help
                       </p>
                     </div>
                   </div>

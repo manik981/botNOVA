@@ -6,11 +6,12 @@
 - **Build Your Own Bots:** Create a customized bot with your own name, brand color, welcome message, avatar, corner position, and allowed website domains.
 - **Reads Text, Tables & Embedded Images/Diagrams:** Extracts selectable PDF text with table-row preservation plus up to 6 deduplicated embedded JPEG images/diagrams using vision captioning (gracefully skipped if unsupported or unavailable).
 - **Hybrid Search + Citations:** Combines `pgvector` cosine similarity (`768`-dim) with Postgres `'simple'` full-text search via Reciprocal Rank Fusion (RRF).
-- **English-Only Strict Abstention & Lead Capture:** Out-of-scope questions return a polite English refusal and offer an inline email/phone capture form saved to **Leads**.
+- **Clean Customer-Facing Chat:** Visitors see a natural support widget (`"Online · Ready to help"`, `"Hi! How can I help you today?"`, `"Built with BotNova"`) without exposing backend PDF/RAG details; unanswered questions politely ask for email or phone and save to **Leads**.
+- **Short, Direct Answers:** Prompts guide bots to reply concisely (`2–4` sentences or `3–5` brief bullets) with inline source citations.
 - **Owner Sharing & Install Tools:**
   - **Smart Website Allowlist:** Type `myclinic.com` to automatically allow both `https://myclinic.com` and `https://www.myclinic.com`.
-  - **1-Click "Send to My Developer":** Forward pre-written install instructions via WhatsApp, Email, or Copy.
-  - **Instant QR Code:** Downloadable client-side PNG QR code for each bot's hosted link.
+  - **1-Click "Send to My Developer":** Forward clear, ready-to-paste install instructions via WhatsApp, Email, or Copy (with live message preview and allowed-website status).
+  - **Instant QR Code:** Downloadable `512×512` PNG QR code (`margin: 4` ISO quiet zone, error correction `M`) for each bot's hosted link.
   - **3-Line Platform Guide:** Collapsible install steps for WordPress, Wix, Shopify, and Custom sites.
 - **Free-Tier Limits (Server-Side):** `1` free bot per account, `10 MB` PDF, `50` pages, `100,000` estimated tokens, `100` messages (atomic counter + refund on upstream `5xx`/timeout), `72-hour` trial window, and daily cleanup cron (`GET /api/cron/cleanup`, `0 3 * * *`).
 - **Safe Embed Widget:** Zero-dependency `public/widget.js` inside an open Shadow DOM (zero `innerHTML`), lazy-loaded iframe on first click, responsive mobile view, dynamic CSP `frame-ancestors`, and 15-minute HMAC-SHA256 session tokens.
@@ -49,6 +50,6 @@ Add your website under **Dashboard → Customize & Embed → Allowed Websites**,
 | `npm run dev` | Start development server |
 | `npm run lint` | Run ESLint |
 | `npm run typecheck` | Run `tsc --noEmit` |
-| `npm test` | Run offline Vitest suite (`7` files, `32` tests) |
+| `npm test` | Run offline Vitest suite (`7` files, `33` tests) |
 | `npm run build` | Production Next.js build |
 | `npm run eval:rag` | Run live RAG & jailbreak evaluation (requires live env keys) |

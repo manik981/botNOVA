@@ -26,10 +26,9 @@ export const PRIVACY_NOTICE =
   "Free trial is for public brochures and FAQs only — please do not upload private or confidential documents.";
 
 export const ABSTENTION_MESSAGE =
-  "I could not find this in the uploaded documents. Leave your email or phone number and the team will get back to you.";
+  "I don't have that information right now. Leave your email or phone number and the team will get back to you.";
 
-export const DEFAULT_WELCOME_MSG =
-  "Hi! Ask me anything from the uploaded documents.";
+export const DEFAULT_WELCOME_MSG = "Hi! How can I help you today?";
 
 export const PUBLIC_BOT_ID_REGEX = /^pub_[a-f0-9]{16,64}$/;
 export const HEX_COLOR_REGEX = /^#[0-9a-fA-F]{6}$/;

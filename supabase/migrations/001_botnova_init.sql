@@ -17,7 +17,7 @@ create table if not exists public.bots (
   name text not null check (char_length(name) between 1 and 80),
   primary_color text not null default '#2563eb'
     check (primary_color ~ '^#[0-9a-fA-F]{6}$'),
-  welcome_msg text not null default 'Hi! Ask me anything from the uploaded documents.'
+  welcome_msg text not null default 'Hi! How can I help you today?'
     check (char_length(welcome_msg) <= 400),
   avatar_url text check (avatar_url is null or char_length(avatar_url) <= 500),
   position text not null default 'right' check (position in ('right', 'left')),
