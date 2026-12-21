@@ -7,6 +7,7 @@ import {
   validateAllowedDomainsStrict,
 } from "@/lib/security/domains";
 import { mintSessionToken, verifySessionToken } from "@/lib/security/session";
+import { chatRequestSchema } from "@/lib/validation/schemas";
 
 const TEST_SECRET = "test-session-secret-0123456789abcdef";
 const TEST_BOT = "pub_0123456789abcdef01234567";
@@ -164,5 +165,26 @@ describe("Gate 3: Domain Allowlist, CSP & HMAC Session Tokens", () => {
         nowEpochSeconds: 1_700_000_100,
       })
     ).toEqual({ valid: false, reason: "ip_mismatch" });
+  });
+
+  it("allows long prior assistant history turns (>1000 chars) while capping new user messages at 1000 chars", () => {
+    const validFollowUp = chatRequestSchema.safeParse({
+      botId: TEST_BOT,
+      sessionToken: "valid-token-placeholder",
+      message: "Follow-up question?",
+      history: [
+        { role: "user", content: "Analyze the report." },
+        { role: "assistant", content: "a".repeat(1800) },
+      ],
+    });
+    expect(validFollowUp.success).toBe(true);
+
+    const tooLongUserMsg = chatRequestSchema.safeParse({
+      botId: TEST_BOT,
+      sessionToken: "valid-token-placeholder",
+      message: "x".repeat(1001),
+      history: [],
+    });
+    expect(tooLongUserMsg.success).toBe(false);
   });
 });

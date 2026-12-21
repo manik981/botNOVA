@@ -85,8 +85,11 @@ export function EmbedShareTools({
   useEffect(() => {
     let active = true;
     QRCode.toDataURL(standaloneUrl, {
-      width: 240,
-      margin: 1,
+      // ISO/IEC 18004 quiet zone (margin: 4) + high resolution ensures instant lock-on
+      // across iOS Camera, Android Google Lens, WhatsApp, and printed flyers.
+      width: 512,
+      margin: 4,
+      errorCorrectionLevel: "M",
       color: { dark: "#121210", light: "#FFFFFF" },
     })
       .then((url) => {

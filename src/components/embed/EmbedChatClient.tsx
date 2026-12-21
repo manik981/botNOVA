@@ -132,7 +132,13 @@ export function EmbedChatClient({
     const historyTurns = messages
       .filter((m) => m.id !== "welcome")
       .slice(-BOTNOVA_LIMITS.CHAT_MAX_HISTORY_TURNS * 2)
-      .map((m) => ({ role: m.role, content: m.content }));
+      .map((m) => ({
+        role: m.role,
+        content: m.content.slice(
+          0,
+          m.role === "assistant" ? 2000 : BOTNOVA_LIMITS.CHAT_MAX_INPUT_CHARS
+        ),
+      }));
 
     setMessages((prev) => [...prev, userMsg]);
 

@@ -92,7 +92,8 @@ export const sessionRequestSchema = z.object({
 
 export const chatTurnSchema = z.object({
   role: z.enum(["user", "assistant"]),
-  content: z.string().trim().min(1).max(BOTNOVA_LIMITS.CHAT_MAX_INPUT_CHARS),
+  // Assistant replies may exceed the 1,000-char user input cap when max_tokens > 1000
+  content: z.string().trim().min(1).max(4000),
 });
 
 export const chatRequestSchema = z.object({
