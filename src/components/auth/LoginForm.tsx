@@ -188,7 +188,7 @@ export function LoginForm({ nextPath, setupWarning }: LoginFormProps) {
         <button
           type="submit"
           disabled={loading}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--pine)] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[var(--pine-hover)] disabled:cursor-not-allowed disabled:opacity-60"
+          className="bn-btn bn-btn-shimmer inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--pine)] px-4 py-2.5 text-sm font-medium text-white hover:bg-[var(--pine-hover)] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {loading && <Loader2 className="h-4 w-4 animate-spin" />}
           {mode === "signin" ? "Sign in to Studio" : "Create Free Trial Account"}

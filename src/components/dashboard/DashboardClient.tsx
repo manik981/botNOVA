@@ -604,14 +604,14 @@ export function DashboardClient({
               <button
                 type="submit"
                 disabled={creatingBot}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--pine)] px-4 py-2.5 text-sm font-medium text-white hover:bg-[var(--pine-hover)] disabled:opacity-60"
+                className="bn-btn bn-btn-shimmer inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--pine)] px-4 py-2.5 text-sm font-medium text-white hover:bg-[var(--pine-hover)] disabled:opacity-60"
               >
                 {creatingBot ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
                 ) : (
                   <Plus className="h-4 w-4" />
                 )}
-                Create Trial Bot
+                {creatingBot ? "Creating..." : "Create Trial Bot"}
               </button>
             </form>
           </div>
@@ -652,7 +652,7 @@ export function DashboardClient({
 
             {/* OVERVIEW TAB */}
             {activeTab === "overview" && (
-              <div className="space-y-6">
+              <div className="bn-tab-panel space-y-6">
                 <div className="grid gap-4 md:grid-cols-3">
                   <div className="rounded-2xl border border-slate-200 bg-white p-5">
                     <div className="flex items-center justify-between">
@@ -776,7 +776,7 @@ export function DashboardClient({
 
             {/* DOCUMENTS TAB */}
             {activeTab === "documents" && (
-              <div className="space-y-6">
+              <div className="bn-tab-panel space-y-6">
                 <div className="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950">
                   <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
                   <p className="font-medium">{PRIVACY_NOTICE}</p>
@@ -791,7 +791,7 @@ export function DashboardClient({
                     Max 10 MB · Max 50 pages · Reads text, tables &amp; embedded
                     JPEG images/diagrams
                   </p>
-                  <label className="mt-4 inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[var(--pine)] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[var(--pine-hover)]">
+                  <label className="bn-btn bn-btn-shimmer mt-4 inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[var(--pine)] px-4 py-2.5 text-sm font-medium text-white hover:bg-[var(--pine-hover)]">
                     {uploading ? (
                       <>
                         <Loader2 className="h-4 w-4 animate-spin" />
@@ -903,7 +903,7 @@ export function DashboardClient({
 
             {/* CUSTOMIZE & EMBED TAB */}
             {activeTab === "customize" && (
-              <div className="grid gap-6 lg:grid-cols-2">
+              <div className="bn-tab-panel grid gap-6 lg:grid-cols-2">
                 <form
                   onSubmit={handleSaveSettings}
                   className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6"
@@ -1093,10 +1093,10 @@ export function DashboardClient({
                   <button
                     type="submit"
                     disabled={savingSettings}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 disabled:opacity-60"
+                    className="bn-btn bn-btn-shimmer inline-flex w-full items-center justify-center gap-2 rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 disabled:opacity-60"
                   >
                     {savingSettings && <Loader2 className="h-4 w-4 animate-spin" />}
-                    Save Settings
+                    {savingSettings ? "Saving..." : "Save Settings"}
                   </button>
                 </form>
 
@@ -1116,7 +1116,7 @@ export function DashboardClient({
                       <button
                         type="button"
                         onClick={() => void copyToClipboard(embedSnippet, "snippet")}
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--pine)] px-3 py-1.5 text-xs font-medium text-white hover:bg-[var(--pine-hover)]"
+                        className="bn-btn bn-btn-shimmer inline-flex items-center gap-1.5 rounded-lg bg-[var(--pine)] px-3 py-1.5 text-xs font-medium text-white hover:bg-[var(--pine-hover)]"
                       >
                         {copiedSnippet ? (
                           <Check className="h-3.5 w-3.5" />
@@ -1170,7 +1170,7 @@ export function DashboardClient({
 
             {/* LEADS TAB */}
             {activeTab === "leads" && (
-              <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+              <div className="bn-tab-panel overflow-hidden rounded-2xl border border-slate-200 bg-white">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-5 py-3.5">
                   <h2 className="text-sm font-semibold text-slate-900">
                     Captured Leads ({leads.length})
@@ -1227,7 +1227,7 @@ export function DashboardClient({
 
             {/* UNANSWERED TAB */}
             {activeTab === "unanswered" && (
-              <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+              <div className="bn-tab-panel overflow-hidden rounded-2xl border border-slate-200 bg-white">
                 <div className="border-b border-slate-200 px-5 py-3.5">
                   <h2 className="text-sm font-semibold text-slate-900">
                     Missed Questions ({unansweredLogs.length})

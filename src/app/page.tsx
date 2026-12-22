@@ -80,7 +80,7 @@ export default function HomePage() {
             </Link>
             <Link
               href="/dashboard"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--ink)] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#262d2e]"
+              className="bn-btn inline-flex items-center gap-1.5 rounded-lg bg-[var(--ink)] px-4 py-2 text-sm font-semibold text-white hover:bg-[#262d2e]"
             >
               Try free
             </Link>
@@ -92,7 +92,7 @@ export default function HomePage() {
         {/* Clean product-first hero */}
         <section className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-5 pb-16 pt-12 sm:px-8 sm:pt-16 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <div className="mb-5 inline-flex items-center gap-3 rounded-2xl bg-[var(--ink)] px-3.5 py-2.5 shadow-sm">
+            <div className="bn-enter mb-5 inline-flex items-center gap-3 rounded-2xl bg-[var(--ink)] px-3.5 py-2.5 shadow-sm">
               <BotNovaMark size={38} animated />
               <div className="pr-1 leading-tight">
                 <p className="text-xs font-semibold text-white">BotNova Builder</p>
@@ -102,28 +102,28 @@ export default function HomePage() {
               </div>
             </div>
 
-            <h1 className="text-4xl font-bold leading-[1.08] tracking-[-0.03em] text-[var(--ink)] sm:text-[3.25rem]">
+            <h1 className="bn-enter-delay-1 text-4xl font-bold leading-[1.08] tracking-[-0.03em] text-[var(--ink)] sm:text-[3.25rem]">
               Build custom chatbots from your PDFs.
             </h1>
 
-            <p className="mt-4 max-w-lg text-[1.05rem] leading-relaxed text-[var(--ink-muted)]">
+            <p className="bn-enter-delay-1 mt-4 max-w-lg text-[1.05rem] leading-relaxed text-[var(--ink-muted)]">
               BotNova helps you create your own support bots from brochures,
               FAQs, or price lists. Every bot you build answers only from your
               PDF with page numbers — and asks for email or phone when something
               is missing.
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+            <div className="bn-enter-delay-2 mt-7 flex flex-wrap items-center gap-3">
               <Link
                 href="/login"
-                className="inline-flex items-center gap-2 rounded-xl bg-[var(--pine)] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[var(--pine-hover)]"
+                className="bn-btn bn-btn-shimmer group inline-flex items-center gap-2 rounded-xl bg-[var(--pine)] px-5 py-3 text-sm font-semibold text-white hover:bg-[var(--pine-hover)]"
               >
                 Build your free bot
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </Link>
               <a
                 href="#demo"
-                className="inline-flex items-center gap-2 rounded-xl border border-[var(--line-strong)] bg-white px-5 py-3 text-sm font-semibold text-[var(--ink)] transition hover:bg-[var(--surface-warm)]"
+                className="bn-btn inline-flex items-center gap-2 rounded-xl border border-[var(--line-strong)] bg-white px-5 py-3 text-sm font-semibold text-[var(--ink)] hover:bg-[var(--surface-warm)]"
               >
                 See a sample bot
               </a>
@@ -136,7 +136,7 @@ export default function HomePage() {
           </div>
 
           {/* Realistic mini website mockup showing the floating widget in context */}
-          <div className="lg:col-span-6">
+          <div className="bn-enter-delay-3 lg:col-span-6">
             <div className="overflow-hidden rounded-2xl border border-[var(--line-strong)] bg-[var(--surface-warm)] shadow-[0_20px_60px_-24px_rgba(17,21,22,0.18)]">
               {/* Browser top bar */}
               <div className="flex items-center gap-2 border-b border-[var(--line)] bg-white px-4 py-2.5">
@@ -221,7 +221,7 @@ export default function HomePage() {
             {STEPS.map((item) => (
               <div
                 key={item.step}
-                className="rounded-2xl border border-[var(--line)] bg-[var(--surface-warm)]/60 p-6"
+                className="bn-card-hover rounded-2xl border border-[var(--line)] bg-[var(--surface-warm)]/60 p-6"
               >
                 <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--ink)] text-sm font-bold text-white">
                   {item.step}
@@ -282,10 +282,10 @@ export default function HomePage() {
             </div>
             <Link
               href="/login"
-              className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-[var(--ink)] transition hover:bg-[#edf1f1]"
+              className="bn-btn group inline-flex shrink-0 items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-[var(--ink)] hover:bg-[#edf1f1]"
             >
               Create free bot
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </Link>
           </div>
         </section>

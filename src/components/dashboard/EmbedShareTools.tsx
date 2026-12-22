@@ -157,14 +157,14 @@ export function EmbedShareTools({
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#0f5c4d] px-3 py-1.5 text-xs font-medium text-white transition hover:bg-[#0b4a3e]"
+            className="bn-btn bn-btn-shimmer inline-flex items-center gap-1.5 rounded-lg bg-[#0f5c4d] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#0b4a3e]"
           >
             <MessageCircle className="h-3.5 w-3.5" />
             WhatsApp
           </a>
           <a
             href={mailtoHref}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--line-strong)] bg-white px-3 py-1.5 text-xs font-medium text-[var(--ink)] transition hover:bg-[var(--surface-warm)]"
+            className="bn-btn inline-flex items-center gap-1.5 rounded-lg border border-[var(--line-strong)] bg-white px-3 py-1.5 text-xs font-medium text-[var(--ink)] hover:bg-[var(--surface-warm)]"
           >
             <Mail className="h-3.5 w-3.5" />
             Email
@@ -172,7 +172,7 @@ export function EmbedShareTools({
           <button
             type="button"
             onClick={() => void handleCopyDevMessage()}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--line-strong)] bg-white px-3 py-1.5 text-xs font-medium text-[var(--ink)] transition hover:bg-[var(--surface-warm)]"
+            className="bn-btn inline-flex items-center gap-1.5 rounded-lg border border-[var(--line-strong)] bg-white px-3 py-1.5 text-xs font-medium text-[var(--ink)] hover:bg-[var(--surface-warm)]"
           >
             {copiedDevMsg ? (
               <Check className="h-3.5 w-3.5 text-[var(--pine)]" />
@@ -265,7 +265,7 @@ export function EmbedShareTools({
           type="button"
           disabled={!qrDataUrl}
           onClick={handleDownloadQr}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[var(--line-strong)] bg-white px-3 py-1.5 text-xs font-medium text-[var(--ink)] transition hover:bg-[var(--surface-warm)] disabled:opacity-50"
+          className="bn-btn inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[var(--line-strong)] bg-white px-3 py-1.5 text-xs font-medium text-[var(--ink)] hover:bg-[var(--surface-warm)] disabled:opacity-50"
         >
           <Download className="h-3.5 w-3.5" />
           Download QR

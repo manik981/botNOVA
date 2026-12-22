@@ -194,7 +194,7 @@ export function LiveDemoSandbox({ liveBotId }: LiveDemoSandboxProps) {
                   key={item.label}
                   type="button"
                   onClick={() => sendPrompt(item.prompt)}
-                  className="rounded-full border border-[var(--line)] bg-[var(--surface-warm)] px-3 py-1 text-xs font-medium text-[var(--ink)] transition hover:border-[var(--pine)] hover:bg-[var(--pine-tint)] hover:text-[var(--pine)]"
+                  className="bn-btn rounded-full border border-[var(--line)] bg-[var(--surface-warm)] px-3 py-1 text-xs font-medium text-[var(--ink)] hover:border-[var(--pine)] hover:bg-[var(--pine-tint)] hover:text-[var(--pine)]"
                 >
                   {item.label}
                 </button>
@@ -208,7 +208,7 @@ export function LiveDemoSandbox({ liveBotId }: LiveDemoSandboxProps) {
                   className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}
                 >
                   <div
-                    className={`max-w-[86%] rounded-2xl px-3.5 py-2.5 ${
+                    className={`bn-msg-in max-w-[86%] rounded-2xl px-3.5 py-2.5 ${
                       msg.role === "user"
                         ? "rounded-br-sm bg-[var(--pine)] text-sm text-white"
                         : "rounded-bl-sm border border-[var(--line)] bg-white text-[var(--ink)]"
@@ -278,7 +278,7 @@ export function LiveDemoSandbox({ liveBotId }: LiveDemoSandboxProps) {
               <button
                 type="submit"
                 aria-label="Send demo message"
-                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--ink)] text-white transition hover:bg-[#262d2e]"
+                className="bn-btn inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--ink)] text-white hover:bg-[#262d2e]"
               >
                 <Send className="h-4 w-4" />
               </button>

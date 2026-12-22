@@ -328,7 +328,7 @@ export function EmbedChatClient({
                 className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}
               >
                 <div
-                  className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 shadow-xs ${
+                  className={`bn-msg-in max-w-[88%] rounded-2xl px-3.5 py-2.5 shadow-xs ${
                     msg.role === "user"
                       ? "text-sm text-white"
                       : "border border-slate-200 bg-white text-slate-900"
@@ -396,10 +396,14 @@ export function EmbedChatClient({
             ))}
 
             {sending && (
-              <div className="flex justify-start">
-                <div className="inline-flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-3.5 py-2 text-xs text-slate-500">
-                  <Loader2 className="h-3.5 w-3.5 animate-spin text-blue-600" />
-                  Thinking...
+              <div className="bn-msg-in flex justify-start">
+                <div className="inline-flex items-center gap-2.5 rounded-2xl rounded-bl-sm border border-slate-200 bg-white px-3.5 py-2.5 text-xs text-slate-500">
+                  <span className="bn-typing-dots" aria-hidden="true">
+                    <span />
+                    <span />
+                    <span />
+                  </span>
+                  <span>Thinking...</span>
                 </div>
               </div>
             )}
@@ -434,10 +438,14 @@ export function EmbedChatClient({
               type="submit"
               disabled={sending || !input.trim()}
               aria-label="Send message"
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white transition disabled:cursor-not-allowed disabled:opacity-50"
+              className="bn-btn inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white disabled:cursor-not-allowed disabled:opacity-50"
               style={{ backgroundColor: safeAccent }}
             >
-              <Send className="h-4 w-4" />
+              {sending ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                <Send className="h-4 w-4" />
+              )}
             </button>
           </form>
         </>
