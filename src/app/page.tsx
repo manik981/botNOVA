@@ -1,6 +1,7 @@
 import Link from "next/link";
 import {
   ArrowRight,
+  ChevronDown,
   Code2,
   Cpu,
   Lock,
@@ -70,6 +71,56 @@ const HERO_SPECS = [
   { label: "Trial", value: "72h · 20 msgs" },
 ];
 
+const PLATFORM_SNIPPETS = [
+  {
+    platform: "Plain HTML",
+    hint: "Paste before </body> in every .html page (or your shared footer template).",
+  },
+  {
+    platform: "WordPress",
+    hint: "Use WPCode (free plugin) → Header & Footer → Footer, or Theme File Editor → footer.php.",
+  },
+  {
+    platform: "Shopify",
+    hint: "Online Store → Themes → Edit code → layout/theme.liquid (right above </body>).",
+  },
+  {
+    platform: "Wix",
+    hint: "Dashboard → Settings → Custom Code → + Add Custom Code → Body - end → All pages.",
+  },
+  {
+    platform: "Squarespace",
+    hint: "Website → Pages → Website Tools → Code Injection → Footer.",
+  },
+  {
+    platform: "Webflow",
+    hint: "Site settings → Custom code → Footer code.",
+  },
+  {
+    platform: "Next.js / React",
+    hint: 'Add <Script src="..." data-bot-id="..." strategy="afterInteractive" /> in your root layout (or index.html before </body> for Vite/CRA).',
+  },
+];
+
+const SIMPLE_FAQS = [
+  {
+    q: "Will the script slow down my website or break my design?",
+    a: "No. The widget loads asynchronously inside an isolated Shadow DOM, so it never clashes with your site CSS, and the chat iframe only loads when a visitor clicks the bubble.",
+  },
+  {
+    q: "Do I need to re-paste the script when I update my bot?",
+    a: "No. Changes to your bot name, primary color, welcome message, or corner position update automatically from your BotNova dashboard.",
+  },
+  {
+    q: "My chat bubble is not showing up — what should I check?",
+    a: "Check three things: (1) your exact live domain is saved under Allowed Websites (click Save Settings), (2) your bot is still active within its 72-hour trial window and 20-message limit, and (3) your site cache is cleared (try Ctrl + Shift + R / Cmd + Shift + R).",
+  },
+  {
+    q: "What if I don't want to paste code myself?",
+    a: "In Customize & Embed, use the 1-click Send to My Developer buttons (WhatsApp, Email, or Copy message) to forward the ready-made setup note straight to your freelancer or agency. You can also share or print the downloadable QR code.",
+  },
+];
+
 export default function HomePage() {
   const liveBotId = isLiveDemoConfigured() ? getDemoBotPublicId() : null;
   const appOrigin = getPublicAppUrl() || "https://bot-nova-ivory.vercel.app";
@@ -96,6 +147,9 @@ export default function HomePage() {
             </a>
             <a href="#safety" className="transition hover:text-[var(--t-ink)]">
               Security
+            </a>
+            <a href="#faq" className="transition hover:text-[var(--t-ink)]">
+              FAQ
             </a>
           </nav>
 
@@ -361,6 +415,117 @@ export default function HomePage() {
                 </div>
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* Q&A: Universal Setup Instructions & Good to Know */}
+        <section
+          id="faq"
+          className="mx-auto max-w-6xl scroll-mt-20 px-5 pb-16 sm:px-8 sm:pb-20"
+        >
+          <div className="mb-7 max-w-xl">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--t-accent)]">
+              Q&amp;A
+            </p>
+            <h2 className="mt-1.5 text-2xl font-bold tracking-[-0.025em] text-[var(--t-ink)] sm:text-3xl">
+              Setup instructions &amp; good to know
+            </h2>
+            <p className="mt-2 text-sm text-[var(--t-ink-muted)]">
+              Quick answers for adding your BotNova bot to any website.
+            </p>
+          </div>
+
+          <div className="space-y-3">
+            {/* Expanded-by-default universal install Q&A */}
+            <details
+              open
+              className="group bn-panel overflow-hidden rounded-2xl"
+            >
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold text-[var(--t-ink)] sm:px-6 [&::-webkit-details-marker]:hidden">
+                <span>How do I add my BotNova bot to any website?</span>
+                <ChevronDown className="h-4 w-4 shrink-0 text-[var(--t-ink-muted)] transition-transform duration-200 group-open:rotate-180" />
+              </summary>
+              <div className="space-y-4 border-t border-[var(--t-line)] bg-[var(--t-surface-2)] px-5 py-5 text-sm leading-relaxed text-[var(--t-ink-soft)] sm:px-6">
+                <ol className="list-decimal space-y-2 pl-5">
+                  <li>
+                    <strong className="text-[var(--t-ink)]">
+                      Allow your website in BotNova:
+                    </strong>{" "}
+                    Open <strong>Dashboard → Customize &amp; Embed → Allowed Websites</strong>,
+                    type your domain (for example{" "}
+                    <code className="rounded bg-white px-1.5 py-0.5 font-mono text-xs text-[var(--t-accent)]">
+                      yourwebsite.com
+                    </code>
+                    ), click <strong>Add</strong>, and hit{" "}
+                    <strong>Save Settings</strong>. Both{" "}
+                    <code className="font-mono text-xs">https://</code> and{" "}
+                    <code className="font-mono text-xs">www.</code> are allowed
+                    automatically.
+                  </li>
+                  <li>
+                    <strong className="text-[var(--t-ink)]">
+                      Copy your 1-line script:
+                    </strong>{" "}
+                    Grab the snippet from <strong>1-Line Embed Snippet</strong>{" "}
+                    in your dashboard:
+                    <pre className="mt-2 overflow-x-auto rounded-lg bg-[var(--t-hardware)] p-3 font-mono text-[11px] text-[#d6ece9]">
+                      <code>{sampleScript}</code>
+                    </pre>
+                  </li>
+                  <li>
+                    <strong className="text-[var(--t-ink)]">
+                      Paste it right before{" "}
+                      <code className="font-mono text-xs">&lt;/body&gt;</code>{" "}
+                      (global footer):
+                    </strong>
+                    <div className="mt-2.5 grid gap-2 sm:grid-cols-2">
+                      {PLATFORM_SNIPPETS.map((item) => (
+                        <div
+                          key={item.platform}
+                          className="rounded-lg border border-[var(--t-line)] bg-white px-3 py-2 text-xs leading-relaxed"
+                        >
+                          <p className="font-semibold text-[var(--t-ink)]">
+                            {item.platform}
+                          </p>
+                          <p className="mt-0.5 text-[var(--t-ink-muted)]">
+                            {item.hint}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </li>
+                  <li>
+                    <strong className="text-[var(--t-ink)]">
+                      Save &amp; hard-refresh:
+                    </strong>{" "}
+                    Publish your site and press{" "}
+                    <code className="rounded bg-white px-1.5 py-0.5 font-mono text-xs">
+                      Ctrl + Shift + R
+                    </code>{" "}
+                    (or{" "}
+                    <code className="rounded bg-white px-1.5 py-0.5 font-mono text-xs">
+                      Cmd + Shift + R
+                    </code>
+                    ) to see the floating chat bubble.
+                  </li>
+                </ol>
+              </div>
+            </details>
+
+            {SIMPLE_FAQS.map((item) => (
+              <details
+                key={item.q}
+                className="group bn-panel overflow-hidden rounded-2xl"
+              >
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold text-[var(--t-ink)] sm:px-6 [&::-webkit-details-marker]:hidden">
+                  <span>{item.q}</span>
+                  <ChevronDown className="h-4 w-4 shrink-0 text-[var(--t-ink-muted)] transition-transform duration-200 group-open:rotate-180" />
+                </summary>
+                <div className="border-t border-[var(--t-line)] bg-[var(--t-surface-2)] px-5 py-4 text-sm leading-relaxed text-[var(--t-ink-muted)] sm:px-6">
+                  {item.a}
+                </div>
+              </details>
+            ))}
           </div>
         </section>
 
