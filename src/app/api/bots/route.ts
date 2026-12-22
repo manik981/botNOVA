@@ -2,6 +2,12 @@ import { randomBytes } from "crypto";
 import { NextResponse, type NextRequest } from "next/server";
 import { requireUser } from "@/lib/auth/session";
 import { BOTNOVA_LIMITS, DEFAULT_WELCOME_MSG } from "@/lib/constants";
+import {
+  consumeBotCreationQuota,
+  getBotCreationQuota,
+  linkBotCreationEvent,
+  refundBotCreationEvent,
+} from "@/lib/bots/creation-quota";
 import { getMaxBotsPerUser } from "@/lib/env";
 import { handleUnexpectedRouteError, jsonError } from "@/lib/http";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -13,19 +19,22 @@ export async function GET() {
     if (auth.error) return jsonError("Unauthorized.", 401);
 
     const supabase = await createSupabaseServerClient();
-    const { data, error } = await supabase
-      .from("bots")
-      .select(
-        "id, public_bot_id, owner_id, name, primary_color, welcome_msg, avatar_url, position, allowed_domains, plan, status, msg_limit, msg_used, max_file_bytes, max_pages, max_tokens_ingested, expires_at, created_at"
-      )
-      .eq("owner_id", auth.user.id)
-      .order("created_at", { ascending: false });
+    const [{ data, error }, creationQuota] = await Promise.all([
+      supabase
+        .from("bots")
+        .select(
+          "id, public_bot_id, owner_id, name, primary_color, welcome_msg, avatar_url, position, allowed_domains, plan, status, msg_limit, msg_used, max_file_bytes, max_pages, max_tokens_ingested, expires_at, created_at"
+        )
+        .eq("owner_id", auth.user.id)
+        .order("created_at", { ascending: false }),
+      getBotCreationQuota(auth.user.id),
+    ]);
 
     if (error) {
       return jsonError("Failed to fetch bots.", 500);
     }
 
-    return NextResponse.json({ bots: data ?? [] });
+    return NextResponse.json({ bots: data ?? [], creationQuota });
   } catch (err) {
     return handleUnexpectedRouteError(err);
   }
@@ -67,7 +76,19 @@ export async function POST(request: NextRequest) {
 
     if ((count ?? 0) >= maxBots) {
       return jsonError(
-        `Free-tier limit reached: maximum ${maxBots} trial bot${maxBots === 1 ? "" : "s"} per account.`,
+        `Active bot limit reached: maximum ${maxBots} active trial bot${maxBots === 1 ? "" : "s"} at a time. Delete your current bot to create another (up to ${BOTNOVA_LIMITS.MAX_BOT_CREATIONS_PER_WINDOW} creations every ${BOTNOVA_LIMITS.BOT_CREATION_WINDOW_DAYS} days).`,
+        403
+      );
+    }
+
+    // Enforce rolling 29-day creation limit (3 bots max, including deleted bots)
+    const quotaResult = await consumeBotCreationQuota(auth.user.id);
+    if (!quotaResult.allowed) {
+      const resetNote = quotaResult.quota.resetAt
+        ? ` Next slot opens ${new Date(quotaResult.quota.resetAt).toLocaleDateString()}.`
+        : "";
+      return jsonError(
+        `Bot creation limit reached: you can create up to ${quotaResult.quota.limit} bots every ${quotaResult.quota.windowDays} days (deleted bots still count).${resetNote}`,
         403
       );
     }
@@ -101,10 +122,16 @@ export async function POST(request: NextRequest) {
       .single();
 
     if (insertError || !created) {
+      await refundBotCreationEvent(quotaResult.eventId);
       return jsonError("Failed to create bot.", 500);
     }
 
-    return NextResponse.json({ bot: created }, { status: 201 });
+    await linkBotCreationEvent(quotaResult.eventId, created.id);
+
+    return NextResponse.json(
+      { bot: created, creationQuota: quotaResult.quota },
+      { status: 201 }
+    );
   } catch (err) {
     return handleUnexpectedRouteError(err);
   }

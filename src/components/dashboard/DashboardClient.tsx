@@ -34,6 +34,7 @@ import { buildCsv } from "@/lib/security/csv";
 import { expandSmartDomainInput } from "@/lib/security/domains";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import type {
+  BotCreationQuota,
   BotRow,
   DocumentRow,
   LeadRow,
@@ -52,6 +53,7 @@ interface DashboardClientProps {
   initialDocuments: DocumentRow[];
   initialLeads: LeadRow[];
   initialUnansweredLogs: UnansweredLogRow[];
+  initialCreationQuota: BotCreationQuota;
   configuredAppUrl: string;
 }
 
@@ -86,11 +88,14 @@ export function DashboardClient({
   initialDocuments,
   initialLeads,
   initialUnansweredLogs,
+  initialCreationQuota,
   configuredAppUrl,
 }: DashboardClientProps) {
   const router = useRouter();
   const [activeTab, setActiveTab] = useState<TabId>("overview");
   const [bot, setBot] = useState<BotRow | null>(initialBot);
+  const [creationQuota, setCreationQuota] =
+    useState<BotCreationQuota>(initialCreationQuota);
   const [documents, setDocuments] = useState<DocumentRow[]>(initialDocuments);
   const [leads, setLeads] = useState<LeadRow[]>(initialLeads);
   const [unansweredLogs, setUnansweredLogs] =
@@ -280,12 +285,25 @@ export function DashboardClient({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name: trimmed }),
       });
-      const json = (await res.json()) as { bot?: BotRow; error?: string };
+      const json = (await res.json()) as {
+        bot?: BotRow;
+        creationQuota?: BotCreationQuota;
+        error?: string;
+      };
       if (!res.ok || !json.bot) {
         setErrorBanner(json.error ?? "Failed to create bot.");
         return;
       }
       setBot(json.bot);
+      if (json.creationQuota) {
+        setCreationQuota(json.creationQuota);
+      } else {
+        setCreationQuota((prev) => ({
+          ...prev,
+          used: prev.used + 1,
+          remaining: Math.max(0, prev.limit - (prev.used + 1)),
+        }));
+      }
       setEditName(json.bot.name);
       setEditColor(json.bot.primary_color);
       setEditWelcome(json.bot.welcome_msg);
@@ -451,10 +469,17 @@ export function DashboardClient({
       const res = await fetch(`/api/bots/${encodeURIComponent(bot.id)}`, {
         method: "DELETE",
       });
-      const json = (await res.json()) as { deleted?: boolean; error?: string };
+      const json = (await res.json()) as {
+        deleted?: boolean;
+        creationQuota?: BotCreationQuota;
+        error?: string;
+      };
       if (!res.ok || !json.deleted) {
         setErrorBanner(json.error ?? "Could not delete bot.");
         return;
+      }
+      if (json.creationQuota) {
+        setCreationQuota(json.creationQuota);
       }
       setBot(null);
       setDocuments([]);
@@ -645,9 +670,28 @@ export function DashboardClient({
               Create your free trial chatbot
             </h1>
             <p className="mt-1.5 text-sm text-[var(--t-ink-muted)]">
-              V1 free trial includes 1 bot, up to 2 PDFs (10 MB total) / 50 pages / 20,000
+              V1 free trial includes 1 active bot, up to 2 PDFs (10 MB total) / 50 pages / 20,000
               tokens, 20 messages, and a 72-hour active window.
             </p>
+            <div className="mt-4 rounded-xl border border-[var(--t-line)] bg-[var(--t-surface-2)] px-3.5 py-2.5">
+              <div className="flex items-center justify-between font-mono text-[11px]">
+                <span className="text-[var(--t-ink-muted)]">
+                  {creationQuota.windowDays}-day bot creation limit
+                </span>
+                <span className="font-semibold text-[var(--t-ink)]">
+                  {creationQuota.used} / {creationQuota.limit} used
+                </span>
+              </div>
+              {creationQuota.remaining <= 0 && (
+                <p className="mt-1.5 text-xs font-medium text-[var(--t-amber)]" suppressHydrationWarning>
+                  Limit reached (deleted bots still count). Resets{" "}
+                  {creationQuota.resetAt
+                    ? new Date(creationQuota.resetAt).toLocaleString()
+                    : `in ${creationQuota.windowDays} days`}
+                  .
+                </p>
+              )}
+            </div>
             <form onSubmit={handleCreateBot} className="mt-5 space-y-4">
               <div>
                 <label
@@ -660,24 +704,29 @@ export function DashboardClient({
                   id="new-bot-name"
                   type="text"
                   required
+                  disabled={creationQuota.remaining <= 0}
                   maxLength={80}
                   value={newBotName}
                   onChange={(e) => setNewBotName(e.target.value)}
                   placeholder="e.g., Acme Solar FAQ Assistant"
-                  className="bn-input-tech w-full rounded-lg px-3 py-2.5 text-sm"
+                  className="bn-input-tech w-full rounded-lg px-3 py-2.5 text-sm disabled:cursor-not-allowed disabled:opacity-60"
                 />
               </div>
               <button
                 type="submit"
-                disabled={creatingBot}
-                className="bn-btn bn-btn-shimmer inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--t-hardware)] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#2a363a] disabled:opacity-60"
+                disabled={creatingBot || creationQuota.remaining <= 0}
+                className="bn-btn bn-btn-shimmer inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--t-hardware)] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#2a363a] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {creatingBot ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
                 ) : (
                   <Plus className="h-4 w-4" />
                 )}
-                {creatingBot ? "Creating..." : "Create Trial Bot"}
+                {creatingBot
+                  ? "Creating..."
+                  : creationQuota.remaining <= 0
+                    ? `Limit Reached (${creationQuota.limit}/${creationQuota.limit} in ${creationQuota.windowDays}d)`
+                    : "Create Trial Bot"}
               </button>
             </form>
           </div>
@@ -745,6 +794,10 @@ export function DashboardClient({
                     </p>
                     <p className="mt-1 font-mono text-xs text-[var(--t-ink-muted)]">
                       {bot.public_bot_id}
+                    </p>
+                    <p className="mt-1 font-mono text-[11px] text-[var(--t-ink-muted)]">
+                      Creations ({creationQuota.windowDays}d): {creationQuota.used} /{" "}
+                      {creationQuota.limit}
                     </p>
                   </div>
 
@@ -853,7 +906,10 @@ export function DashboardClient({
                       <p className="mt-1 max-w-xl text-sm text-[#912018]">
                         Removes <strong>{bot.name}</strong> along with all
                         uploaded PDFs, saved answers, captured leads, missed
-                        questions, and access requests. This cannot be undone.
+                        questions, and access requests. Deleted bots still count
+                        toward your {creationQuota.limit} bots per{" "}
+                        {creationQuota.windowDays} days limit. This cannot be
+                        undone.
                       </p>
                     </div>
                     {!confirmDeleteOpen && (

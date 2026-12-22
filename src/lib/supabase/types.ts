@@ -101,3 +101,11 @@ export interface ChatResponsePayload {
   message: string;
   citations: Citation[];
 }
+
+export interface BotCreationQuota {
+  used: number;
+  limit: number;
+  remaining: number;
+  windowDays: number;
+  resetAt: string | null;
+}

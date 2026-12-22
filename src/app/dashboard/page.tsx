@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/auth/session";
+import { getBotCreationQuota } from "@/lib/bots/creation-quota";
 import { getPublicAppUrl } from "@/lib/env";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import type {
@@ -20,13 +21,16 @@ export default async function DashboardPage() {
 
   const supabase = await createSupabaseServerClient();
 
-  const { data: botsData } = await supabase
-    .from("bots")
-    .select(
-      "id, public_bot_id, owner_id, name, primary_color, welcome_msg, avatar_url, position, allowed_domains, plan, status, msg_limit, msg_used, max_file_bytes, max_pages, max_tokens_ingested, expires_at, created_at"
-    )
-    .eq("owner_id", auth.user.id)
-    .order("created_at", { ascending: false });
+  const [{ data: botsData }, creationQuota] = await Promise.all([
+    supabase
+      .from("bots")
+      .select(
+        "id, public_bot_id, owner_id, name, primary_color, welcome_msg, avatar_url, position, allowed_domains, plan, status, msg_limit, msg_used, max_file_bytes, max_pages, max_tokens_ingested, expires_at, created_at"
+      )
+      .eq("owner_id", auth.user.id)
+      .order("created_at", { ascending: false }),
+    getBotCreationQuota(auth.user.id),
+  ]);
 
   const bots = (botsData ?? []).map((b) => ({
     ...b,
@@ -73,6 +77,7 @@ export default async function DashboardPage() {
       initialDocuments={documents}
       initialLeads={leads}
       initialUnansweredLogs={unansweredLogs}
+      initialCreationQuota={creationQuota}
       configuredAppUrl={getPublicAppUrl()}
     />
   );

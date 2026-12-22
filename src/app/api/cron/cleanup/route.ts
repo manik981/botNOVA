@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { BOTNOVA_LIMITS } from "@/lib/constants";
+import { getBotCreationWindowCutoffIso } from "@/lib/bots/creation-quota";
 import { getCronSecret } from "@/lib/env";
 import { handleUnexpectedRouteError, jsonError } from "@/lib/http";
 import { extractBearerSecretValid } from "@/lib/security/session";
@@ -32,6 +33,7 @@ export async function GET(request: NextRequest) {
       now - BOTNOVA_LIMITS.ABANDONED_UPLOAD_HOURS * 60 * 60 * 1000
     ).toISOString();
     const staleRateLimitCutoffIso = new Date(now - 24 * 60 * 60 * 1000).toISOString();
+    const creationQuotaCutoffIso = getBotCreationWindowCutoffIso(now);
 
     // 1. Mark active free bots past expires_at as expired
     await admin
@@ -115,6 +117,16 @@ export async function GET(request: NextRequest) {
       .delete({ count: "exact" })
       .lt("window_start", staleRateLimitCutoffIso);
 
+    // 5. Clean up expired bot creation events older than the 29-day rolling window
+    let deletedCreationEvents = 0;
+    const { count: prunedCreationEvents, error: pruneErr } = await admin
+      .from("bot_creation_events")
+      .delete({ count: "exact" })
+      .lte("created_at", creationQuotaCutoffIso);
+    if (!pruneErr) {
+      deletedCreationEvents = prunedCreationEvents ?? 0;
+    }
+
     return NextResponse.json({
       ok: true,
       ranAt: nowIso,
@@ -122,6 +134,7 @@ export async function GET(request: NextRequest) {
       deletedExpiredChunks,
       deletedAbandonedDocs,
       deletedRateLimits: deletedRateLimits ?? 0,
+      deletedCreationEvents,
     });
   } catch (err) {
     return handleUnexpectedRouteError(err);

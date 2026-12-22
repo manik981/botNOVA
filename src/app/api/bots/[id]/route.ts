@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { requireUser } from "@/lib/auth/session";
 import { BOTNOVA_LIMITS } from "@/lib/constants";
+import { getBotCreationQuota } from "@/lib/bots/creation-quota";
 import { handleUnexpectedRouteError, jsonError } from "@/lib/http";
 import { validateAllowedDomainsStrict } from "@/lib/security/domains";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
@@ -158,7 +159,10 @@ export async function DELETE(
       return jsonError("Failed to delete bot.", 500);
     }
 
-    return NextResponse.json({ deleted: true, id: bot.id });
+    // bot_creation_events intentionally survives deletion (bot_id -> null)
+    const creationQuota = await getBotCreationQuota(auth.user.id);
+
+    return NextResponse.json({ deleted: true, id: bot.id, creationQuota });
   } catch (err) {
     return handleUnexpectedRouteError(err);
   }
