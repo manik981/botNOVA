@@ -224,6 +224,23 @@ export function DashboardClient({
     [documents]
   );
 
+  const activeDocs = useMemo(
+    () => documents.filter((d) => d.status !== "failed"),
+    [documents]
+  );
+
+  const totalBytesUsed = useMemo(
+    () => activeDocs.reduce((sum, d) => sum + Number(d.size_bytes ?? 0), 0),
+    [activeDocs]
+  );
+
+  const maxDocsPerBot = BOTNOVA_LIMITS.MAX_DOCS_PER_BOT;
+  const maxTotalBytes = bot?.max_file_bytes
+    ? Math.min(Number(bot.max_file_bytes), BOTNOVA_LIMITS.MAX_FILE_BYTES)
+    : BOTNOVA_LIMITS.MAX_FILE_BYTES;
+  const docLimitReached =
+    activeDocs.length >= maxDocsPerBot || totalBytesUsed >= maxTotalBytes;
+
   const countdown = bot ? formatCountdown(bot.expires_at, nowMs) : null;
   const quotaExceeded = bot ? bot.msg_used >= bot.msg_limit : false;
   const isExpiredOrExhausted = Boolean(
@@ -298,8 +315,20 @@ export function DashboardClient({
       setErrorBanner("The selected PDF file is empty.");
       return;
     }
-    if (file.size > BOTNOVA_LIMITS.MAX_FILE_BYTES) {
-      setErrorBanner("PDF exceeds the 10 MB free-tier upload limit.");
+    if (activeDocs.length >= maxDocsPerBot) {
+      setErrorBanner(
+        `You can upload up to ${maxDocsPerBot} PDF files per bot. Delete an existing PDF to replace it.`
+      );
+      return;
+    }
+    if (totalBytesUsed + file.size > maxTotalBytes) {
+      const remainingMb = Math.max(
+        0,
+        (maxTotalBytes - totalBytesUsed) / (1024 * 1024)
+      ).toFixed(2);
+      setErrorBanner(
+        `Total PDF limit is 10 MB across all files (${remainingMb} MB remaining).`
+      );
       return;
     }
 
@@ -903,14 +932,48 @@ export function DashboardClient({
                     Upload a public PDF brochure or FAQ
                   </h2>
                   <p className="mt-1 text-xs text-slate-500">
-                    Max 10 MB · Max 50 pages · Reads text, tables &amp; embedded
-                    JPEG images/diagrams
+                    Max {maxDocsPerBot} PDFs · 10 MB total combined · Max 50 pages ·
+                    Reads text, tables &amp; embedded JPEG images/diagrams
                   </p>
-                  <label className="bn-btn bn-btn-shimmer mt-4 inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[var(--pine)] px-4 py-2.5 text-sm font-medium text-white hover:bg-[var(--pine-hover)]">
+                  <div className="mx-auto mt-4 max-w-sm">
+                    <div className="flex items-center justify-between text-[11px] font-medium text-slate-600">
+                      <span>
+                        {activeDocs.length} / {maxDocsPerBot} PDFs used
+                      </span>
+                      <span>
+                        {formatBytes(totalBytesUsed)} / 10.00 MB total
+                      </span>
+                    </div>
+                    <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                      <div
+                        className={`h-full rounded-full transition-all ${
+                          docLimitReached ? "bg-amber-500" : "bg-[var(--pine)]"
+                        }`}
+                        style={{
+                          width: `${Math.min(
+                            100,
+                            Math.round((totalBytesUsed / Math.max(1, maxTotalBytes)) * 100)
+                          )}%`,
+                        }}
+                      />
+                    </div>
+                  </div>
+                  <label
+                    className={`bn-btn bn-btn-shimmer mt-4 inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium text-white ${
+                      docLimitReached || uploading || isExpiredOrExhausted
+                        ? "cursor-not-allowed bg-slate-400"
+                        : "cursor-pointer bg-[var(--pine)] hover:bg-[var(--pine-hover)]"
+                    }`}
+                  >
                     {uploading ? (
                       <>
                         <Loader2 className="h-4 w-4 animate-spin" />
                         Processing...
+                      </>
+                    ) : docLimitReached ? (
+                      <>
+                        <FileText className="h-4 w-4" />
+                        Limit reached ({activeDocs.length}/{maxDocsPerBot} PDFs)
                       </>
                     ) : (
                       <>
@@ -921,7 +984,7 @@ export function DashboardClient({
                     <input
                       type="file"
                       accept="application/pdf,.pdf"
-                      disabled={uploading || isExpiredOrExhausted}
+                      disabled={uploading || isExpiredOrExhausted || docLimitReached}
                       onChange={(e) => {
                         const file = e.target.files?.[0] ?? null;
                         e.target.value = "";

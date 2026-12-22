@@ -140,6 +140,7 @@ export async function DELETE(
     // 2. Wipe all dependent rows explicitly before deleting the bot
     await Promise.all([
       admin.from("document_chunks").delete().eq("bot_id", bot.id),
+      admin.from("bot_qa_cache").delete().eq("bot_id", bot.id),
       admin.from("leads").delete().eq("bot_id", bot.id),
       admin.from("unanswered_logs").delete().eq("bot_id", bot.id),
       admin.from("access_requests").delete().eq("bot_id", bot.id),

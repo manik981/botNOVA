@@ -23,7 +23,7 @@ export async function DELETE(
     const supabase = await createSupabaseServerClient();
     const { data: doc, error: docError } = await supabase
       .from("documents")
-      .select("id, storage_path, bots!inner(owner_id)")
+      .select("id, bot_id, storage_path, bots!inner(owner_id)")
       .eq("id", parsedId.data)
       .maybeSingle();
 
@@ -43,8 +43,9 @@ export async function DELETE(
       .from(BOTNOVA_LIMITS.STORAGE_BUCKET)
       .remove([doc.storage_path]);
 
-    // Delete chunks explicitly, then document row (cascades as well)
+    // Delete chunks explicitly, clear stale Q&A cache, then delete document row
     await admin.from("document_chunks").delete().eq("document_id", doc.id);
+    await admin.from("bot_qa_cache").delete().eq("bot_id", doc.bot_id);
     const { error: delError } = await admin
       .from("documents")
       .delete()

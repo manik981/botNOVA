@@ -47,8 +47,39 @@ export async function POST(request: NextRequest) {
       Number(bot.max_file_bytes || BOTNOVA_LIMITS.MAX_FILE_BYTES),
       BOTNOVA_LIMITS.MAX_FILE_BYTES
     );
-    if (parsed.data.sizeBytes > maxAllowedBytes) {
-      return jsonError("File exceeds the 10 MB upload limit.", 400);
+
+    // Enforce cumulative limits across ALL active/non-failed PDFs for this bot
+    const { data: existingDocs, error: existingError } = await supabase
+      .from("documents")
+      .select("id, size_bytes, status")
+      .eq("bot_id", bot.id)
+      .neq("status", "failed");
+
+    if (existingError) {
+      return jsonError("Failed to check existing documents.", 500);
+    }
+
+    const activeDocs = existingDocs ?? [];
+    if (activeDocs.length >= BOTNOVA_LIMITS.MAX_DOCS_PER_BOT) {
+      return jsonError(
+        `You can upload up to ${BOTNOVA_LIMITS.MAX_DOCS_PER_BOT} PDF files per bot. Delete an existing PDF to replace it.`,
+        400
+      );
+    }
+
+    const existingBytes = activeDocs.reduce(
+      (sum, row) => sum + Number((row as { size_bytes?: unknown }).size_bytes ?? 0),
+      0
+    );
+    if (existingBytes + parsed.data.sizeBytes > maxAllowedBytes) {
+      const remainingMb = Math.max(
+        0,
+        (maxAllowedBytes - existingBytes) / (1024 * 1024)
+      ).toFixed(2);
+      return jsonError(
+        `Total PDF size limit is 10 MB across all files (${remainingMb} MB remaining).`,
+        400
+      );
     }
 
     const cleanName = safeFileName(parsed.data.fileName);

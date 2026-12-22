@@ -159,6 +159,54 @@ export async function POST(request: NextRequest) {
       async generateAnswer({ question, history, chunks }) {
         return generateGroundedAnswer({ question, history, chunks });
       },
+      async lookupExactCache({ botId, questionNormalized }) {
+        const { data, error } = await admin
+          .from("bot_qa_cache")
+          .select("id, answer")
+          .eq("bot_id", botId)
+          .eq("question_normalized", questionNormalized)
+          .maybeSingle();
+        if (error || !data) return null;
+        return {
+          id: String((data as { id: string }).id),
+          answer: String((data as { answer: string }).answer),
+        };
+      },
+      async lookupSemanticCache({ botId, queryEmbedding, minSimilarity }) {
+        const { data, error } = await admin.rpc("match_qa_cache", {
+          p_bot_id: botId,
+          p_query_embedding: formatVectorLiteral(queryEmbedding),
+          p_min_similarity: minSimilarity,
+        });
+        if (error || !Array.isArray(data) || data.length === 0) return null;
+        const first = data[0] as { id: string; answer: string };
+        return { id: String(first.id), answer: String(first.answer) };
+      },
+      async recordCacheHit(cacheId) {
+        await admin.rpc("increment_qa_cache_hit", { p_cache_id: cacheId });
+      },
+      async storeCache({
+        botId,
+        questionRaw,
+        questionNormalized,
+        questionEmbedding,
+        answer,
+      }) {
+        await admin.from("bot_qa_cache").upsert(
+          {
+            bot_id: botId,
+            question_raw: questionRaw.slice(0, BOTNOVA_LIMITS.CHAT_MAX_INPUT_CHARS),
+            question_normalized: questionNormalized.slice(
+              0,
+              BOTNOVA_LIMITS.CHAT_MAX_INPUT_CHARS
+            ),
+            question_embedding: formatVectorLiteral(questionEmbedding),
+            answer: answer.slice(0, 4000),
+            last_hit_at: new Date().toISOString(),
+          },
+          { onConflict: "bot_id,question_normalized" }
+        );
+      },
     });
 
     const response = NextResponse.json(result.payload, { status: result.status });

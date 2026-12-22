@@ -76,6 +76,11 @@ export async function GET(request: NextRequest) {
       deletedExpiredChunks = chunkCount ?? 0;
 
       await admin
+        .from("bot_qa_cache")
+        .delete()
+        .in("bot_id", botIds);
+
+      await admin
         .from("documents")
         .delete()
         .in("bot_id", botIds);

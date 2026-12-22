@@ -160,4 +160,73 @@ describe("Gate 5: Upload Validation & Failure Rollback", () => {
       "Embedding request failed with status 429."
     );
   });
+
+  it("rejects cumulative PDF bytes exceeding 10 MB across uploaded documents and clears Q&A cache on ready", async () => {
+    const clearBotQaCache = vi.fn().mockResolvedValue(undefined);
+    const embedChunks = vi.fn();
+
+    // Existing PDF is 6 MB; uploading 5 MB (11 MB total) must be rejected
+    const overRes = await runDocumentIngestion(
+      {
+        documentId: "doc-4",
+        botId: "bot-1",
+        storagePath: "u/b/second.pdf",
+        maxFileBytes: BOTNOVA_LIMITS.MAX_FILE_BYTES,
+        maxPages: 50,
+        maxTokensIngested: 100_000,
+      },
+      {
+        getExistingTokensForBot: async () => 1000,
+        getExistingBytesForBot: async () => 6 * 1024 * 1024,
+        markProcessing: vi.fn().mockResolvedValue(undefined),
+        downloadPdfBytes: async () => new Uint8Array(5 * 1024 * 1024),
+        embedChunks,
+        insertChunks: vi.fn(),
+        deleteChunksForDocument: vi.fn().mockResolvedValue(undefined),
+        markReady: vi.fn(),
+        clearBotQaCache,
+        markFailed: vi.fn().mockResolvedValue(undefined),
+      }
+    );
+
+    expect(overRes.ok).toBe(false);
+    expect(overRes.statusCode).toBe(400);
+    expect(overRes.error).toContain("10 MB");
+    expect(embedChunks).not.toHaveBeenCalled();
+    expect(clearBotQaCache).not.toHaveBeenCalled();
+
+    // Successful ingestion clears Q&A cache so bot uses new PDF facts immediately
+    const okRes = await runDocumentIngestion(
+      {
+        documentId: "doc-5",
+        botId: "bot-1",
+        storagePath: "u/b/ok.pdf",
+        maxFileBytes: BOTNOVA_LIMITS.MAX_FILE_BYTES,
+        maxPages: 50,
+        maxTokensIngested: 100_000,
+      },
+      {
+        getExistingTokensForBot: async () => 100,
+        getExistingBytesForBot: async () => 1024 * 1024,
+        markProcessing: vi.fn().mockResolvedValue(undefined),
+        downloadPdfBytes: async () => new TextEncoder().encode("%PDF-1.7 ok"),
+        extractPages: async () => ({
+          pageCount: 1,
+          pages: [{ pageNumber: 1, text: "Updated clinic pricing page." }],
+        }),
+        embedChunks: async () => ({
+          embeddings: [new Array(768).fill(0.01)],
+          model: "gemini-embedding-2",
+        }),
+        insertChunks: vi.fn().mockResolvedValue(undefined),
+        deleteChunksForDocument: vi.fn().mockResolvedValue(undefined),
+        markReady: vi.fn().mockResolvedValue(undefined),
+        clearBotQaCache,
+        markFailed: vi.fn().mockResolvedValue(undefined),
+      }
+    );
+
+    expect(okRes.ok).toBe(true);
+    expect(clearBotQaCache).toHaveBeenCalledWith("bot-1");
+  });
 });

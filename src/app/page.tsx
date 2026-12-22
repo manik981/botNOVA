@@ -11,7 +11,7 @@ const STEPS = [
   {
     step: "1",
     title: "Upload your PDF",
-    text: "Pick a public brochure, FAQ, menu, or price list (up to 10 MB and 50 pages). BotNova builds a bot that reads text, tables, and embedded diagrams.",
+    text: "Pick up to 2 public PDFs (10 MB total, up to 50 pages). BotNova builds a bot that reads text, tables, and embedded diagrams.",
   },
   {
     step: "2",
@@ -295,7 +295,7 @@ export default function HomePage() {
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 sm:px-8">
           <BotNovaLogo size="sm" />
           <p className="text-xs text-[var(--ink-muted)]">
-            Free trial: 1 bot · 10 MB PDF · 50 pages · 20 messages · 72 hours
+            Free trial: 1 bot · Up to 2 PDFs (10 MB total) · 50 pages · 20 messages · 72 hours
           </p>
         </div>
       </footer>

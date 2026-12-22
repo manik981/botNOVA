@@ -94,6 +94,22 @@ export async function POST(request: NextRequest) {
             0
           );
         },
+        async getExistingBytesForBot(botId, excludeDocumentId) {
+          const { data: rows, error } = await admin
+            .from("documents")
+            .select("size_bytes")
+            .eq("bot_id", botId)
+            .neq("status", "failed")
+            .neq("id", excludeDocumentId);
+          if (error || !rows) return 0;
+          return rows.reduce(
+            (sum, row) => sum + Number((row as { size_bytes: number | null }).size_bytes ?? 0),
+            0
+          );
+        },
+        async clearBotQaCache(botId) {
+          await admin.from("bot_qa_cache").delete().eq("bot_id", botId);
+        },
         async markProcessing(documentId) {
           await admin
             .from("documents")

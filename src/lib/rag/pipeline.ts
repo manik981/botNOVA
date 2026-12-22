@@ -1,5 +1,6 @@
 import { ABSTENTION_MESSAGE, BOTNOVA_LIMITS } from "@/lib/constants";
 import type { ChatTurn } from "@/lib/llm/chat";
+import { isCacheEligibleQuestion, normalizeQuestion } from "@/lib/rag/qa-cache";
 import type {
   BotRow,
   ChatResponsePayload,
@@ -103,6 +104,11 @@ export function capHistoryTurns(
   }));
 }
 
+export interface QaCacheHit {
+  id: string;
+  answer: string;
+}
+
 export interface RunChatPipelineDeps {
   bot: Pick<BotRow, "id" | "status" | "expires_at" | "msg_used" | "msg_limit">;
   question: string;
@@ -128,6 +134,23 @@ export interface RunChatPipelineDeps {
     history: ChatTurn[];
     chunks: HybridChunkMatch[];
   }) => Promise<string>;
+  lookupExactCache?: (params: {
+    botId: string;
+    questionNormalized: string;
+  }) => Promise<QaCacheHit | null>;
+  lookupSemanticCache?: (params: {
+    botId: string;
+    queryEmbedding: number[];
+    minSimilarity: number;
+  }) => Promise<QaCacheHit | null>;
+  recordCacheHit?: (cacheId: string) => Promise<void>;
+  storeCache?: (params: {
+    botId: string;
+    questionRaw: string;
+    questionNormalized: string;
+    questionEmbedding: number[];
+    answer: string;
+  }) => Promise<void>;
 }
 
 export function buildExpiredResponse(
@@ -163,7 +186,82 @@ export async function runChatPipeline(
   }
 
   const trimmedHistory = capHistoryTurns(deps.history);
+  const questionNormalized = normalizeQuestion(deps.question);
+  const cacheEligible = isCacheEligibleQuestion(deps.question, trimmedHistory.length);
+
+  // Layer 1: Exact normalized Q&A cache hit (skips BOTH Gemini embedding & Qwen LLM)
+  if (cacheEligible && deps.lookupExactCache) {
+    const exactHit = await deps.lookupExactCache({
+      botId: deps.bot.id,
+      questionNormalized,
+    });
+    if (exactHit) {
+      const consumed = await deps.consumeMessage(deps.bot.id);
+      if (!consumed) {
+        const freshReason =
+          deps.bot.status === "suspended"
+            ? "suspended"
+            : Date.parse(deps.bot.expires_at) < (deps.nowMs ?? Date.now())
+              ? "time"
+              : "quota";
+        return {
+          status: 200,
+          payload: buildExpiredResponse(freshReason),
+        };
+      }
+      if (deps.recordCacheHit) {
+        await deps.recordCacheHit(exactHit.id).catch(() => {});
+      }
+      return {
+        status: 200,
+        payload: {
+          abstained: false,
+          showLeadCapture: false,
+          message: exactHit.answer,
+          citations: [],
+        },
+      };
+    }
+  }
+
   const queryEmbedding = await deps.embedQuery(deps.question);
+
+  // Layer 2: Semantic paraphrase cache hit (reuses queryEmbedding, skips Qwen LLM)
+  if (cacheEligible && deps.lookupSemanticCache) {
+    const semHit = await deps.lookupSemanticCache({
+      botId: deps.bot.id,
+      queryEmbedding,
+      minSimilarity: BOTNOVA_LIMITS.QA_CACHE_MIN_SIMILARITY,
+    });
+    if (semHit) {
+      const consumed = await deps.consumeMessage(deps.bot.id);
+      if (!consumed) {
+        const freshReason =
+          deps.bot.status === "suspended"
+            ? "suspended"
+            : Date.parse(deps.bot.expires_at) < (deps.nowMs ?? Date.now())
+              ? "time"
+              : "quota";
+        return {
+          status: 200,
+          payload: buildExpiredResponse(freshReason),
+        };
+      }
+      if (deps.recordCacheHit) {
+        await deps.recordCacheHit(semHit.id).catch(() => {});
+      }
+      return {
+        status: 200,
+        payload: {
+          abstained: false,
+          showLeadCapture: false,
+          message: semHit.answer,
+          citations: [],
+        },
+      };
+    }
+  }
+
   const chunks = await deps.retrieveChunks({
     botId: deps.bot.id,
     queryText: deps.question,
@@ -233,6 +331,19 @@ export async function runChatPipeline(
         citations: [],
       },
     };
+  }
+
+  // Store grounded non-abstained answers in per-bot Q&A cache (best-effort)
+  if (cacheEligible && deps.storeCache) {
+    await deps
+      .storeCache({
+        botId: deps.bot.id,
+        questionRaw: deps.question,
+        questionNormalized,
+        questionEmbedding: queryEmbedding,
+        answer,
+      })
+      .catch(() => {});
   }
 
   return {

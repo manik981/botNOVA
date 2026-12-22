@@ -17,6 +17,7 @@ export interface IngestJobInput {
 
 export interface IngestJobDeps {
   getExistingTokensForBot: (botId: string, excludeDocumentId: string) => Promise<number>;
+  getExistingBytesForBot?: (botId: string, excludeDocumentId: string) => Promise<number>;
   markProcessing: (documentId: string) => Promise<void>;
   downloadPdfBytes: (storagePath: string) => Promise<Uint8Array>;
   extractPages?: typeof extractPdfPages;
@@ -35,6 +36,7 @@ export interface IngestJobDeps {
   ) => Promise<void>;
   deleteChunksForDocument: (documentId: string) => Promise<void>;
   markReady: (documentId: string, pageCount: number, tokenCount: number) => Promise<void>;
+  clearBotQaCache?: (botId: string) => Promise<void>;
   markFailed: (documentId: string, errorMessage: string) => Promise<void>;
 }
 
@@ -58,6 +60,26 @@ export async function runDocumentIngestion(
 
   try {
     const bytes = await deps.downloadPdfBytes(input.storagePath);
+
+    // Re-check combined 10 MB byte budget against actual downloaded bytes
+    if (deps.getExistingBytesForBot) {
+      const existingBytes = await deps.getExistingBytesForBot(
+        input.botId,
+        input.documentId
+      );
+      const maxTotalBytes = input.maxFileBytes || BOTNOVA_LIMITS.MAX_FILE_BYTES;
+      if (existingBytes + bytes.byteLength > maxTotalBytes) {
+        const remainingMb = Math.max(
+          0,
+          (maxTotalBytes - existingBytes) / (1024 * 1024)
+        ).toFixed(2);
+        throw new PdfValidationError(
+          `Total PDF size limit is 10 MB across all files (${remainingMb} MB remaining).`,
+          "FILE_TOO_LARGE"
+        );
+      }
+    }
+
     const { pages, pageCount } = await extractor(
       bytes,
       input.maxFileBytes || BOTNOVA_LIMITS.MAX_FILE_BYTES,
@@ -123,6 +145,11 @@ export async function runDocumentIngestion(
 
     await deps.insertChunks(rows);
     await deps.markReady(input.documentId, pageCount, totalTokens);
+
+    // Invalidate Q&A cache so newly uploaded PDF facts take effect immediately
+    if (deps.clearBotQaCache) {
+      await deps.clearBotQaCache(input.botId).catch(() => {});
+    }
 
     return {
       ok: true,
