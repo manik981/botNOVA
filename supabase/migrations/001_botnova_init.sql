@@ -30,7 +30,7 @@ create table if not exists public.bots (
   msg_used int not null default 0 check (msg_used >= 0),
   max_file_bytes bigint not null default 10485760 check (max_file_bytes > 0),
   max_pages int not null default 50 check (max_pages > 0),
-  max_tokens_ingested int not null default 100000 check (max_tokens_ingested > 0),
+  max_tokens_ingested int not null default 20000 check (max_tokens_ingested > 0),
   expires_at timestamptz not null default (now() + interval '72 hours'),
   created_at timestamptz not null default now()
 );

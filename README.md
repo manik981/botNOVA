@@ -14,7 +14,7 @@
   - **Instant QR Code:** Downloadable `512×512` PNG QR code (`margin: 4` ISO quiet zone, error correction `M`) for each bot's hosted link.
   - **3-Line Platform Guide:** Collapsible install steps for WordPress, Wix, Shopify, and Custom sites.
 - **Per-Bot Q&A Memory Cache:** Exact normalized + semantic paraphrase (`>= 0.92`) cache (`bot_qa_cache`) returns repeated answers instantly with zero LLM cost; auto-cleared whenever PDFs are uploaded or deleted.
-- **Free-Tier Limits (Server-Side):** `1` free bot per account, up to **`2` PDFs (`10 MB` combined total)**, `50` pages, `100,000` estimated tokens, `20` messages (atomic counter + refund on upstream `5xx`/timeout), `72-hour` trial window, and daily cleanup cron (`GET /api/cron/cleanup`, `0 3 * * *`).
+- **Free-Tier Limits (Server-Side):** `1` free bot per account, up to **`2` PDFs (`10 MB` combined total)**, `50` pages, `20,000` estimated tokens, `20` messages (atomic counter + refund on upstream `5xx`/timeout), `72-hour` trial window, and daily cleanup cron (`GET /api/cron/cleanup`, `0 3 * * *`).
 - **Safe Embed Widget:** Zero-dependency `public/widget.js` inside an open Shadow DOM (zero `innerHTML`), lazy-loaded iframe on first click, responsive mobile view, dynamic CSP `frame-ancestors`, and 15-minute HMAC-SHA256 session tokens.
 
 ## Local Development

@@ -2,7 +2,7 @@ export const BOTNOVA_LIMITS = {
   MAX_FILE_BYTES: 10 * 1024 * 1024, // 10 MB total combined across all PDFs per bot
   MAX_DOCS_PER_BOT: 2,
   MAX_PAGES: 50,
-  MAX_TOKENS_INGESTED: 100_000,
+  MAX_TOKENS_INGESTED: 20_000,
   MAX_PDF_IMAGES: 6,
   MIN_PDF_IMAGE_BYTES: 6 * 1024, // Skip tiny icons/bullets < 6 KB
   QA_CACHE_MIN_SIMILARITY: 0.92,

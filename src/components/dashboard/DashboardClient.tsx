@@ -645,7 +645,7 @@ export function DashboardClient({
               Create your free trial chatbot
             </h1>
             <p className="mt-1.5 text-sm text-slate-600">
-              V1 free trial includes 1 bot, up to 10 MB / 50 pages / 100,000
+              V1 free trial includes 1 bot, up to 2 PDFs (10 MB total) / 50 pages / 20,000
               tokens, 20 messages, and a 72-hour active window.
             </p>
             <form onSubmit={handleCreateBot} className="mt-5 space-y-4">
