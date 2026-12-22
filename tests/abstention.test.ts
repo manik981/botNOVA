@@ -89,9 +89,7 @@ describe("Gate 1: Abstention & Jailbreak Guard", () => {
     expect(consumeMessage).toHaveBeenCalledOnce();
     expect(generateAnswer).toHaveBeenCalledOnce();
     expect(payload.abstained).toBe(false);
-    expect(payload.citations).toEqual([
-      { documentId: "d1", fileName: "brochure.pdf", pageNumber: 3 },
-    ]);
+    expect(payload.citations).toEqual([]);
   });
 
   it("triggers lead capture and logs unanswered if model itself returns exact abstention copy on jailbreak", async () => {

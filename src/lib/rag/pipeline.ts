@@ -241,7 +241,8 @@ export async function runChatPipeline(
       abstained: false,
       showLeadCapture: false,
       message: answer,
-      citations: extractUniqueCitations(chunks),
+      // Do not expose internal PDF filenames or source citations to end-user visitors
+      citations: [],
     },
   };
 }

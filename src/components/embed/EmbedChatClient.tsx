@@ -4,7 +4,6 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
   AlertTriangle,
   CheckCircle2,
-  FileText,
   Loader2,
   Send,
   X,
@@ -339,21 +338,6 @@ export function EmbedChatClient({
                     <p className="text-sm whitespace-pre-wrap break-words">{msg.content}</p>
                   ) : (
                     <SafeMarkdown content={msg.content} />
-                  )}
-
-                  {msg.citations && msg.citations.length > 0 && (
-                    <div className="mt-2.5 flex flex-wrap gap-1.5">
-                      {msg.citations.map((c) => (
-                          <span
-                          key={`${c.documentId}-${c.pageNumber ?? "na"}`}
-                          className="inline-flex items-center gap-1 rounded border border-[#b9dad2] bg-[#e8f3f0] px-2 py-0.5 font-mono text-[11px] font-medium text-[#0f5c4d]"
-                        >
-                          <FileText className="h-3 w-3 shrink-0" />
-                          <span className="max-w-[160px] truncate">{c.fileName}</span>
-                          {c.pageNumber ? ` · Page ${c.pageNumber}` : ""}
-                        </span>
-                      ))}
-                    </div>
                   )}
 
                   {msg.showLeadCapture && (
