@@ -106,6 +106,9 @@ export function DashboardClient({
   const [uploading, setUploading] = useState(false);
   const [uploadStatus, setUploadStatus] = useState<string | null>(null);
   const [deletingDocId, setDeletingDocId] = useState<string | null>(null);
+  const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
+  const [deleteConfirmText, setDeleteConfirmText] = useState("");
+  const [deletingBot, setDeletingBot] = useState(false);
 
   // Customize form state
   const [editName, setEditName] = useState(initialBot?.name ?? "");
@@ -402,6 +405,40 @@ export function DashboardClient({
       setErrorBanner("Network error deleting document.");
     } finally {
       setDeletingDocId(null);
+    }
+  }
+
+  async function handleDeleteBot() {
+    if (!bot) return;
+    if (deleteConfirmText.trim() !== bot.name) {
+      setErrorBanner(`Please type "${bot.name}" exactly to confirm deletion.`);
+      return;
+    }
+
+    setErrorBanner(null);
+    setSuccessBanner(null);
+    setDeletingBot(true);
+    try {
+      const res = await fetch(`/api/bots/${encodeURIComponent(bot.id)}`, {
+        method: "DELETE",
+      });
+      const json = (await res.json()) as { deleted?: boolean; error?: string };
+      if (!res.ok || !json.deleted) {
+        setErrorBanner(json.error ?? "Could not delete bot.");
+        return;
+      }
+      setBot(null);
+      setDocuments([]);
+      setLeads([]);
+      setUnansweredLogs([]);
+      setConfirmDeleteOpen(false);
+      setDeleteConfirmText("");
+      setActiveTab("overview");
+      setSuccessBanner("Bot and all of its files, chats, leads, and data were permanently deleted.");
+    } catch {
+      setErrorBanner("Network error while deleting bot.");
+    } finally {
+      setDeletingBot(false);
     }
   }
 
@@ -770,6 +807,84 @@ export function DashboardClient({
                       Open Hosted Chat
                     </a>
                   </div>
+                </div>
+
+                {/* Danger Zone: Permanent Bot Deletion */}
+                <div className="rounded-2xl border border-red-200 bg-red-50/40 p-6">
+                  <div className="flex flex-wrap items-start justify-between gap-4">
+                    <div>
+                      <h2 className="text-base font-semibold text-red-900">
+                        Delete bot permanently
+                      </h2>
+                      <p className="mt-1 max-w-xl text-sm text-red-800/80">
+                        Removes <strong>{bot.name}</strong> along with all
+                        uploaded PDFs, saved answers, captured leads, missed
+                        questions, and access requests. This cannot be undone.
+                      </p>
+                    </div>
+                    {!confirmDeleteOpen && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setConfirmDeleteOpen(true);
+                          setDeleteConfirmText("");
+                        }}
+                        className="bn-btn inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-red-300 bg-white px-4 py-2 text-sm font-semibold text-red-700 hover:bg-red-50"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                        Delete Bot
+                      </button>
+                    )}
+                  </div>
+
+                  {confirmDeleteOpen && (
+                    <div className="mt-4 max-w-md space-y-3 rounded-xl border border-red-200 bg-white p-4">
+                      <label
+                        htmlFor="delete-bot-confirm"
+                        className="block text-xs font-medium text-slate-700"
+                      >
+                        Type <strong>{bot.name}</strong> to permanently delete
+                        everything:
+                      </label>
+                      <input
+                        id="delete-bot-confirm"
+                        type="text"
+                        value={deleteConfirmText}
+                        onChange={(e) => setDeleteConfirmText(e.target.value)}
+                        placeholder={bot.name}
+                        autoComplete="off"
+                        className="w-full rounded-lg border border-red-300 px-3 py-2 text-sm text-slate-900 focus:border-red-600 focus:outline-none focus:ring-2 focus:ring-red-500/20"
+                      />
+                      <div className="flex flex-wrap gap-2">
+                        <button
+                          type="button"
+                          disabled={
+                            deletingBot || deleteConfirmText.trim() !== bot.name
+                          }
+                          onClick={() => void handleDeleteBot()}
+                          className="bn-btn inline-flex items-center gap-2 rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50"
+                        >
+                          {deletingBot ? (
+                            <Loader2 className="h-4 w-4 animate-spin" />
+                          ) : (
+                            <Trash2 className="h-4 w-4" />
+                          )}
+                          {deletingBot ? "Deleting..." : "Permanently Delete"}
+                        </button>
+                        <button
+                          type="button"
+                          disabled={deletingBot}
+                          onClick={() => {
+                            setConfirmDeleteOpen(false);
+                            setDeleteConfirmText("");
+                          }}
+                          className="bn-btn rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
             )}

@@ -1,7 +1,9 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { requireUser } from "@/lib/auth/session";
+import { BOTNOVA_LIMITS } from "@/lib/constants";
 import { handleUnexpectedRouteError, jsonError } from "@/lib/http";
 import { validateAllowedDomainsStrict } from "@/lib/security/domains";
+import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { updateBotSchema, uuidSchema } from "@/lib/validation/schemas";
 
@@ -82,6 +84,80 @@ export async function PATCH(
     }
 
     return NextResponse.json({ bot: data });
+  } catch (err) {
+    return handleUnexpectedRouteError(err);
+  }
+}
+
+export async function DELETE(
+  _request: NextRequest,
+  context: { params: Promise<{ id: string }> }
+) {
+  try {
+    const auth = await requireUser();
+    if (auth.error) return jsonError("Unauthorized.", 401);
+
+    const { id } = await context.params;
+    const idParsed = uuidSchema.safeParse(id);
+    if (!idParsed.success) {
+      return jsonError("Invalid bot ID.", 400);
+    }
+
+    const supabase = await createSupabaseServerClient();
+    const { data: bot, error: fetchError } = await supabase
+      .from("bots")
+      .select("id, owner_id")
+      .eq("id", idParsed.data)
+      .eq("owner_id", auth.user.id)
+      .maybeSingle();
+
+    if (fetchError) {
+      return jsonError("Failed to verify bot ownership.", 500);
+    }
+    if (!bot) {
+      return jsonError("Bot not found.", 404);
+    }
+
+    const admin = createSupabaseAdminClient();
+
+    // 1. Delete all uploaded PDFs from private Storage bucket
+    const { data: docs } = await admin
+      .from("documents")
+      .select("storage_path")
+      .eq("bot_id", bot.id);
+
+    if (docs && docs.length > 0) {
+      const paths = docs
+        .map((d) => (d as { storage_path?: unknown }).storage_path)
+        .filter((p): p is string => typeof p === "string" && p.length > 0);
+      for (let i = 0; i < paths.length; i += 100) {
+        await admin.storage
+          .from(BOTNOVA_LIMITS.STORAGE_BUCKET)
+          .remove(paths.slice(i, i + 100));
+      }
+    }
+
+    // 2. Wipe all dependent rows explicitly before deleting the bot
+    await Promise.all([
+      admin.from("document_chunks").delete().eq("bot_id", bot.id),
+      admin.from("leads").delete().eq("bot_id", bot.id),
+      admin.from("unanswered_logs").delete().eq("bot_id", bot.id),
+      admin.from("access_requests").delete().eq("bot_id", bot.id),
+    ]);
+    await admin.from("documents").delete().eq("bot_id", bot.id);
+
+    // 3. Delete the bot row itself (double-guarded by owner_id)
+    const { error: deleteError } = await admin
+      .from("bots")
+      .delete()
+      .eq("id", bot.id)
+      .eq("owner_id", auth.user.id);
+
+    if (deleteError) {
+      return jsonError("Failed to delete bot.", 500);
+    }
+
+    return NextResponse.json({ deleted: true, id: bot.id });
   } catch (err) {
     return handleUnexpectedRouteError(err);
   }
