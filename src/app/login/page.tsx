@@ -15,17 +15,23 @@ export default async function LoginPage({
   const setupWarning = params.reason === "setup";
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-[var(--paper)] px-4 py-12">
-      <Link href="/" className="mb-7">
-        <BotNovaLogo size="lg" showTagline animated />
-      </Link>
-      <LoginForm nextPath={nextPath} setupWarning={setupWarning} />
-      <Link
-        href="/"
-        className="mt-6 text-xs font-medium text-[var(--ink-muted)] hover:text-[var(--ink)]"
-      >
-        ← Back to BotNova
-      </Link>
+    <div className="bn-tech relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-4 py-12 bn-hero-bg">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bn-dot-bg opacity-55 [mask-image:radial-gradient(ellipse_at_center,black_32%,transparent_78%)]"
+      />
+      <div className="relative z-10 flex w-full flex-col items-center">
+        <Link href="/" className="mb-7">
+          <BotNovaLogo size="lg" showTagline animated tone="light" />
+        </Link>
+        <LoginForm nextPath={nextPath} setupWarning={setupWarning} />
+        <Link
+          href="/"
+          className="mt-6 font-mono text-xs font-medium text-[var(--t-ink-muted)] transition hover:text-[var(--t-accent)]"
+        >
+          ← Back to BotNova
+        </Link>
+      </div>
     </div>
   );
 }

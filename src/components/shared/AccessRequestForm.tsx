@@ -6,14 +6,17 @@ import { CheckCircle2, Loader2, Send } from "lucide-react";
 interface AccessRequestFormProps {
   botId?: string;
   compact?: boolean;
+  tone?: "light" | "dark";
   onSubmitted?: () => void;
 }
 
 export function AccessRequestForm({
   botId,
   compact = false,
+  tone = "light",
   onSubmitted,
 }: AccessRequestFormProps) {
+  const isDark = tone === "dark";
   const [contact, setContact] = useState("");
   const [note, setNote] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -56,8 +59,18 @@ export function AccessRequestForm({
 
   if (submitted) {
     return (
-      <div className="flex items-start gap-2 rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-900">
-        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+      <div
+        className={`flex items-start gap-2 rounded-lg border p-3 text-sm ${
+          isDark
+            ? "border-[var(--t-accent-border)] bg-[var(--t-accent-tint)] text-[#c8f0eb]"
+            : "border-emerald-200 bg-emerald-50 text-emerald-900"
+        }`}
+      >
+        <CheckCircle2
+          className={`mt-0.5 h-4 w-4 shrink-0 ${
+            isDark ? "text-[var(--t-accent)]" : "text-emerald-600"
+          }`}
+        />
         <p>
           Request received! Our team will reach out shortly to keep your bot live.
         </p>
@@ -70,7 +83,9 @@ export function AccessRequestForm({
       <div>
         <label
           htmlFor={`access-contact-${botId ?? "general"}`}
-          className="mb-1 block text-xs font-medium text-slate-700"
+          className={`mb-1 block text-xs font-medium ${
+            isDark ? "text-[var(--t-ink-soft)]" : "text-slate-700"
+          }`}
         >
           Email or WhatsApp number
         </label>
@@ -83,14 +98,20 @@ export function AccessRequestForm({
           value={contact}
           onChange={(e) => setContact(e.target.value)}
           placeholder="you@company.com or +91 98..."
-          className="w-full rounded-lg border border-[var(--line-strong)] bg-white px-3 py-2 text-sm text-[var(--ink)] placeholder:text-[#8c897f] focus:border-[var(--pine)] focus:outline-none focus:ring-2 focus:ring-[var(--pine)]/15"
+          className={
+            isDark
+              ? "bn-input-tech w-full rounded-lg px-3 py-2 text-sm"
+              : "w-full rounded-lg border border-[var(--line-strong)] bg-white px-3 py-2 text-sm text-[var(--ink)] placeholder:text-[#8c897f] focus:border-[var(--pine)] focus:outline-none focus:ring-2 focus:ring-[var(--pine)]/15"
+          }
         />
       </div>
 
       <div>
         <label
           htmlFor={`access-note-${botId ?? "general"}`}
-          className="mb-1 block text-xs font-medium text-[#4a4841]"
+          className={`mb-1 block text-xs font-medium ${
+            isDark ? "text-[var(--t-ink-soft)]" : "text-[#4a4841]"
+          }`}
         >
           Optional note (expected traffic / use case)
         </label>
@@ -101,12 +122,19 @@ export function AccessRequestForm({
           value={note}
           onChange={(e) => setNote(e.target.value)}
           placeholder="Tell us about your website or expected monthly messages..."
-          className="w-full resize-none rounded-lg border border-[var(--line-strong)] bg-white px-3 py-2 text-sm text-[var(--ink)] placeholder:text-[#8c897f] focus:border-[var(--pine)] focus:outline-none focus:ring-2 focus:ring-[var(--pine)]/15"
+          className={
+            isDark
+              ? "bn-input-tech w-full resize-none rounded-lg px-3 py-2 text-sm"
+              : "w-full resize-none rounded-lg border border-[var(--line-strong)] bg-white px-3 py-2 text-sm text-[var(--ink)] placeholder:text-[#8c897f] focus:border-[var(--pine)] focus:outline-none focus:ring-2 focus:ring-[var(--pine)]/15"
+          }
         />
       </div>
 
       {error && (
-        <p className="text-xs font-medium text-red-600" role="alert">
+        <p
+          className={`text-xs font-medium ${isDark ? "text-[var(--t-danger)]" : "text-red-600"}`}
+          role="alert"
+        >
           {error}
         </p>
       )}
@@ -114,7 +142,11 @@ export function AccessRequestForm({
       <button
         type="submit"
         disabled={submitting}
-        className="bn-btn bn-btn-shimmer inline-flex w-full items-center justify-center gap-2 rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60"
+        className={`bn-btn bn-btn-shimmer inline-flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60 ${
+          isDark
+            ? "bg-[var(--t-accent)] text-[var(--t-accent-ink)] hover:bg-[var(--t-accent-hover)]"
+            : "bg-slate-900 text-white hover:bg-slate-800"
+        }`}
       >
         {submitting ? (
           <Loader2 className="h-3.5 w-3.5 animate-spin" />

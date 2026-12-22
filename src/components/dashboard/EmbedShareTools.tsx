@@ -144,11 +144,11 @@ export function EmbedShareTools({
   return (
     <div className="space-y-4">
       {/* 1-Click Send to My Developer */}
-      <div className="rounded-xl border border-[var(--line)] bg-[var(--paper)] p-3.5">
-        <p className="text-xs font-semibold text-[var(--ink)]">
+      <div className="rounded-xl border border-[var(--t-line)] bg-[var(--t-surface-2)] p-3.5">
+        <p className="text-xs font-semibold text-[var(--t-ink)]">
           Send to My Developer (1-Click)
         </p>
-        <p className="mt-0.5 text-[11px] text-[var(--ink-muted)]">
+        <p className="mt-0.5 text-[11px] text-[var(--t-ink-muted)]">
           Forward the pre-written install message straight to your freelancer or
           agency.
         </p>
@@ -157,14 +157,14 @@ export function EmbedShareTools({
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="bn-btn bn-btn-shimmer inline-flex items-center gap-1.5 rounded-lg bg-[#0f5c4d] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#0b4a3e]"
+            className="bn-btn bn-btn-shimmer inline-flex items-center gap-1.5 rounded-lg bg-[var(--t-accent)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--t-accent-hover)]"
           >
             <MessageCircle className="h-3.5 w-3.5" />
             WhatsApp
           </a>
           <a
             href={mailtoHref}
-            className="bn-btn inline-flex items-center gap-1.5 rounded-lg border border-[var(--line-strong)] bg-white px-3 py-1.5 text-xs font-medium text-[var(--ink)] hover:bg-[var(--surface-warm)]"
+            className="bn-btn inline-flex items-center gap-1.5 rounded-lg border border-[var(--t-line-strong)] bg-white px-3 py-1.5 text-xs font-medium text-[var(--t-ink)] hover:bg-[var(--t-surface-3)]"
           >
             <Mail className="h-3.5 w-3.5" />
             Email
@@ -172,10 +172,10 @@ export function EmbedShareTools({
           <button
             type="button"
             onClick={() => void handleCopyDevMessage()}
-            className="bn-btn inline-flex items-center gap-1.5 rounded-lg border border-[var(--line-strong)] bg-white px-3 py-1.5 text-xs font-medium text-[var(--ink)] hover:bg-[var(--surface-warm)]"
+            className="bn-btn inline-flex items-center gap-1.5 rounded-lg border border-[var(--t-line-strong)] bg-white px-3 py-1.5 text-xs font-medium text-[var(--t-ink)] hover:bg-[var(--t-surface-3)]"
           >
             {copiedDevMsg ? (
-              <Check className="h-3.5 w-3.5 text-[var(--pine)]" />
+              <Check className="h-3.5 w-3.5 text-[var(--t-accent)]" />
             ) : (
               <Copy className="h-3.5 w-3.5" />
             )}
@@ -185,78 +185,78 @@ export function EmbedShareTools({
             type="button"
             aria-expanded={showDevPreview}
             onClick={() => setShowDevPreview((v) => !v)}
-            className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-[var(--ink-muted)] hover:text-[var(--ink)]"
+            className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-[var(--t-ink-muted)] hover:text-[var(--t-ink)]"
           >
             {showDevPreview ? "Hide note" : "Preview note"}
           </button>
         </div>
         {hasNoDomains && (
-          <p className="mt-2 rounded-md border border-[#e7d4ad] bg-[var(--amber-tint)] px-2.5 py-1.5 text-[11px] font-medium text-[var(--amber-ink)]">
+          <p className="mt-2 rounded-md border border-[var(--t-amber-border)] bg-[var(--t-amber-bg)] px-2.5 py-1.5 text-[11px] font-medium text-[var(--t-amber)]">
             No website added yet. Add your site under{" "}
             <strong>Allowed Websites</strong> first, or the widget will stay
             blocked when your developer installs it.
           </p>
         )}
         {!hasNoDomains && onlyLocalDomains && (
-          <p className="mt-2 rounded-md border border-[#e7d4ad] bg-[var(--amber-tint)] px-2.5 py-1.5 text-[11px] font-medium text-[var(--amber-ink)]">
+          <p className="mt-2 rounded-md border border-[var(--t-amber-border)] bg-[var(--t-amber-bg)] px-2.5 py-1.5 text-[11px] font-medium text-[var(--t-amber)]">
             Only local test URLs are saved right now. Add your real website
             domain before forwarding to your developer.
           </p>
         )}
 
         {showDevPreview && (
-          <div className="mt-2.5 space-y-2 rounded-lg border border-[var(--line)] bg-white p-3 text-xs leading-relaxed text-[var(--ink)]">
+          <div className="mt-2.5 space-y-2 rounded-lg border border-[var(--t-line)] bg-white p-3 text-xs leading-relaxed text-[var(--t-ink-soft)]">
             <p>
               Hi! Please add our BotNova chat widget (
-              <strong>&quot;{botName}&quot;</strong>) to our website.
+              <strong className="text-[var(--t-ink)]">&quot;{botName}&quot;</strong>) to our website.
             </p>
             <div>
-              <p className="font-medium">
+              <p className="font-medium text-[var(--t-ink)]">
                 1. Paste this 1 line right before{" "}
-                <code className="rounded bg-[var(--surface-warm)] px-1 font-mono text-[11px]">
+                <code className="rounded bg-[var(--t-surface-3)] px-1 font-mono text-[11px]">
                   &lt;/body&gt;
                 </code>{" "}
                 on all pages (or site footer):
               </p>
-              <code className="mt-1.5 block overflow-x-auto rounded-md border border-[#9fc8be] bg-[var(--pine-tint)] px-2.5 py-2 font-mono text-[11px] font-semibold text-[#163f3d]">
+              <code className="mt-1.5 block overflow-x-auto rounded-md border border-[var(--t-accent-border)] bg-[var(--t-accent-tint)] px-2.5 py-2 font-mono text-[11px] font-semibold text-[#184845]">
                 {embedSnippet}
               </code>
             </div>
-            <p className="text-[var(--ink-muted)]">
+            <p className="text-[var(--t-ink-muted)]">
               2. Safe setup: loads on first click inside Shadow DOM (no CSS
               conflicts or page slowdown).
             </p>
-            <p className={hasNoDomains || onlyLocalDomains ? "font-medium text-[var(--amber-ink)]" : "text-[var(--ink-muted)]"}>
+            <p className={hasNoDomains || onlyLocalDomains ? "font-medium text-[var(--t-amber)]" : "text-[var(--t-ink-muted)]"}>
               3. Allowed websites: {domainsNote}.
             </p>
-            <p className="text-[var(--ink-muted)] break-all">
-              Live preview link: <span className="font-mono text-[11px]">{standaloneUrl}</span>
+            <p className="break-all text-[var(--t-ink-muted)]">
+              Live preview link: <span className="font-mono text-[11px] text-[var(--t-ink-soft)]">{standaloneUrl}</span>
             </p>
           </div>
         )}
       </div>
 
       {/* Instant Downloadable QR Code for Hosted Link */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--line)] bg-white p-3.5">
-        <div className="flex items-center gap-3 min-w-0">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--t-line)] bg-white p-3.5">
+        <div className="flex min-w-0 items-center gap-3">
           {qrDataUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={qrDataUrl}
               alt={`QR code for ${botName}`}
-              className="h-16 w-16 shrink-0 rounded-lg border border-[var(--line)] bg-white p-1"
+              className="h-16 w-16 shrink-0 rounded-lg border border-[var(--t-line)] bg-white p-1"
             />
           ) : (
-            <div className="h-16 w-16 shrink-0 rounded-lg border border-[var(--line)] bg-[var(--surface-warm)]" />
+            <div className="h-16 w-16 shrink-0 rounded-lg border border-[var(--t-line)] bg-[var(--t-surface-2)]" />
           )}
           <div className="min-w-0">
-            <p className="text-xs font-semibold text-[var(--ink)]">
+            <p className="text-xs font-semibold text-[var(--t-ink)]">
               Hosted Chat QR Code
             </p>
-            <p className="mt-0.5 truncate font-mono text-[11px] text-[var(--ink-muted)]">
+            <p className="mt-0.5 truncate font-mono text-[11px] text-[var(--t-ink-muted)]">
               {standaloneUrl}
             </p>
-            <p className="mt-0.5 text-[11px] text-[var(--ink-muted)]">
+            <p className="mt-0.5 text-[11px] text-[var(--t-ink-muted)]">
               Print on flyers, counters, or brochures.
             </p>
           </div>
@@ -265,7 +265,7 @@ export function EmbedShareTools({
           type="button"
           disabled={!qrDataUrl}
           onClick={handleDownloadQr}
-          className="bn-btn inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[var(--line-strong)] bg-white px-3 py-1.5 text-xs font-medium text-[var(--ink)] hover:bg-[var(--surface-warm)] disabled:opacity-50"
+          className="bn-btn inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[var(--t-line-strong)] bg-white px-3 py-1.5 text-xs font-medium text-[var(--t-ink)] hover:bg-[var(--t-surface-2)] disabled:opacity-50"
         >
           <Download className="h-3.5 w-3.5" />
           Download QR
@@ -273,23 +273,23 @@ export function EmbedShareTools({
       </div>
 
       {/* Collapsible 3-line platform install guide */}
-      <div className="rounded-xl border border-[var(--line)] bg-white">
+      <div className="rounded-xl border border-[var(--t-line)] bg-white">
         <button
           type="button"
           aria-expanded={platformOpen}
           onClick={() => setPlatformOpen((prev) => !prev)}
-          className="flex w-full items-center justify-between px-3.5 py-2.5 text-left text-xs font-semibold text-[var(--ink)]"
+          className="flex w-full items-center justify-between px-3.5 py-2.5 text-left text-xs font-semibold text-[var(--t-ink)]"
         >
           <span>Install steps: WordPress · Wix · Shopify · Custom</span>
           <ChevronDown
-            className={`h-4 w-4 text-[var(--ink-muted)] transition-transform ${
+            className={`h-4 w-4 text-[var(--t-ink-muted)] transition-transform ${
               platformOpen ? "rotate-180" : ""
             }`}
           />
         </button>
 
         {platformOpen && (
-          <div className="border-t border-[var(--line)] p-3.5">
+          <div className="border-t border-[var(--t-line)] p-3.5">
             <div
               role="tablist"
               aria-label="Website platform"
@@ -306,8 +306,8 @@ export function EmbedShareTools({
                     onClick={() => setPlatform(pid)}
                     className={`rounded-md border px-2.5 py-1 text-xs font-medium transition ${
                       selected
-                        ? "border-[var(--ink)] bg-[var(--ink)] text-white"
-                        : "border-[var(--line)] bg-[var(--paper)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                        ? "border-[var(--t-hardware)] bg-[var(--t-hardware)] text-white"
+                        : "border-[var(--t-line)] bg-[var(--t-surface-2)] text-[var(--t-ink-muted)] hover:text-[var(--t-ink)]"
                     }`}
                   >
                     {PLATFORM_GUIDES[pid].label}
@@ -316,7 +316,7 @@ export function EmbedShareTools({
               })}
             </div>
 
-            <ol className="list-decimal space-y-1.5 pl-4 text-xs leading-relaxed text-[var(--ink-muted)]">
+            <ol className="list-decimal space-y-1.5 pl-4 text-xs leading-relaxed text-[var(--t-ink-muted)]">
               {activeGuide.steps.map((line) => (
                 <li key={line}>{line}</li>
               ))}

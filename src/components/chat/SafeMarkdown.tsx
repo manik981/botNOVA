@@ -5,6 +5,7 @@ import { sanitizeLinkUrl, stripUnsafeHtml } from "@/lib/security/markdown";
 
 interface SafeMarkdownProps {
   content: string;
+  tone?: "light" | "dark";
 }
 
 /**
@@ -13,8 +14,16 @@ interface SafeMarkdownProps {
  * - Never enables rehype-raw
  * - Strictly allowlists https:, http:, and mailto: link protocols
  */
-export function SafeMarkdown({ content }: SafeMarkdownProps) {
+export function SafeMarkdown({ content, tone = "light" }: SafeMarkdownProps) {
   const cleaned = stripUnsafeHtml(content);
+  const codeClass =
+    tone === "dark"
+      ? "rounded bg-[#1a2428] border border-[#2c3b41] px-1 py-0.5 font-mono text-xs text-[#9de0d8]"
+      : "rounded bg-slate-100 px-1 py-0.5 font-mono text-xs text-slate-800";
+  const linkClass =
+    tone === "dark"
+      ? "font-medium text-[#67c6bc] underline decoration-[#67c6bc]/40 hover:decoration-[#67c6bc]"
+      : "font-medium text-[#0f5c4d] underline decoration-[#0f5c4d]/40 hover:decoration-[#0f5c4d]";
 
   return (
     <div className="space-y-2 text-sm leading-relaxed break-words">
@@ -33,11 +42,7 @@ export function SafeMarkdown({ content }: SafeMarkdownProps) {
           strong: ({ children }) => (
             <strong className="font-semibold">{children}</strong>
           ),
-          code: ({ children }) => (
-            <code className="rounded bg-slate-100 px-1 py-0.5 font-mono text-xs text-slate-800">
-              {children}
-            </code>
-          ),
+          code: ({ children }) => <code className={codeClass}>{children}</code>,
           a: ({ href, children }) => {
             const safe = sanitizeLinkUrl(href);
             if (!safe) {
@@ -48,7 +53,7 @@ export function SafeMarkdown({ content }: SafeMarkdownProps) {
                 href={safe}
                 target="_blank"
                 rel="noopener noreferrer nofollow"
-                className="font-medium text-[#0f5c4d] underline decoration-[#0f5c4d]/40 hover:decoration-[#0f5c4d]"
+                className={linkClass}
               >
                 {children}
               </a>

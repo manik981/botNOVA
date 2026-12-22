@@ -5,6 +5,7 @@
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
+/* Default light tokens kept for /embed/[botId] so client widgets stay neutral */
 :root {
   --paper: #ffffff;
   --surface: #ffffff;
@@ -18,6 +19,75 @@
   --pine-tint: #eaf2f1;
   --amber-ink: #8a4b08;
   --amber-tint: #fbf2e1;
+}
+
+/* BotNova Titanium & Graphite theme (matched to brushed-sage shell + dark visor mascot) */
+.bn-tech {
+  color-scheme: light;
+  --t-bg: #eef2f2;
+  --t-bg-alt: #e5ebeb;
+  --t-surface: #ffffff;
+  --t-surface-2: #f5f8f8;
+  --t-surface-3: #e8eeee;
+  --t-hardware: #1b2325;
+  --t-hardware-2: #232d30;
+  --t-hardware-line: #324044;
+  --t-line: #d4dddd;
+  --t-line-strong: #b6c4c4;
+  --t-ink: #141b1c;
+  --t-ink-soft: #2e3b3d;
+  --t-ink-muted: #516062;
+  --t-accent: #246662;
+  --t-accent-hover: #1c514e;
+  --t-accent-ink: #ffffff;
+  --t-accent-bright: #75ccc3;
+  --t-accent-tint: #e3efee;
+  --t-accent-border: #a8cbc8;
+  --t-amber: #8a4f0a;
+  --t-amber-bg: #fbf2e3;
+  --t-amber-border: #e5c690;
+  --t-danger: #b42318;
+  --t-danger-bg: #fef3f2;
+  --t-danger-border: #f5c2be;
+
+  /* Override legacy aliases inside techy surfaces */
+  --paper: var(--t-bg);
+  --surface: var(--t-surface);
+  --surface-warm: var(--t-surface-2);
+  --line: var(--t-line);
+  --line-strong: var(--t-line-strong);
+  --ink: var(--t-ink);
+  --ink-muted: var(--t-ink-muted);
+  --pine: var(--t-accent);
+  --pine-hover: var(--t-accent-hover);
+  --pine-tint: var(--t-accent-tint);
+  --amber-ink: var(--t-amber);
+  --amber-tint: var(--t-amber-bg);
+
+  background-color: var(--t-bg);
+  color: var(--t-ink);
+  accent-color: var(--t-accent);
+  scrollbar-color: #9eb0b2 #e5ebeb;
+}
+
+@supports not (scrollbar-color: auto) {
+  .bn-tech {
+    scrollbar-width: auto;
+  }
+
+  .bn-tech::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  .bn-tech::-webkit-scrollbar-thumb {
+    background: #9eb0b2;
+    border-radius: 9999px;
+  }
+
+  .bn-tech::-webkit-scrollbar-track {
+    background: #e5ebeb;
+  }
 }
 
 @layer base {
@@ -34,9 +104,71 @@
   }
 
   ::selection {
-    background-color: var(--pine-tint);
-    color: var(--ink);
+    background-color: #cde4e2;
+    color: #101718;
   }
+}
+
+/* Subtle engineering grid & dot textures */
+.bn-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(20, 27, 28, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 27, 28, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.bn-dot-bg {
+  background-image: radial-gradient(rgba(20, 27, 28, 0.11) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.bn-hero-bg {
+  background-color: var(--t-bg);
+  background-image: radial-gradient(
+    700px circle at 80% 10%,
+    rgba(36, 102, 98, 0.08),
+    transparent 62%
+  );
+}
+
+.bn-panel {
+  background-color: var(--t-surface);
+  border: 1px solid var(--t-line);
+  box-shadow: 0 1px 2px rgba(20, 27, 28, 0.04), 0 10px 28px -20px rgba(20, 27, 28, 0.14);
+}
+
+.bn-panel-strong {
+  background-color: var(--t-surface);
+  border: 1px solid var(--t-line-strong);
+  box-shadow: 0 2px 6px rgba(20, 27, 28, 0.05), 0 22px 50px -28px rgba(20, 27, 28, 0.2);
+}
+
+.bn-hardware-frame {
+  background-color: var(--t-hardware);
+  border: 1px solid #2b383b;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 24px 60px -26px rgba(17, 24, 26, 0.42);
+}
+
+.bn-input-tech {
+  background-color: #ffffff;
+  border: 1px solid var(--t-line-strong);
+  color: var(--t-ink);
+  transition:
+    border-color 0.16s ease,
+    box-shadow 0.16s ease,
+    background-color 0.16s ease;
+}
+
+.bn-input-tech::placeholder {
+  color: #7c8d90;
+}
+
+.bn-input-tech:focus {
+  border-color: var(--t-accent);
+  box-shadow: 0 0 0 3px rgba(36, 102, 98, 0.14);
+  outline: none;
 }
 
 /* Mascot subtle motion */
@@ -54,7 +186,7 @@
   0%,
   100% {
     transform: scaleX(1);
-    opacity: 0.16;
+    opacity: 0.18;
   }
   50% {
     transform: scaleX(0.84);
@@ -73,18 +205,20 @@
   }
 }
 
-.bn-float {
-  animation: bn-float 3.4s ease-in-out infinite;
-}
+@media (prefers-reduced-motion: no-preference) {
+  .bn-float {
+    animation: bn-float 3.4s ease-in-out infinite;
+  }
 
-.bn-shadow {
-  transform-origin: center;
-  animation: bn-shadow 3.4s ease-in-out infinite;
-}
+  .bn-shadow {
+    transform-origin: center;
+    animation: bn-shadow 3.4s ease-in-out infinite;
+  }
 
-.bn-eyes {
-  transform-origin: 31px 28px;
-  animation: bn-blink 5.2s ease-in-out infinite;
+  .bn-eyes {
+    transform-origin: 31px 28px;
+    animation: bn-blink 5.2s ease-in-out infinite;
+  }
 }
 
 /* Entrance & transition micro-interactions */
@@ -132,28 +266,30 @@
   }
 }
 
-.bn-enter {
-  animation: bn-fade-up 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
+@media (prefers-reduced-motion: no-preference) {
+  .bn-enter {
+    animation: bn-fade-up 0.46s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
 
-.bn-enter-delay-1 {
-  animation: bn-fade-up 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
-}
+  .bn-enter-delay-1 {
+    animation: bn-fade-up 0.46s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+  }
 
-.bn-enter-delay-2 {
-  animation: bn-fade-up 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
-}
+  .bn-enter-delay-2 {
+    animation: bn-fade-up 0.46s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+  }
 
-.bn-enter-delay-3 {
-  animation: bn-fade-up 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
-}
+  .bn-enter-delay-3 {
+    animation: bn-fade-up 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+  }
 
-.bn-tab-panel {
-  animation: bn-fade-up 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
+  .bn-tab-panel {
+    animation: bn-fade-up 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
 
-.bn-msg-in {
-  animation: bn-msg-in 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+  .bn-msg-in {
+    animation: bn-msg-in 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
 }
 
 /* Tactile button motion + hover shimmer */
@@ -165,17 +301,22 @@
     background-color 0.16s ease,
     border-color 0.16s ease,
     box-shadow 0.18s ease,
+    color 0.16s ease,
     opacity 0.16s ease;
 }
 
 .bn-btn:hover:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow: 0 8px 20px -12px rgba(17, 21, 22, 0.35);
+  box-shadow: 0 8px 18px -12px rgba(20, 27, 28, 0.3);
 }
 
-.bn-btn:active:not(:disabled) {
-  transform: translateY(0) scale(0.98);
-  box-shadow: 0 2px 6px -4px rgba(17, 21, 22, 0.25);
+@media (prefers-reduced-motion: no-preference) {
+  .bn-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+
+  .bn-btn:active:not(:disabled) {
+    transform: translateY(0) scale(0.98);
+  }
 }
 
 .bn-btn:focus-visible {
@@ -198,8 +339,10 @@
   pointer-events: none;
 }
 
-.bn-btn-shimmer:hover:not(:disabled)::after {
-  animation: bn-shimmer 0.72s ease;
+@media (prefers-reduced-motion: no-preference) {
+  .bn-btn-shimmer:hover:not(:disabled)::after {
+    animation: bn-shimmer 0.72s ease;
+  }
 }
 
 /* Subtle interactive card lift */
@@ -211,9 +354,14 @@
 }
 
 .bn-card-hover:hover {
-  transform: translateY(-2px);
   border-color: var(--line-strong);
-  box-shadow: 0 14px 28px -20px rgba(17, 21, 22, 0.2);
+  box-shadow: 0 14px 28px -20px rgba(20, 27, 28, 0.18);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bn-card-hover:hover {
+    transform: translateY(-2px);
+  }
 }
 
 /* Realistic 3-dot chat typing indicator */
@@ -228,34 +376,29 @@
   height: 6px;
   border-radius: 9999px;
   background-color: var(--pine);
-  animation: bn-dot-bounce 1.2s ease-in-out infinite;
 }
 
-.bn-typing-dots span:nth-child(2) {
-  animation-delay: 0.14s;
-}
-
-.bn-typing-dots span:nth-child(3) {
-  animation-delay: 0.28s;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bn-float,
-  .bn-shadow,
-  .bn-eyes,
-  .bn-enter,
-  .bn-enter-delay-1,
-  .bn-enter-delay-2,
-  .bn-enter-delay-3,
-  .bn-tab-panel,
-  .bn-msg-in,
-  .bn-typing-dots span,
-  .bn-btn-shimmer:hover::after {
-    animation: none !important;
+@media (prefers-reduced-motion: no-preference) {
+  .bn-typing-dots span {
+    animation: bn-dot-bounce 1.2s ease-in-out infinite;
   }
 
+  .bn-typing-dots span:nth-child(2) {
+    animation-delay: 0.14s;
+  }
+
+  .bn-typing-dots span:nth-child(3) {
+    animation-delay: 0.28s;
+  }
+}
+
+/* Forced colors safety */
+@media (forced-colors: active) {
+  .bn-panel,
+  .bn-panel-strong,
+  .bn-hardware-frame,
   .bn-btn,
-  .bn-card-hover {
-    transition: none !important;
+  .bn-input-tech {
+    border: 1px solid CanvasText;
   }
 }

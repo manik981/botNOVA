@@ -1,7 +1,15 @@
 import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
+import {
+  ArrowRight,
+  Code2,
+  Cpu,
+  Lock,
+  ShieldCheck,
+  Terminal,
+  Zap,
+} from "lucide-react";
 import { ABSTENTION_MESSAGE } from "@/lib/constants";
-import { getDemoBotPublicId, isLiveDemoConfigured } from "@/lib/env";
+import { getDemoBotPublicId, getPublicAppUrl, isLiveDemoConfigured } from "@/lib/env";
 import { BotNovaLogo, BotNovaMark } from "@/components/brand/BotNovaLogo";
 import { LiveDemoSandbox } from "@/components/landing/LiveDemoSandbox";
 
@@ -9,227 +17,298 @@ export const dynamic = "force-dynamic";
 
 const STEPS = [
   {
-    step: "1",
+    step: "01",
+    tag: "UPLOAD",
     title: "Upload your PDF",
-    text: "Pick up to 2 public PDFs (10 MB total, up to 50 pages). BotNova builds a bot that reads text, tables, and embedded diagrams.",
+    text: "Drop up to 2 public PDFs (10 MB total, up to 50 pages). BotNova indexes text, tables, and embedded diagrams automatically.",
   },
   {
-    step: "2",
+    step: "02",
+    tag: "LOCK",
     title: "Add your website",
-    text: "Type your domain like myclinic.com. Your bot stays locked so it only opens on your own website.",
+    text: "Enter a domain like myclinic.com. Your bot locks to your allowlisted origin so nobody else can embed it.",
   },
   {
-    step: "3",
-    title: "Add your bot in one line",
-    text: "Paste the generated code into WordPress, Wix, Shopify, or any site — or send it straight to your developer on WhatsApp.",
+    step: "03",
+    tag: "EMBED",
+    title: "Add it in one line",
+    text: "Paste the generated script into WordPress, Wix, Shopify, or any site — or forward it straight to your developer on WhatsApp.",
   },
 ];
 
 const SAFETY_POINTS = [
   {
-    label: "Only your website",
-    detail: "Nobody else can copy your bot onto their domain.",
+    icon: Lock,
+    label: "Origin-locked framing",
+    tag: "CSP",
+    detail: "Only your allowlisted domains can load your bot inside a browser.",
   },
   {
+    icon: ShieldCheck,
     label: "No guessing",
-    detail: "If the answer is not in your PDF, it says so and asks for a phone or email.",
+    tag: "STRICT",
+    detail: "When an answer is missing from your files, the bot stops and asks for a phone or email.",
   },
   {
-    label: "Safe on every page",
-    detail: "Links and text are cleaned automatically and never break your site style.",
+    icon: Cpu,
+    label: "Isolated Shadow DOM",
+    tag: "SAFE UI",
+    detail: "Lazy-loads on first click, cleans links and text, and never clashes with your site CSS.",
   },
   {
-    label: "Clear trial limits",
-    detail: "72 hours, 20 messages, and automatic cleanup 48 hours after expiry.",
+    icon: Zap,
+    label: "Built-in trial limits",
+    tag: "72H TTL",
+    detail: "20 free messages, Q&A speed cache, and auto-cleanup 48 hours after expiry.",
   },
+];
+
+const HERO_SPECS = [
+  { label: "Limit", value: "2 PDFs · 10 MB" },
+  { label: "Search", value: "768d Hybrid" },
+  { label: "Embed", value: "Shadow DOM" },
+  { label: "Trial", value: "72h · 20 msgs" },
 ];
 
 export default function HomePage() {
   const liveBotId = isLiveDemoConfigured() ? getDemoBotPublicId() : null;
+  const appOrigin = getPublicAppUrl() || "https://bot-nova-ivory.vercel.app";
+  const sampleScript = `<script src="${appOrigin}/widget.js" data-bot-id="pub_your_bot" async></script>`;
 
   return (
-    <div className="min-h-screen bg-white text-[var(--ink)]">
-      {/* Simple header */}
-      <header className="sticky top-0 z-30 border-b border-[var(--line)] bg-white/95 backdrop-blur">
+    <div className="bn-tech min-h-screen overflow-x-clip">
+      {/* Crisp frosted titanium header */}
+      <header className="sticky top-0 z-30 border-b border-[var(--t-line)] bg-[#eef2f2]/88 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
           <Link href="/" className="shrink-0">
-            <BotNovaLogo size="md" />
+            <BotNovaLogo size="md" tone="light" />
           </Link>
 
           <nav
             aria-label="Primary"
-            className="hidden items-center gap-7 text-sm font-medium text-[var(--ink-muted)] md:flex"
+            className="hidden items-center gap-7 text-sm font-medium text-[var(--t-ink-muted)] md:flex"
           >
-            <a href="#demo" className="transition hover:text-[var(--ink)]">
+            <a href="#demo" className="transition hover:text-[var(--t-ink)]">
               Demo
             </a>
-            <a href="#how" className="transition hover:text-[var(--ink)]">
+            <a href="#how" className="transition hover:text-[var(--t-ink)]">
               How it works
             </a>
-            <a href="#safety" className="transition hover:text-[var(--ink)]">
-              Safety
+            <a href="#safety" className="transition hover:text-[var(--t-ink)]">
+              Security
             </a>
           </nav>
 
           <div className="flex items-center gap-2">
             <Link
               href="/login"
-              className="rounded-lg px-3 py-2 text-sm font-medium text-[var(--ink-muted)] transition hover:bg-[var(--surface-warm)] hover:text-[var(--ink)]"
+              className="rounded-lg px-3 py-2 text-sm font-medium text-[var(--t-ink-soft)] transition hover:bg-white/80 hover:text-[var(--t-ink)]"
             >
               Sign in
             </Link>
             <Link
               href="/dashboard"
-              className="bn-btn inline-flex items-center gap-1.5 rounded-lg bg-[var(--ink)] px-4 py-2 text-sm font-semibold text-white hover:bg-[#262d2e]"
+              className="bn-btn bn-btn-shimmer inline-flex items-center gap-1.5 rounded-lg bg-[var(--t-hardware)] px-4 py-2 text-sm font-semibold text-white hover:bg-[#2a363a]"
             >
-              Try free
+              Launch builder
             </Link>
           </div>
         </div>
       </header>
 
       <main>
-        {/* Clean product-first hero */}
-        <section className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-5 pb-16 pt-12 sm:px-8 sm:pt-16 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <div className="bn-enter mb-5 inline-flex items-center gap-3 rounded-2xl bg-[var(--ink)] px-3.5 py-2.5 shadow-sm">
-              <BotNovaMark size={38} animated />
-              <div className="pr-1 leading-tight">
-                <p className="text-xs font-semibold text-white">BotNova Builder</p>
-                <p className="text-[11px] text-[#aeb8b8]">
-                  Creates custom bots for your business
-                </p>
-              </div>
-            </div>
+        {/* Light titanium blueprint hero with graphite hardware preview */}
+        <section className="relative overflow-hidden border-b border-[var(--t-line)] bn-hero-bg">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bn-grid-bg [mask-image:radial-gradient(ellipse_at_center,black_45%,transparent_88%)]"
+          />
 
-            <h1 className="bn-enter-delay-1 text-4xl font-bold leading-[1.08] tracking-[-0.03em] text-[var(--ink)] sm:text-[3.25rem]">
-              Build custom chatbots from your PDFs.
-            </h1>
+          <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-5 pb-16 pt-12 sm:px-8 sm:pb-20 sm:pt-16 lg:grid-cols-12">
+            <div className="lg:col-span-6">
+              <h1 className="bn-enter text-4xl font-bold leading-[1.07] tracking-[-0.032em] text-[var(--t-ink)] sm:text-[3.3rem]">
+                Build custom{" "}
+                <span className="text-[var(--t-accent)]">chatbots</span> from
+                your PDFs.
+              </h1>
 
-            <p className="bn-enter-delay-1 mt-4 max-w-lg text-[1.05rem] leading-relaxed text-[var(--ink-muted)]">
-              BotNova helps you create your own support bots from brochures,
-              FAQs, or price lists. Every bot you build answers only from your
-              PDF with page numbers — and asks for email or phone when something
-              is missing.
-            </p>
+              <p className="bn-enter-delay-1 mt-5 max-w-lg text-[1.02rem] leading-relaxed text-[var(--t-ink-muted)]">
+                BotNova turns your brochures, FAQs, and price lists into
+                embeddable website bots. Every bot answers strictly from your
+                files — and asks for an email or phone number when something
+                isn&apos;t covered.
+              </p>
 
-            <div className="bn-enter-delay-2 mt-7 flex flex-wrap items-center gap-3">
-              <Link
-                href="/login"
-                className="bn-btn bn-btn-shimmer group inline-flex items-center gap-2 rounded-xl bg-[var(--pine)] px-5 py-3 text-sm font-semibold text-white hover:bg-[var(--pine-hover)]"
-              >
-                Build your free bot
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-              </Link>
-              <a
-                href="#demo"
-                className="bn-btn inline-flex items-center gap-2 rounded-xl border border-[var(--line-strong)] bg-white px-5 py-3 text-sm font-semibold text-[var(--ink)] hover:bg-[var(--surface-warm)]"
-              >
-                See a sample bot
-              </a>
-            </div>
-
-            <p className="mt-6 text-xs text-[var(--ink-muted)]">
-              No credit card · 20 free messages · Works on WordPress, Wix,
-              Shopify &amp; custom sites
-            </p>
-          </div>
-
-          {/* Realistic mini website mockup showing the floating widget in context */}
-          <div className="bn-enter-delay-3 lg:col-span-6">
-            <div className="overflow-hidden rounded-2xl border border-[var(--line-strong)] bg-[var(--surface-warm)] shadow-[0_20px_60px_-24px_rgba(17,21,22,0.18)]">
-              {/* Browser top bar */}
-              <div className="flex items-center gap-2 border-b border-[var(--line)] bg-white px-4 py-2.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#d8dddd]" />
-                <span className="h-2.5 w-2.5 rounded-full bg-[#d8dddd]" />
-                <span className="h-2.5 w-2.5 rounded-full bg-[#d8dddd]" />
-                <span className="ml-2 rounded-md bg-[var(--surface-warm)] px-3 py-0.5 font-mono text-[11px] text-[var(--ink-muted)]">
-                  yourwebsite.com
-                </span>
+              <div className="bn-enter-delay-2 mt-7 flex flex-wrap items-center gap-3">
+                <Link
+                  href="/login"
+                  className="bn-btn bn-btn-shimmer group inline-flex items-center gap-2 rounded-xl bg-[var(--t-accent)] px-5 py-3 text-sm font-semibold text-white hover:bg-[var(--t-accent-hover)]"
+                >
+                  Build your free bot
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                </Link>
+                <a
+                  href="#demo"
+                  className="bn-btn inline-flex items-center gap-2 rounded-xl border border-[var(--t-line-strong)] bg-white px-5 py-3 text-sm font-semibold text-[var(--t-ink)] hover:bg-[var(--t-surface-2)]"
+                >
+                  <Terminal className="h-4 w-4 text-[var(--t-accent)]" />
+                  Try sample bot
+                </a>
               </div>
 
-              {/* Chat window preview */}
-              <div className="p-4 sm:p-5">
-                <div className="mx-auto max-w-md overflow-hidden rounded-2xl border border-[var(--line)] bg-white shadow-sm">
-                  <div className="flex items-center gap-2.5 bg-[var(--ink)] px-4 py-3 text-white">
-                    <BotNovaMark size={26} />
-                    <div className="leading-tight">
-                      <p className="text-sm font-semibold">SolarCare Helper</p>
-                      <p className="text-[11px] text-[#b4bebe]">
-                        Online · Ready to help
-                      </p>
-                    </div>
+              {/* Clean technical spec strip */}
+              <div className="bn-enter-delay-3 mt-9 grid grid-cols-2 gap-3 border-t border-[var(--t-line)] pt-6 sm:grid-cols-4">
+                {HERO_SPECS.map((spec) => (
+                  <div key={spec.label}>
+                    <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--t-ink-muted)]">
+                      {spec.label}
+                    </p>
+                    <p className="mt-1 font-mono text-xs font-semibold text-[var(--t-ink)]">
+                      {spec.value}
+                    </p>
                   </div>
+                ))}
+              </div>
+            </div>
 
-                  <div className="space-y-3 bg-[#f7f9f9] p-4">
-                    <div className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-sm bg-[var(--pine)] px-3.5 py-2 text-xs font-medium text-white">
-                      How much is the yearly maintenance plan?
-                    </div>
+            {/* Brushed graphite hardware preview frame + 1-line script strip */}
+            <div className="bn-enter-delay-3 space-y-3 lg:col-span-6">
+              <div className="bn-hardware-frame overflow-hidden rounded-2xl">
+                <div className="flex items-center justify-between gap-2 border-b border-[var(--t-hardware-line)] bg-[#141a1c] px-4 py-2.5">
+                  <div className="flex items-center gap-1.5">
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#39484d]" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#39484d]" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#39484d]" />
+                    <span className="ml-2 rounded-md border border-[#2c383c] bg-[#1b2325] px-2.5 py-0.5 font-mono text-[11px] text-[#b4c4c6]">
+                      yourwebsite.com
+                    </span>
+                  </div>
+                  <span className="hidden rounded border border-[#3a6c68] bg-[#183432] px-2 py-0.5 font-mono text-[10px] font-medium text-[#8ad6ce] sm:inline">
+                    CSP LOCKED
+                  </span>
+                </div>
 
-                    <div className="max-w-[92%] rounded-2xl rounded-bl-sm border border-[var(--line)] bg-white px-3.5 py-2.5">
-                      <p className="text-xs leading-relaxed text-[var(--ink)]">
-                        The yearly plan (SC-AMC-01) is{" "}
-                        <strong>Rs. 4,999/year</strong> for systems up to 5 kW.
-                        It includes 2 cleaning visits and 48-hour service.
-                      </p>
-                      <span className="mt-2 inline-block rounded bg-[var(--pine-tint)] px-2 py-0.5 font-mono text-[11px] font-medium text-[var(--pine)]">
-                        solarcare.pdf · Page 1
+                {/* Inner neutral-light widget preview (matches what customers actually see!) */}
+                <div className="bg-[#232c2f] p-4 sm:p-6">
+                  <div className="mx-auto max-w-md overflow-hidden rounded-2xl border border-[#d7e0e0] bg-white shadow-[0_18px_40px_-18px_rgba(0,0,0,0.5)]">
+                    <div className="flex items-center justify-between bg-[#1b2325] px-4 py-3 text-white">
+                      <div className="flex items-center gap-2.5">
+                        <BotNovaMark size={28} animated />
+                        <div className="leading-tight">
+                          <p className="text-sm font-semibold">SolarCare Helper</p>
+                          <p className="flex items-center gap-1.5 text-[11px] text-[#a9bbbd]">
+                            <span className="h-1.5 w-1.5 rounded-full bg-[#75ccc3]" />
+                            Online · Ready to help
+                          </p>
+                        </div>
+                      </div>
+                      <span className="font-mono text-[10px] text-[#8ea1a3]">
+                        pub_8f3a…
                       </span>
                     </div>
 
-                    <div className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-sm bg-[var(--pine)] px-3.5 py-2 text-xs font-medium text-white">
-                      Do you ship to London?
-                    </div>
+                    <div className="space-y-3 bg-[#f5f8f8] p-4">
+                      <div className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-sm bg-[var(--t-accent)] px-3.5 py-2 text-xs font-medium text-white">
+                        How much is the yearly maintenance plan?
+                      </div>
 
-                    <div className="max-w-[92%] rounded-2xl rounded-bl-sm border border-[#e7d4ad] bg-[var(--amber-tint)] px-3.5 py-2.5">
-                      <p className="text-xs leading-relaxed text-[#4f3006]">
-                        {ABSTENTION_MESSAGE}
-                      </p>
+                      <div className="max-w-[92%] rounded-2xl rounded-bl-sm border border-[#d9e2e2] bg-white px-3.5 py-2.5">
+                        <p className="text-xs leading-relaxed text-[#141b1c]">
+                          The yearly plan (SC-AMC-01) is{" "}
+                          <strong>Rs. 4,999/year</strong> for systems up to 5 kW.
+                          It includes 2 cleaning visits and 48-hour technician
+                          service.
+                        </p>
+                      </div>
+
+                      <div className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-sm bg-[var(--t-accent)] px-3.5 py-2 text-xs font-medium text-white">
+                        Do you ship to London?
+                      </div>
+
+                      <div className="max-w-[92%] rounded-2xl rounded-bl-sm border border-[#e5c690] bg-[#fbf2e3] px-3.5 py-2.5">
+                        <p className="text-xs leading-relaxed text-[#5c3608]">
+                          {ABSTENTION_MESSAGE}
+                        </p>
+                      </div>
                     </div>
                   </div>
                 </div>
+              </div>
+
+              {/* Graphite 1-line embed bar */}
+              <div className="bn-hardware-frame flex items-center gap-3 overflow-hidden rounded-xl px-4 py-2.5">
+                <Code2 className="h-4 w-4 shrink-0 text-[#75ccc3]" />
+                <code className="min-w-0 flex-1 truncate font-mono text-[11px] text-[#d9e5e5]">
+                  {sampleScript}
+                </code>
+                <span className="hidden shrink-0 rounded bg-[#2a363a] px-2 py-0.5 font-mono text-[10px] text-[#b4c4c6] sm:inline">
+                  1 line
+                </span>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Interactive Demo */}
+        {/* Interactive Demo Console */}
         <section
           id="demo"
-          className="scroll-mt-20 border-y border-[var(--line)] bg-[var(--surface-warm)] py-16"
+          className="relative scroll-mt-20 border-b border-[var(--t-line)] bg-[var(--t-bg-alt)] py-16"
         >
-          <div className="mx-auto max-w-6xl px-5 sm:px-8">
-            <div className="mb-6 max-w-xl">
-              <h2 className="text-2xl font-bold tracking-[-0.02em] text-[var(--ink)] sm:text-3xl">
-                Try a sample bot built with BotNova
-              </h2>
-              <p className="mt-2 text-sm text-[var(--ink-muted)]">
-                See what your own customers will experience: ask from the sample
-                brochure, or ask something outside it.
-              </p>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bn-dot-bg opacity-55 [mask-image:linear-gradient(to_bottom,black,transparent_90%)]"
+          />
+          <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
+            <div className="mb-7 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+              <div className="max-w-xl">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--t-accent)]">
+                  Live Sandbox
+                </p>
+                <h2 className="mt-1.5 text-2xl font-bold tracking-[-0.025em] text-[var(--t-ink)] sm:text-3xl">
+                  Try a sample bot built with BotNova
+                </h2>
+                <p className="mt-2 text-sm text-[var(--t-ink-muted)]">
+                  Ask from the sample brochure, test an out-of-scope question,
+                  or try a trick prompt to see the refusal and lead capture.
+                </p>
+              </div>
+              <span className="w-fit rounded-full border border-[var(--t-line-strong)] bg-white px-3 py-1 font-mono text-[11px] font-medium text-[var(--t-ink-soft)]">
+                strict-mode: ON
+              </span>
             </div>
             <LiveDemoSandbox liveBotId={liveBotId} />
           </div>
         </section>
 
-        {/* Simple 3 steps */}
-        <section id="how" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-16 sm:px-8">
-          <h2 className="text-2xl font-bold tracking-[-0.02em] text-[var(--ink)] sm:text-3xl">
-            How it works
-          </h2>
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
+        {/* 3-Step Workflow */}
+        <section id="how" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-16 sm:px-8 sm:py-20">
+          <div className="max-w-lg">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--t-accent)]">
+              Workflow
+            </p>
+            <h2 className="mt-1.5 text-2xl font-bold tracking-[-0.025em] text-[var(--t-ink)] sm:text-3xl">
+              From PDF to live widget in three steps
+            </h2>
+          </div>
+
+          <div className="mt-8 grid gap-5 md:grid-cols-3">
             {STEPS.map((item) => (
               <div
                 key={item.step}
-                className="bn-card-hover rounded-2xl border border-[var(--line)] bg-[var(--surface-warm)]/60 p-6"
+                className="bn-panel bn-card-hover rounded-2xl p-6"
               >
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--ink)] text-sm font-bold text-white">
-                  {item.step}
-                </span>
-                <h3 className="mt-4 text-base font-semibold text-[var(--ink)]">
+                <div className="flex items-center justify-between">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--t-hardware)] font-mono text-xs font-bold text-[#8ad6ce]">
+                    {item.step}
+                  </span>
+                  <span className="font-mono text-[10px] font-medium tracking-[0.14em] text-[var(--t-ink-muted)]">
+                    {item.tag}
+                  </span>
+                </div>
+                <h3 className="mt-5 text-base font-semibold text-[var(--t-ink)]">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">
+                <p className="mt-2 text-sm leading-relaxed text-[var(--t-ink-muted)]">
                   {item.text}
                 </p>
               </div>
@@ -237,26 +316,45 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Simple Safety List */}
+        {/* Security & Guardrails */}
         <section
           id="safety"
-          className="mx-auto max-w-6xl scroll-mt-20 px-5 pb-16 sm:px-8"
+          className="mx-auto max-w-6xl scroll-mt-20 px-5 pb-16 sm:px-8 sm:pb-20"
         >
-          <div className="rounded-2xl border border-[var(--line)] bg-white p-6 sm:p-8">
-            <h2 className="text-xl font-bold tracking-[-0.02em] text-[var(--ink)] sm:text-2xl">
-              Built to stay safe and honest
-            </h2>
+          <div className="bn-panel rounded-2xl p-6 sm:p-8">
+            <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--t-line)] pb-6">
+              <div>
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--t-accent)]">
+                  Security
+                </p>
+                <h2 className="mt-1.5 text-xl font-bold tracking-[-0.02em] text-[var(--t-ink)] sm:text-2xl">
+                  Built to stay locked down and honest
+                </h2>
+              </div>
+              <span className="rounded-md border border-[var(--t-line)] bg-[var(--t-surface-2)] px-2.5 py-1 font-mono text-[11px] text-[var(--t-ink-muted)]">
+                zero-leak design
+              </span>
+            </div>
+
             <div className="mt-6 grid gap-5 sm:grid-cols-2">
               {SAFETY_POINTS.map((point) => (
-                <div key={point.label} className="flex items-start gap-3">
-                  <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--pine-tint)] text-[var(--pine)]">
-                    <Check className="h-3.5 w-3.5" />
+                <div
+                  key={point.label}
+                  className="flex items-start gap-3.5 rounded-xl border border-[var(--t-line)] bg-[var(--t-surface-2)] p-4"
+                >
+                  <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--t-accent-border)] bg-[var(--t-accent-tint)] text-[var(--t-accent)]">
+                    <point.icon className="h-4 w-4" />
                   </span>
-                  <div>
-                    <h3 className="text-sm font-semibold text-[var(--ink)]">
-                      {point.label}
-                    </h3>
-                    <p className="mt-0.5 text-sm text-[var(--ink-muted)]">
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h3 className="text-sm font-semibold text-[var(--t-ink)]">
+                        {point.label}
+                      </h3>
+                      <span className="rounded bg-white border border-[var(--t-line)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--t-ink-muted)]">
+                        {point.tag}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-sm leading-relaxed text-[var(--t-ink-muted)]">
                       {point.detail}
                     </p>
                   </div>
@@ -266,36 +364,42 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Simple closing CTA */}
-        <section className="mx-auto max-w-6xl px-5 pb-16 sm:px-8">
-          <div className="flex flex-col items-start justify-between gap-6 rounded-2xl bg-[var(--ink)] px-6 py-10 text-white sm:flex-row sm:items-center sm:px-10">
-            <div className="flex items-center gap-4">
-              <BotNovaMark size={48} animated className="hidden shrink-0 sm:block" />
-              <div>
-                <h2 className="text-2xl font-bold tracking-[-0.02em]">
-                  Ready to build your first bot?
-                </h2>
-                <p className="mt-1 text-sm text-[#bcc5c5]">
-                  Free for 72 hours. Build and launch your bot in about two minutes.
-                </p>
+        {/* Graphite hardware CTA banner */}
+        <section className="mx-auto max-w-6xl px-5 pb-16 sm:px-8 sm:pb-20">
+          <div className="bn-hardware-frame rounded-2xl px-6 py-10 text-white sm:px-10">
+            <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
+              <div className="flex items-center gap-4">
+                <BotNovaMark
+                  size={50}
+                  animated
+                  className="hidden shrink-0 sm:block"
+                />
+                <div>
+                  <h2 className="text-2xl font-bold tracking-[-0.025em] text-white">
+                    Ready to launch your first bot?
+                  </h2>
+                  <p className="mt-1 text-sm text-[#b2c2c4]">
+                    Free 72-hour trial. Build, lock, and embed in about two minutes.
+                  </p>
+                </div>
               </div>
+              <Link
+                href="/login"
+                className="bn-btn bn-btn-shimmer group inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#75ccc3] px-5 py-3 text-sm font-semibold text-[#0d1919] hover:bg-[#8ad7cf]"
+              >
+                Create free bot
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+              </Link>
             </div>
-            <Link
-              href="/login"
-              className="bn-btn group inline-flex shrink-0 items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-[var(--ink)] hover:bg-[#edf1f1]"
-            >
-              Create free bot
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-            </Link>
           </div>
         </section>
       </main>
 
-      <footer className="border-t border-[var(--line)] bg-[var(--surface-warm)]/60 py-6">
+      <footer className="border-t border-[var(--t-line)] bg-[var(--t-bg-alt)] py-6">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 sm:px-8">
-          <BotNovaLogo size="sm" />
-          <p className="text-xs text-[var(--ink-muted)]">
-            Free trial: 1 bot · Up to 2 PDFs (10 MB total) · 50 pages · 20 messages · 72 hours
+          <BotNovaLogo size="sm" tone="light" />
+          <p className="font-mono text-[11px] text-[var(--t-ink-muted)]">
+            Free trial: 1 bot · 2 PDFs (10 MB) · 50 pages · 20 messages · 72h
           </p>
         </div>
       </footer>

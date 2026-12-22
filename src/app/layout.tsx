@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
@@ -14,6 +14,10 @@ const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
   display: "swap",
 });
+
+export const viewport: Viewport = {
+  themeColor: "#eef2f2",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(
@@ -36,7 +40,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "BotNova — Build custom chatbots from your PDFs",
     description:
-      "Create custom chatbots from your PDFs, get cited answers with page numbers, and add your bot to any site with one line of code.",
+      "Create custom chatbots from your PDFs and add your bot to any site with one line of code.",
   },
 };
 

@@ -4,23 +4,26 @@ interface BotNovaMarkProps {
   size?: number;
   color?: string;
   animated?: boolean;
+  glow?: boolean;
   className?: string;
 }
 
 /**
  * Custom BotNova mascot mark:
- * rounded soft-sage 3D-inspired shell, glossy charcoal visor screen,
+ * rounded soft-sage 3D-inspired shell, glossy obsidian visor screen,
  * happy arched eyes (^ ^), and floating side orbs.
  */
 export function BotNovaMark({
   size = 32,
   animated = false,
+  glow = false,
   className,
 }: BotNovaMarkProps) {
   const uid = useId().replace(/:/g, "");
   const shellGradId = `bn-shell-${uid}`;
   const screenGradId = `bn-screen-${uid}`;
   const orbGradId = `bn-orb-${uid}`;
+  const glowGradId = `bn-glow-${uid}`;
 
   return (
     <svg
@@ -41,9 +44,9 @@ export function BotNovaMark({
           y2="50"
           gradientUnits="userSpaceOnUse"
         >
-          <stop offset="0%" stopColor="#A5B8B8" />
-          <stop offset="52%" stopColor="#7A9091" />
-          <stop offset="100%" stopColor="#4F6365" />
+          <stop offset="0%" stopColor="#B8CECE" />
+          <stop offset="52%" stopColor="#7C9697" />
+          <stop offset="100%" stopColor="#485E60" />
         </linearGradient>
         <linearGradient
           id={screenGradId}
@@ -53,16 +56,26 @@ export function BotNovaMark({
           y2="43"
           gradientUnits="userSpaceOnUse"
         >
-          <stop offset="0%" stopColor="#353B3C" />
-          <stop offset="38%" stopColor="#16191A" />
-          <stop offset="100%" stopColor="#090B0B" />
+          <stop offset="0%" stopColor="#2B3436" />
+          <stop offset="38%" stopColor="#121718" />
+          <stop offset="100%" stopColor="#070909" />
         </linearGradient>
         <radialGradient id={orbGradId} cx="35%" cy="30%" r="75%">
-          <stop offset="0%" stopColor="#B8C9C9" />
-          <stop offset="60%" stopColor="#748A8B" />
-          <stop offset="100%" stopColor="#435658" />
+          <stop offset="0%" stopColor="#CBE0DF" />
+          <stop offset="60%" stopColor="#748D8E" />
+          <stop offset="100%" stopColor="#3E5254" />
         </radialGradient>
+        {glow && (
+          <radialGradient id={glowGradId} cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#67C6BC" stopOpacity="0.34" />
+            <stop offset="100%" stopColor="#67C6BC" stopOpacity="0" />
+          </radialGradient>
+        )}
       </defs>
+
+      {glow && (
+        <ellipse cx="32" cy="28" rx="30" ry="24" fill={`url(#${glowGradId})`} />
+      )}
 
       {/* Subtle grounded shadow when animated */}
       {animated && (
@@ -71,8 +84,8 @@ export function BotNovaMark({
           cy="52"
           rx="16"
           ry="2.6"
-          fill="#121210"
-          fillOpacity="0.12"
+          fill="#67C6BC"
+          fillOpacity="0.22"
           className="bn-shadow"
         />
       )}
@@ -82,7 +95,7 @@ export function BotNovaMark({
       <ellipse cx="56.5" cy="29.5" rx="4" ry="5.6" fill={`url(#${orbGradId})`} />
 
       {/* 3D depth edge on back of shell */}
-      <rect x="14.5" y="9" width="38" height="36" rx="12.5" fill="#46595B" />
+      <rect x="14.5" y="9" width="38" height="36" rx="12.5" fill="#3A4E50" />
 
       {/* Main rounded sage bezel */}
       <rect
@@ -102,6 +115,9 @@ export function BotNovaMark({
         height="25.6"
         rx="8.5"
         fill={`url(#${screenGradId})`}
+        stroke="#4B6062"
+        strokeOpacity="0.45"
+        strokeWidth="0.8"
       />
 
       {/* Subtle curved visor sheen */}
@@ -111,21 +127,21 @@ export function BotNovaMark({
         rx="10.2"
         ry="3.6"
         fill="#FFFFFF"
-        fillOpacity="0.13"
+        fillOpacity="0.14"
       />
 
       {/* Happy arched eyes ^ ^ */}
       <g className={animated ? "bn-eyes" : undefined}>
         <path
           d="M22.6 29.8C24 26.2 26.6 26.2 28 29.8"
-          stroke="#FFFFFF"
-          strokeWidth="2.4"
+          stroke="#F4FBFB"
+          strokeWidth="2.5"
           strokeLinecap="round"
         />
         <path
           d="M34.6 29.8C36 26.2 38.6 26.2 40 29.8"
-          stroke="#FFFFFF"
-          strokeWidth="2.4"
+          stroke="#F4FBFB"
+          strokeWidth="2.5"
           strokeLinecap="round"
         />
       </g>
@@ -138,34 +154,42 @@ interface BotNovaLogoProps {
   color?: string;
   showTagline?: boolean;
   animated?: boolean;
+  tone?: "dark" | "light";
 }
 
 export function BotNovaLogo({
   size = "md",
-  color = "#2A6361",
+  color,
   showTagline = false,
   animated = false,
+  tone = "light",
 }: BotNovaLogoProps) {
-  const iconSize = size === "sm" ? 28 : size === "lg" ? 44 : 34;
+  const iconSize = size === "sm" ? 28 : size === "lg" ? 46 : 34;
   const textSize =
-    size === "sm" ? "text-[15px]" : size === "lg" ? "text-[22px]" : "text-[18px]";
+    size === "sm" ? "text-[15px]" : size === "lg" ? "text-[23px]" : "text-[18px]";
+  const accentColor = color ?? (tone === "dark" ? "#75CCC3" : "#246662");
+  const primaryTextClass = tone === "dark" ? "text-[#F1F5F5]" : "text-[#141B1C]";
+  const taglineTextClass = tone === "dark" ? "text-[#9FB0B2]" : "text-[#516062]";
 
   return (
     <span className="inline-flex items-center gap-2.5 select-none">
       <BotNovaMark
         size={iconSize}
-        color={color}
+        color={accentColor}
         animated={animated}
+        glow={false}
         className="shrink-0"
       />
       <span className="flex flex-col leading-none">
         <span
-          className={`${textSize} font-bold tracking-[-0.03em] text-[#111516]`}
+          className={`${textSize} font-bold tracking-[-0.03em] ${primaryTextClass}`}
         >
-          Bot<span style={{ color }}>Nova</span>
+          Bot<span style={{ color: accentColor }}>Nova</span>
         </span>
         {showTagline && (
-          <span className="mt-1 text-[11px] font-medium text-[#566060]">
+          <span
+            className={`mt-1 font-mono text-[10px] font-medium uppercase tracking-[0.14em] ${taglineTextClass}`}
+          >
             Chatbot builder
           </span>
         )}

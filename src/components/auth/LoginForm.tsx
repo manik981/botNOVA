@@ -74,9 +74,9 @@ export function LoginForm({ nextPath, setupWarning }: LoginFormProps) {
   }
 
   return (
-    <div className="w-full max-w-md rounded-xl border border-[var(--line-strong)] bg-white p-6 sm:p-8">
+    <div className="bn-panel-strong w-full max-w-md rounded-2xl p-6 sm:p-8">
       {setupWarning && (
-        <div className="mb-4 flex items-start gap-2 rounded-lg border border-[#e7d4ad] bg-[var(--amber-tint)] p-3 text-xs text-[var(--amber-ink)]">
+        <div className="mb-4 flex items-start gap-2 rounded-lg border border-[var(--t-amber-border)] bg-[var(--t-amber-bg)] p-3 text-xs text-[var(--t-amber)]">
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
           <span>
             Supabase environment variables are missing. Configure them in your
@@ -89,7 +89,7 @@ export function LoginForm({ nextPath, setupWarning }: LoginFormProps) {
       <div
         role="tablist"
         aria-label="Authentication mode"
-        className="mb-6 grid grid-cols-2 rounded-lg bg-[var(--surface-warm)] p-1"
+        className="mb-6 grid grid-cols-2 rounded-xl border border-[var(--t-line)] bg-[var(--t-surface-2)] p-1"
       >
         <button
           type="button"
@@ -99,10 +99,10 @@ export function LoginForm({ nextPath, setupWarning }: LoginFormProps) {
             setMode("signin");
             setError(null);
           }}
-          className={`rounded-md py-2 text-sm font-medium transition ${
+          className={`rounded-lg py-2 text-sm font-medium transition ${
             mode === "signin"
-              ? "bg-white text-[var(--ink)] shadow-xs"
-              : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
+              ? "bg-white text-[var(--t-ink)] shadow-xs"
+              : "text-[var(--t-ink-muted)] hover:text-[var(--t-ink)]"
           }`}
         >
           Sign in
@@ -115,10 +115,10 @@ export function LoginForm({ nextPath, setupWarning }: LoginFormProps) {
             setMode("signup");
             setError(null);
           }}
-          className={`rounded-md py-2 text-sm font-medium transition ${
+          className={`rounded-lg py-2 text-sm font-medium transition ${
             mode === "signup"
-              ? "bg-white text-[var(--ink)] shadow-xs"
-              : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
+              ? "bg-white text-[var(--t-ink)] shadow-xs"
+              : "text-[var(--t-ink-muted)] hover:text-[var(--t-ink)]"
           }`}
         >
           Create account
@@ -129,7 +129,7 @@ export function LoginForm({ nextPath, setupWarning }: LoginFormProps) {
         <div>
           <label
             htmlFor="auth-email"
-            className="mb-1 block text-xs font-medium uppercase tracking-wider text-[var(--ink-muted)]"
+            className="mb-1.5 block font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--t-ink-muted)]"
           >
             Work email
           </label>
@@ -141,14 +141,14 @@ export function LoginForm({ nextPath, setupWarning }: LoginFormProps) {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@company.com"
-            className="w-full rounded-lg border border-[var(--line-strong)] bg-white px-3 py-2.5 text-sm text-[var(--ink)] placeholder:text-[#8c897f] focus:border-[var(--pine)] focus:outline-none focus:ring-2 focus:ring-[var(--pine)]/15"
+            className="bn-input-tech w-full rounded-lg px-3 py-2.5 text-sm"
           />
         </div>
 
         <div>
           <label
             htmlFor="auth-password"
-            className="mb-1 block text-xs font-medium uppercase tracking-wider text-[var(--ink-muted)]"
+            className="mb-1.5 block font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--t-ink-muted)]"
           >
             Password
           </label>
@@ -161,16 +161,16 @@ export function LoginForm({ nextPath, setupWarning }: LoginFormProps) {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="Minimum 6 characters"
-            className="w-full rounded-lg border border-[var(--line-strong)] bg-white px-3 py-2.5 text-sm text-[var(--ink)] placeholder:text-[#8c897f] focus:border-[var(--pine)] focus:outline-none focus:ring-2 focus:ring-[var(--pine)]/15"
+            className="bn-input-tech w-full rounded-lg px-3 py-2.5 text-sm"
           />
         </div>
 
         {error && (
           <div
             role="alert"
-            className="flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 p-3 text-xs text-red-800"
+            className="flex items-start gap-2 rounded-lg border border-[var(--t-danger-border)] bg-[var(--t-danger-bg)] p-3 text-xs text-[var(--t-danger)]"
           >
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-600" />
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
             <span>{error}</span>
           </div>
         )}
@@ -178,9 +178,9 @@ export function LoginForm({ nextPath, setupWarning }: LoginFormProps) {
         {info && (
           <div
             role="status"
-            className="flex items-start gap-2 rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-900"
+            className="flex items-start gap-2 rounded-lg border border-[var(--t-accent-border)] bg-[var(--t-accent-tint)] p-3 text-xs text-[#194a47]"
           >
-            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--t-accent)]" />
             <span>{info}</span>
           </div>
         )}
@@ -188,15 +188,17 @@ export function LoginForm({ nextPath, setupWarning }: LoginFormProps) {
         <button
           type="submit"
           disabled={loading}
-          className="bn-btn bn-btn-shimmer inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--pine)] px-4 py-2.5 text-sm font-medium text-white hover:bg-[var(--pine-hover)] disabled:cursor-not-allowed disabled:opacity-60"
+          className="bn-btn bn-btn-shimmer inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--t-hardware)] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#2a363a] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {loading && <Loader2 className="h-4 w-4 animate-spin" />}
           {mode === "signin" ? "Sign in to Studio" : "Create Free Trial Account"}
         </button>
       </form>
 
-      <p className="mt-5 text-center text-xs text-[var(--ink-muted)]">
-        Sign in safely with your email and password.
+      <p className="mt-5 text-center text-xs text-[var(--t-ink-muted)]">
+        {mode === "signin"
+          ? "Sign in safely with your email and password."
+          : "Free 72-hour trial · 1 bot · 20 messages · no card needed."}
       </p>
     </div>
   );

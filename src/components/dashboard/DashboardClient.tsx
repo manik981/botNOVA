@@ -572,28 +572,28 @@ export function DashboardClient({
   ];
 
   return (
-    <div className="min-h-screen bg-[var(--paper)]">
+    <div className="bn-tech min-h-screen">
       {/* Top Bar */}
-      <header className="sticky top-0 z-20 border-b border-[var(--line)] bg-[var(--paper)]/90 backdrop-blur-md">
+      <header className="sticky top-0 z-20 border-b border-[var(--t-line)] bg-[#eef2f2]/88 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3">
             <Link href="/" className="shrink-0">
-              <BotNovaLogo size="md" />
+              <BotNovaLogo size="md" tone="light" />
             </Link>
             {bot && (
-              <span className="hidden rounded-md border border-[var(--line)] bg-white px-2.5 py-0.5 font-mono text-xs text-[var(--ink-muted)] sm:inline">
+              <span className="hidden rounded-md border border-[var(--t-line-strong)] bg-white px-2.5 py-0.5 font-mono text-xs text-[var(--t-ink-soft)] sm:inline">
                 {bot.name}
               </span>
             )}
           </div>
           <div className="flex items-center gap-3">
-            <span className="hidden text-xs text-slate-500 sm:inline">
+            <span className="hidden font-mono text-xs text-[var(--t-ink-muted)] sm:inline">
               {userEmail}
             </span>
             <button
               type="button"
               onClick={handleSignOut}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+              className="bn-btn inline-flex items-center gap-1.5 rounded-lg border border-[var(--t-line-strong)] bg-white px-3 py-1.5 text-xs font-medium text-[var(--t-ink)] hover:bg-[var(--t-surface-2)]"
             >
               <LogOut className="h-3.5 w-3.5" />
               Sign out
@@ -606,7 +606,7 @@ export function DashboardClient({
         {errorBanner && (
           <div
             role="alert"
-            className="mb-4 flex items-center justify-between gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"
+            className="mb-4 flex items-center justify-between gap-3 rounded-xl border border-[var(--t-danger-border)] bg-[var(--t-danger-bg)] px-4 py-3 text-sm text-[var(--t-danger)]"
           >
             <span>{errorBanner}</span>
             <button
@@ -622,7 +622,7 @@ export function DashboardClient({
         {successBanner && (
           <div
             role="status"
-            className="mb-4 flex items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900"
+            className="mb-4 flex items-center justify-between gap-3 rounded-xl border border-[var(--t-accent-border)] bg-[var(--t-accent-tint)] px-4 py-3 text-sm text-[#184845]"
           >
             <span>{successBanner}</span>
             <button
@@ -637,14 +637,14 @@ export function DashboardClient({
 
         {/* First-time user: create their 1 free trial bot */}
         {!bot ? (
-          <div className="mx-auto max-w-lg rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
-            <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+          <div className="bn-panel-strong mx-auto max-w-lg rounded-2xl p-8">
+            <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--t-accent-border)] bg-[var(--t-accent-tint)] text-[var(--t-accent)]">
               <Bot className="h-6 w-6" />
             </span>
-            <h1 className="mt-4 text-xl font-bold text-slate-900">
+            <h1 className="mt-4 text-xl font-bold text-[var(--t-ink)]">
               Create your free trial chatbot
             </h1>
-            <p className="mt-1.5 text-sm text-slate-600">
+            <p className="mt-1.5 text-sm text-[var(--t-ink-muted)]">
               V1 free trial includes 1 bot, up to 2 PDFs (10 MB total) / 50 pages / 20,000
               tokens, 20 messages, and a 72-hour active window.
             </p>
@@ -652,7 +652,7 @@ export function DashboardClient({
               <div>
                 <label
                   htmlFor="new-bot-name"
-                  className="mb-1 block text-sm font-medium text-slate-700"
+                  className="mb-1.5 block font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--t-ink-muted)]"
                 >
                   Bot name
                 </label>
@@ -664,13 +664,13 @@ export function DashboardClient({
                   value={newBotName}
                   onChange={(e) => setNewBotName(e.target.value)}
                   placeholder="e.g., Acme Solar FAQ Assistant"
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+                  className="bn-input-tech w-full rounded-lg px-3 py-2.5 text-sm"
                 />
               </div>
               <button
                 type="submit"
                 disabled={creatingBot}
-                className="bn-btn bn-btn-shimmer inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--pine)] px-4 py-2.5 text-sm font-medium text-white hover:bg-[var(--pine-hover)] disabled:opacity-60"
+                className="bn-btn bn-btn-shimmer inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--t-hardware)] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#2a363a] disabled:opacity-60"
               >
                 {creatingBot ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -687,7 +687,7 @@ export function DashboardClient({
             <nav
               role="tablist"
               aria-label="Dashboard sections"
-              className="mb-6 flex gap-1 overflow-x-auto rounded-xl border border-slate-200 bg-white p-1.5"
+              className="bn-panel mb-6 flex gap-1 overflow-x-auto rounded-xl p-1.5"
             >
               {tabs.map((tab) => {
                 const selected = activeTab === tab.id;
@@ -705,8 +705,8 @@ export function DashboardClient({
                     }}
                     className={`inline-flex shrink-0 items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition ${
                       selected
-                        ? "bg-slate-900 text-white"
-                        : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                        ? "bg-[var(--t-hardware)] text-white"
+                        : "text-[var(--t-ink-muted)] hover:bg-[var(--t-surface-2)] hover:text-[var(--t-ink)]"
                     }`}
                   >
                     <tab.icon className="h-4 w-4" />
@@ -720,53 +720,58 @@ export function DashboardClient({
             {activeTab === "overview" && (
               <div className="bn-tab-panel space-y-6">
                 <div className="grid gap-4 md:grid-cols-3">
-                  <div className="rounded-2xl border border-slate-200 bg-white p-5">
+                  <div className="bn-panel rounded-2xl p-5">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-medium text-slate-500">
+                      <span className="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[var(--t-ink-muted)]">
                         Bot Status
                       </span>
                       <span
-                        className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                        className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-semibold ${
                           isExpiredOrExhausted
-                            ? "bg-amber-100 text-amber-800"
-                            : "bg-emerald-100 text-emerald-800"
+                            ? "border-[var(--t-amber-border)] bg-[var(--t-amber-bg)] text-[var(--t-amber)]"
+                            : "border-[var(--t-accent-border)] bg-[var(--t-accent-tint)] text-[var(--t-accent)]"
                         }`}
                       >
+                        <span
+                          className={`h-1.5 w-1.5 rounded-full ${
+                            isExpiredOrExhausted ? "bg-[var(--t-amber)]" : "bg-[var(--t-accent)]"
+                          }`}
+                        />
                         {isExpiredOrExhausted ? "expired" : bot.status}
                       </span>
                     </div>
-                    <p className="mt-3 text-lg font-bold text-slate-900">
+                    <p className="mt-3 text-lg font-bold text-[var(--t-ink)]">
                       {bot.name}
                     </p>
-                    <p className="mt-1 font-mono text-xs text-slate-500">
+                    <p className="mt-1 font-mono text-xs text-[var(--t-ink-muted)]">
                       {bot.public_bot_id}
                     </p>
                   </div>
 
-                  <div className="rounded-2xl border border-slate-200 bg-white p-5">
-                    <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
-                      <Clock className="h-3.5 w-3.5" />
-                      72-Hour Trial Countdown
+                  <div className="bn-panel rounded-2xl p-5">
+                    <div className="flex items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[var(--t-ink-muted)]">
+                      <Clock className="h-3.5 w-3.5 text-[var(--t-accent)]" />
+                      72-Hour Trial
                     </div>
-                    <p className="mt-3 text-lg font-bold text-slate-900" suppressHydrationWarning>
+                    <p className="mt-3 text-lg font-bold text-[var(--t-ink)]" suppressHydrationWarning>
                       {countdown?.label}
                     </p>
-                    <p className="mt-1 text-xs text-slate-500" suppressHydrationWarning>
+                    <p className="mt-1 font-mono text-[11px] text-[var(--t-ink-muted)]" suppressHydrationWarning>
                       Expires {new Date(bot.expires_at).toLocaleString()}
                     </p>
                   </div>
 
-                  <div className="rounded-2xl border border-slate-200 bg-white p-5">
-                    <div className="flex items-center justify-between text-xs font-medium text-slate-500">
+                  <div className="bn-panel rounded-2xl p-5">
+                    <div className="flex items-center justify-between font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[var(--t-ink-muted)]">
                       <span>Message Quota</span>
-                      <span>
+                      <span className="text-[var(--t-ink)]">
                         {bot.msg_used} / {bot.msg_limit}
                       </span>
                     </div>
-                    <div className="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-[var(--surface-warm)]">
+                    <div className="mt-3 h-2.5 w-full overflow-hidden rounded-full border border-[var(--t-line)] bg-[var(--t-surface-2)]">
                       <div
                         className={`h-full rounded-full transition-all ${
-                          quotaExceeded ? "bg-amber-600" : "bg-[var(--pine)]"
+                          quotaExceeded ? "bg-amber-600" : "bg-[var(--t-accent)]"
                         }`}
                         style={{
                           width: `${Math.min(
@@ -776,44 +781,44 @@ export function DashboardClient({
                         }}
                       />
                     </div>
-                    <p className="mt-2 text-xs text-slate-500">
-                      Ingested tokens: {totalTokensReady.toLocaleString()} /{" "}
+                    <p className="mt-2 font-mono text-[11px] text-[var(--t-ink-muted)]">
+                      Tokens: {totalTokensReady.toLocaleString()} /{" "}
                       {Number(bot.max_tokens_ingested ?? 0).toLocaleString()}
                     </p>
                   </div>
                 </div>
 
                 {(isExpiredOrExhausted || countdown?.isNearExpiry) && (
-                  <div className="rounded-2xl border border-amber-200 bg-amber-50/70 p-6">
+                  <div className="rounded-2xl border border-[var(--t-amber-border)] bg-[var(--t-amber-bg)] p-6">
                     <div className="flex items-start gap-3">
-                      <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
+                      <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[var(--t-amber)]" />
                       <div className="w-full max-w-lg">
-                        <h2 className="text-base font-semibold text-amber-950">
+                        <h2 className="text-base font-semibold text-[#4f2d06]">
                           {isExpiredOrExhausted
                             ? "Your trial bot has paused LLM responses"
                             : "Your free trial ends in less than 24 hours"}
                         </h2>
-                        <p className="mt-1 text-sm text-amber-900/80">
+                        <p className="mt-1 text-sm text-[#6b3e09]">
                           Submit a quick request and we&apos;ll help keep your bot
                           live after the trial window.
                         </p>
                         <div className="mt-4">
-                          <AccessRequestForm botId={bot.public_bot_id} compact />
+                          <AccessRequestForm botId={bot.public_bot_id} compact tone="light" />
                         </div>
                       </div>
                     </div>
                   </div>
                 )}
 
-                <div className="rounded-2xl border border-slate-200 bg-white p-6">
-                  <h2 className="text-base font-semibold text-slate-900">
+                <div className="bn-panel rounded-2xl p-6">
+                  <h2 className="text-base font-semibold text-[var(--t-ink)]">
                     Quick actions
                   </h2>
                   <div className="mt-4 flex flex-wrap gap-3">
                     <button
                       type="button"
                       onClick={() => setActiveTab("documents")}
-                      className="inline-flex items-center gap-2 rounded-lg bg-[var(--pine)] px-4 py-2 text-sm font-medium text-white hover:bg-[var(--pine-hover)]"
+                      className="bn-btn bn-btn-shimmer inline-flex items-center gap-2 rounded-lg bg-[var(--t-accent)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--t-accent-hover)]"
                     >
                       <Upload className="h-4 w-4" />
                       Upload PDF
@@ -821,31 +826,31 @@ export function DashboardClient({
                     <button
                       type="button"
                       onClick={() => setActiveTab("customize")}
-                      className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                      className="bn-btn inline-flex items-center gap-2 rounded-lg border border-[var(--t-line-strong)] bg-white px-4 py-2 text-sm font-medium text-[var(--t-ink)] hover:bg-[var(--t-surface-2)]"
                     >
-                      <Code2 className="h-4 w-4" />
+                      <Code2 className="h-4 w-4 text-[var(--t-accent)]" />
                       Get Embed Script
                     </button>
                     <a
                       href={standaloneUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                      className="bn-btn inline-flex items-center gap-2 rounded-lg border border-[var(--t-line-strong)] bg-white px-4 py-2 text-sm font-medium text-[var(--t-ink)] hover:bg-[var(--t-surface-2)]"
                     >
-                      <ExternalLink className="h-4 w-4" />
+                      <ExternalLink className="h-4 w-4 text-[var(--t-accent)]" />
                       Open Hosted Chat
                     </a>
                   </div>
                 </div>
 
                 {/* Danger Zone: Permanent Bot Deletion */}
-                <div className="rounded-2xl border border-red-200 bg-red-50/40 p-6">
+                <div className="rounded-2xl border border-[var(--t-danger-border)] bg-[var(--t-danger-bg)] p-6">
                   <div className="flex flex-wrap items-start justify-between gap-4">
                     <div>
-                      <h2 className="text-base font-semibold text-red-900">
+                      <h2 className="text-base font-semibold text-[#7a271a]">
                         Delete bot permanently
                       </h2>
-                      <p className="mt-1 max-w-xl text-sm text-red-800/80">
+                      <p className="mt-1 max-w-xl text-sm text-[#912018]">
                         Removes <strong>{bot.name}</strong> along with all
                         uploaded PDFs, saved answers, captured leads, missed
                         questions, and access requests. This cannot be undone.
@@ -858,7 +863,7 @@ export function DashboardClient({
                           setConfirmDeleteOpen(true);
                           setDeleteConfirmText("");
                         }}
-                        className="bn-btn inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-red-300 bg-white px-4 py-2 text-sm font-semibold text-red-700 hover:bg-red-50"
+                        className="bn-btn inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[var(--t-danger-border)] bg-white px-4 py-2 text-sm font-semibold text-[var(--t-danger)] hover:bg-[#fee4e2]"
                       >
                         <Trash2 className="h-4 w-4" />
                         Delete Bot
@@ -867,10 +872,10 @@ export function DashboardClient({
                   </div>
 
                   {confirmDeleteOpen && (
-                    <div className="mt-4 max-w-md space-y-3 rounded-xl border border-red-200 bg-white p-4">
+                    <div className="mt-4 max-w-md space-y-3 rounded-xl border border-[var(--t-danger-border)] bg-white p-4">
                       <label
                         htmlFor="delete-bot-confirm"
-                        className="block text-xs font-medium text-slate-700"
+                        className="block text-xs font-medium text-[var(--t-ink-soft)]"
                       >
                         Type <strong>{bot.name}</strong> to permanently delete
                         everything:
@@ -882,7 +887,7 @@ export function DashboardClient({
                         onChange={(e) => setDeleteConfirmText(e.target.value)}
                         placeholder={bot.name}
                         autoComplete="off"
-                        className="w-full rounded-lg border border-red-300 px-3 py-2 text-sm text-slate-900 focus:border-red-600 focus:outline-none focus:ring-2 focus:ring-red-500/20"
+                        className="bn-input-tech w-full rounded-lg border-[var(--t-danger-border)] px-3 py-2 text-sm"
                       />
                       <div className="flex flex-wrap gap-2">
                         <button
@@ -907,7 +912,7 @@ export function DashboardClient({
                             setConfirmDeleteOpen(false);
                             setDeleteConfirmText("");
                           }}
-                          className="bn-btn rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                          className="bn-btn rounded-lg border border-[var(--t-line-strong)] bg-white px-4 py-2 text-sm font-medium text-[var(--t-ink)] hover:bg-[var(--t-surface-2)]"
                         >
                           Cancel
                         </button>
@@ -921,22 +926,24 @@ export function DashboardClient({
             {/* DOCUMENTS TAB */}
             {activeTab === "documents" && (
               <div className="bn-tab-panel space-y-6">
-                <div className="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950">
-                  <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
+                <div className="flex items-start gap-3 rounded-xl border border-[var(--t-amber-border)] bg-[var(--t-amber-bg)] p-4 text-sm text-[#5c3608]">
+                  <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-[var(--t-amber)]" />
                   <p className="font-medium">{PRIVACY_NOTICE}</p>
                 </div>
 
-                <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center">
-                  <Upload className="mx-auto h-8 w-8 text-slate-400" />
-                  <h2 className="mt-3 text-base font-semibold text-slate-900">
+                <div className="bn-panel rounded-2xl border-dashed border-[var(--t-line-strong)] p-8 text-center">
+                  <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--t-accent-border)] bg-[var(--t-accent-tint)]">
+                    <Upload className="h-6 w-6 text-[var(--t-accent)]" />
+                  </div>
+                  <h2 className="mt-3 text-base font-semibold text-[var(--t-ink)]">
                     Upload a public PDF brochure or FAQ
                   </h2>
-                  <p className="mt-1 text-xs text-slate-500">
+                  <p className="mt-1 text-xs text-[var(--t-ink-muted)]">
                     Max {maxDocsPerBot} PDFs · 10 MB total combined · Max 50 pages ·
                     Reads text, tables &amp; embedded JPEG images/diagrams
                   </p>
                   <div className="mx-auto mt-4 max-w-sm">
-                    <div className="flex items-center justify-between text-[11px] font-medium text-slate-600">
+                    <div className="flex items-center justify-between font-mono text-[11px] font-medium text-[var(--t-ink-muted)]">
                       <span>
                         {activeDocs.length} / {maxDocsPerBot} PDFs used
                       </span>
@@ -944,10 +951,10 @@ export function DashboardClient({
                         {formatBytes(totalBytesUsed)} / 10.00 MB total
                       </span>
                     </div>
-                    <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                    <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full border border-[var(--t-line)] bg-[var(--t-surface-2)]">
                       <div
                         className={`h-full rounded-full transition-all ${
-                          docLimitReached ? "bg-amber-500" : "bg-[var(--pine)]"
+                          docLimitReached ? "bg-amber-500" : "bg-[var(--t-accent)]"
                         }`}
                         style={{
                           width: `${Math.min(
@@ -959,10 +966,10 @@ export function DashboardClient({
                     </div>
                   </div>
                   <label
-                    className={`bn-btn bn-btn-shimmer mt-4 inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium text-white ${
+                    className={`bn-btn bn-btn-shimmer mt-5 inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold ${
                       docLimitReached || uploading || isExpiredOrExhausted
-                        ? "cursor-not-allowed bg-slate-400"
-                        : "cursor-pointer bg-[var(--pine)] hover:bg-[var(--pine-hover)]"
+                        ? "cursor-not-allowed border border-[var(--t-line)] bg-[var(--t-surface-3)] text-[var(--t-ink-muted)]"
+                        : "cursor-pointer bg-[var(--t-accent)] text-white hover:bg-[var(--t-accent-hover)]"
                     }`}
                   >
                     {uploading ? (
@@ -994,43 +1001,43 @@ export function DashboardClient({
                     />
                   </label>
                   {uploadStatus && (
-                    <p className="mt-3 text-xs font-medium text-blue-700">
+                    <p className="mt-3 font-mono text-xs font-medium text-[var(--t-accent)]">
                       {uploadStatus}
                     </p>
                   )}
                 </div>
 
-                <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden">
-                  <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3.5">
-                    <h3 className="text-sm font-semibold text-slate-900">
+                <div className="bn-panel overflow-hidden rounded-2xl">
+                  <div className="flex items-center justify-between border-b border-[var(--t-line)] bg-[var(--t-surface-2)] px-5 py-3.5">
+                    <h3 className="text-sm font-semibold text-[var(--t-ink)]">
                       Uploaded Documents ({documents.length})
                     </h3>
                     <button
                       type="button"
                       onClick={() => void refreshDocuments(bot.id)}
-                      className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 hover:text-slate-900"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-[var(--t-ink-muted)] hover:text-[var(--t-ink)]"
                     >
                       <RefreshCw className="h-3.5 w-3.5" />
                       Refresh
                     </button>
                   </div>
                   {documents.length === 0 ? (
-                    <div className="p-8 text-center text-sm text-slate-500">
+                    <div className="p-8 text-center text-sm text-[var(--t-ink-muted)]">
                       No documents uploaded yet. Upload a PDF above to start
                       answering questions.
                     </div>
                   ) : (
-                    <div className="divide-y divide-slate-100">
+                    <div className="divide-y divide-[var(--t-line)]">
                       {documents.map((doc) => (
                         <div
                           key={doc.id}
                           className="flex flex-wrap items-center justify-between gap-3 px-5 py-4"
                         >
                           <div className="min-w-0">
-                            <p className="truncate text-sm font-medium text-slate-900">
+                            <p className="truncate text-sm font-medium text-[var(--t-ink)]">
                               {doc.file_name}
                             </p>
-                            <p className="mt-0.5 text-xs text-slate-500">
+                            <p className="mt-0.5 font-mono text-[11px] text-[var(--t-ink-muted)]">
                               {formatBytes(doc.size_bytes)}
                               {typeof doc.page_count === "number"
                                 ? ` · ${doc.page_count} pages`
@@ -1040,19 +1047,19 @@ export function DashboardClient({
                                 : ""}
                             </p>
                             {doc.error_msg && (
-                              <p className="mt-1 text-xs text-red-600">
+                              <p className="mt-1 text-xs text-[var(--t-danger)]">
                                 {doc.error_msg}
                               </p>
                             )}
                           </div>
                           <div className="flex items-center gap-2.5">
                             <span
-                              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                              className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-semibold ${
                                 doc.status === "ready"
-                                  ? "bg-emerald-100 text-emerald-800"
+                                  ? "border-[var(--t-accent-border)] bg-[var(--t-accent-tint)] text-[var(--t-accent)]"
                                   : doc.status === "failed"
-                                    ? "bg-red-100 text-red-800"
-                                    : "bg-blue-100 text-blue-800"
+                                    ? "border-[var(--t-danger-border)] bg-[var(--t-danger-bg)] text-[var(--t-danger)]"
+                                    : "border-[var(--t-line-strong)] bg-[var(--t-surface-2)] text-[var(--t-ink-soft)]"
                               }`}
                             >
                               {(doc.status === "processing" ||
@@ -1066,7 +1073,7 @@ export function DashboardClient({
                               disabled={deletingDocId === doc.id}
                               onClick={() => void handleDeleteDocument(doc.id)}
                               aria-label={`Delete ${doc.file_name}`}
-                              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 text-slate-500 hover:border-red-200 hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
+                              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--t-line-strong)] bg-white text-[var(--t-ink-muted)] hover:border-[var(--t-danger-border)] hover:bg-[var(--t-danger-bg)] hover:text-[var(--t-danger)] disabled:opacity-50"
                             >
                               <Trash2 className="h-4 w-4" />
                             </button>
@@ -1084,16 +1091,16 @@ export function DashboardClient({
               <div className="bn-tab-panel grid gap-6 lg:grid-cols-2">
                 <form
                   onSubmit={handleSaveSettings}
-                  className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6"
+                  className="bn-panel space-y-4 rounded-2xl p-6"
                 >
-                  <h2 className="text-base font-semibold text-slate-900">
+                  <h2 className="text-base font-semibold text-[var(--t-ink)]">
                     Branding & Allowed Domains
                   </h2>
 
                   <div>
                     <label
                       htmlFor="bot-name"
-                      className="mb-1 block text-xs font-medium text-slate-700"
+                      className="mb-1 block text-xs font-medium text-[var(--t-ink-soft)]"
                     >
                       Bot Name
                     </label>
@@ -1104,7 +1111,7 @@ export function DashboardClient({
                       maxLength={80}
                       value={editName}
                       onChange={(e) => setEditName(e.target.value)}
-                      className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-600 focus:outline-none"
+                      className="bn-input-tech w-full rounded-lg px-3 py-2 text-sm"
                     />
                   </div>
 
@@ -1112,7 +1119,7 @@ export function DashboardClient({
                     <div>
                       <label
                         htmlFor="bot-color"
-                        className="mb-1 block text-xs font-medium text-slate-700"
+                        className="mb-1 block text-xs font-medium text-[var(--t-ink-soft)]"
                       >
                         Primary Color (Hex)
                       </label>
@@ -1125,7 +1132,7 @@ export function DashboardClient({
                               : "#0f5c4d"
                           }
                           onChange={(e) => setEditColor(e.target.value)}
-                          className="h-9 w-10 cursor-pointer rounded border border-slate-300 bg-white p-0.5"
+                          className="h-9 w-10 cursor-pointer rounded border border-[var(--t-line-strong)] bg-white p-0.5"
                         />
                         <input
                           id="bot-color"
@@ -1133,7 +1140,7 @@ export function DashboardClient({
                           value={editColor}
                           onChange={(e) => setEditColor(e.target.value)}
                           placeholder="#0f5c4d"
-                          className="min-w-0 flex-1 rounded-lg border border-slate-300 px-2.5 py-2 font-mono text-xs focus:border-blue-600 focus:outline-none"
+                          className="bn-input-tech min-w-0 flex-1 rounded-lg px-2.5 py-2 font-mono text-xs"
                         />
                       </div>
                     </div>
@@ -1141,7 +1148,7 @@ export function DashboardClient({
                     <div>
                       <label
                         htmlFor="bot-position"
-                        className="mb-1 block text-xs font-medium text-slate-700"
+                        className="mb-1 block text-xs font-medium text-[var(--t-ink-soft)]"
                       >
                         Overlay Corner
                       </label>
@@ -1151,7 +1158,7 @@ export function DashboardClient({
                         onChange={(e) =>
                           setEditPosition(e.target.value as WidgetPosition)
                         }
-                        className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-blue-600 focus:outline-none"
+                        className="bn-input-tech w-full rounded-lg px-3 py-2 text-sm"
                       >
                         <option value="right">Bottom Right</option>
                         <option value="left">Bottom Left</option>
@@ -1162,7 +1169,7 @@ export function DashboardClient({
                   <div>
                     <label
                       htmlFor="bot-welcome"
-                      className="mb-1 block text-xs font-medium text-slate-700"
+                      className="mb-1 block text-xs font-medium text-[var(--t-ink-soft)]"
                     >
                       Welcome Message
                     </label>
@@ -1172,14 +1179,14 @@ export function DashboardClient({
                       maxLength={400}
                       value={editWelcome}
                       onChange={(e) => setEditWelcome(e.target.value)}
-                      className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-600 focus:outline-none"
+                      className="bn-input-tech w-full rounded-lg px-3 py-2 text-sm"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="bot-avatar"
-                      className="mb-1 block text-xs font-medium text-slate-700"
+                      className="mb-1 block text-xs font-medium text-[var(--t-ink-soft)]"
                     >
                       Avatar URL (optional, https://)
                     </label>
@@ -1189,14 +1196,14 @@ export function DashboardClient({
                       value={editAvatar}
                       onChange={(e) => setEditAvatar(e.target.value)}
                       placeholder="https://example.com/logo.png"
-                      className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-600 focus:outline-none"
+                      className="bn-input-tech w-full rounded-lg px-3 py-2 text-sm"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="domain-input"
-                      className="mb-1 block text-xs font-medium text-slate-700"
+                      className="mb-1 block text-xs font-medium text-[var(--t-ink-soft)]"
                     >
                       Allowed Websites
                     </label>
@@ -1213,25 +1220,25 @@ export function DashboardClient({
                           }
                         }}
                         placeholder="myclinic.com"
-                        className="min-w-0 flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[var(--pine)] focus:outline-none"
+                        className="bn-input-tech min-w-0 flex-1 rounded-lg px-3 py-2 text-sm"
                       />
                       <button
                         type="button"
                         onClick={handleAddDomain}
-                        className="rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                        className="bn-btn rounded-lg border border-[var(--t-line-strong)] bg-[var(--t-surface-2)] px-3.5 py-2 text-xs font-semibold text-[var(--t-ink)] hover:bg-[var(--t-surface-3)]"
                       >
                         Add
                       </button>
                     </div>
-                    <p className="mt-1 text-[11px] text-slate-500">
+                    <p className="mt-1 text-[11px] text-[var(--t-ink-muted)]">
                       Just type <strong>myclinic.com</strong> — we automatically
-                      allow both <code>https://myclinic.com</code> and{" "}
-                      <code>https://www.myclinic.com</code>.
+                      allow both <code className="font-mono text-[var(--t-accent)]">https://myclinic.com</code> and{" "}
+                      <code className="font-mono text-[var(--t-accent)]">https://www.myclinic.com</code>.
                     </p>
                     {editDomains.length === 0 ? (
                       <div
                         role="status"
-                        className="mt-2.5 flex items-start gap-2 rounded-lg border border-[#e7d4ad] bg-[var(--amber-tint)] px-3 py-2 text-xs text-[var(--amber-ink)]"
+                        className="mt-2.5 flex items-start gap-2 rounded-lg border border-[var(--t-amber-border)] bg-[var(--t-amber-bg)] px-3 py-2 text-xs text-[var(--t-amber)]"
                       >
                         <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                         <span>
@@ -1246,9 +1253,9 @@ export function DashboardClient({
                         {editDomains.map((dom) => (
                           <span
                             key={dom}
-                            className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-xs text-slate-700"
+                            className="inline-flex items-center gap-1 rounded-full border border-[var(--t-line-strong)] bg-[var(--t-surface-2)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--t-ink-soft)]"
                           >
-                            <Globe className="h-3 w-3 text-slate-400" />
+                            <Globe className="h-3 w-3 text-[var(--t-accent)]" />
                             {dom}
                             <button
                               type="button"
@@ -1258,7 +1265,7 @@ export function DashboardClient({
                                 )
                               }
                               aria-label={`Remove ${dom}`}
-                              className="ml-0.5 font-bold text-slate-400 hover:text-red-600"
+                              className="ml-0.5 font-bold text-[var(--t-ink-muted)] hover:text-[var(--t-danger)]"
                             >
                               ×
                             </button>
@@ -1271,7 +1278,7 @@ export function DashboardClient({
                   <button
                     type="submit"
                     disabled={savingSettings}
-                    className="bn-btn bn-btn-shimmer inline-flex w-full items-center justify-center gap-2 rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 disabled:opacity-60"
+                    className="bn-btn bn-btn-shimmer inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--t-hardware)] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#2a363a] disabled:opacity-60"
                   >
                     {savingSettings && <Loader2 className="h-4 w-4 animate-spin" />}
                     {savingSettings ? "Saving..." : "Save Settings"}
@@ -1279,22 +1286,22 @@ export function DashboardClient({
                 </form>
 
                 <div className="space-y-4">
-                  <div className="rounded-2xl border border-slate-200 bg-white p-5">
-                    <h3 className="text-sm font-semibold text-slate-900">
+                  <div className="bn-panel rounded-2xl p-5">
+                    <h3 className="text-sm font-semibold text-[var(--t-ink)]">
                       1-Line Embed Snippet
                     </h3>
-                    <p className="mt-1 text-xs text-slate-500">
-                      Paste before <code>&lt;/body&gt;</code> on any allowlisted
+                    <p className="mt-1 text-xs text-[var(--t-ink-muted)]">
+                      Paste before <code className="font-mono text-[var(--t-accent)]">&lt;/body&gt;</code> on any allowlisted
                       website. Dashboard styling changes reflect automatically.
                     </p>
-                    <pre className="mt-3 overflow-x-auto rounded-lg bg-slate-900 p-3 text-xs text-slate-100">
+                    <pre className="mt-3 overflow-x-auto rounded-lg bg-[var(--t-hardware)] p-3 font-mono text-xs text-[#d6ece9]">
                       <code>{embedSnippet}</code>
                     </pre>
                     <div className="mt-3 flex flex-wrap gap-2">
                       <button
                         type="button"
                         onClick={() => void copyToClipboard(embedSnippet, "snippet")}
-                        className="bn-btn bn-btn-shimmer inline-flex items-center gap-1.5 rounded-lg bg-[var(--pine)] px-3 py-1.5 text-xs font-medium text-white hover:bg-[var(--pine-hover)]"
+                        className="bn-btn bn-btn-shimmer inline-flex items-center gap-1.5 rounded-lg bg-[var(--t-accent)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--t-accent-hover)]"
                       >
                         {copiedSnippet ? (
                           <Check className="h-3.5 w-3.5" />
@@ -1306,10 +1313,10 @@ export function DashboardClient({
                       <button
                         type="button"
                         onClick={() => void copyToClipboard(standaloneUrl, "link")}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                        className="bn-btn inline-flex items-center gap-1.5 rounded-lg border border-[var(--t-line-strong)] bg-white px-3 py-1.5 text-xs font-medium text-[var(--t-ink)] hover:bg-[var(--t-surface-2)]"
                       >
                         {copiedLink ? (
-                          <Check className="h-3.5 w-3.5" />
+                          <Check className="h-3.5 w-3.5 text-[var(--t-accent)]" />
                         ) : (
                           <ExternalLink className="h-3.5 w-3.5" />
                         )}
@@ -1328,11 +1335,12 @@ export function DashboardClient({
                     </div>
                   </div>
 
-                  <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
-                    <div className="border-b border-slate-200 bg-slate-50 px-4 py-2 text-xs font-semibold text-slate-600">
-                      Live Preview
+                  <div className="bn-panel overflow-hidden rounded-2xl">
+                    <div className="flex items-center justify-between border-b border-[var(--t-hardware-line)] bg-[var(--t-hardware)] px-4 py-2 font-mono text-[11px] font-medium text-[#b4c4c6]">
+                      <span>LIVE PREVIEW</span>
+                      <span className="text-[#8ad6ce]">same-origin</span>
                     </div>
-                    <div className="h-[460px]">
+                    <div className="h-[460px] bg-white">
                       <iframe
                         key={previewKey}
                         src={`/embed/${encodeURIComponent(bot.public_bot_id)}`}
@@ -1348,23 +1356,23 @@ export function DashboardClient({
 
             {/* LEADS TAB */}
             {activeTab === "leads" && (
-              <div className="bn-tab-panel overflow-hidden rounded-2xl border border-slate-200 bg-white">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-5 py-3.5">
-                  <h2 className="text-sm font-semibold text-slate-900">
+              <div className="bn-panel bn-tab-panel overflow-hidden rounded-2xl">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--t-line)] bg-[var(--t-surface-2)] px-5 py-3.5">
+                  <h2 className="text-sm font-semibold text-[var(--t-ink)]">
                     Captured Leads ({leads.length})
                   </h2>
                   <button
                     type="button"
                     disabled={leads.length === 0}
                     onClick={handleExportLeadsCsv}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+                    className="bn-btn inline-flex items-center gap-1.5 rounded-lg border border-[var(--t-line-strong)] bg-white px-3 py-1.5 text-xs font-medium text-[var(--t-ink)] hover:bg-[var(--t-surface-3)] disabled:opacity-50"
                   >
                     <Download className="h-3.5 w-3.5" />
                     Export CSV
                   </button>
                 </div>
                 {leads.length === 0 ? (
-                  <div className="p-8 text-center text-sm text-slate-500">
+                  <div className="p-8 text-center text-sm text-[var(--t-ink-muted)]">
                     No leads captured yet. When your bot abstains on an
                     out-of-scope question, visitors can leave their email or phone
                     number here.
@@ -1372,24 +1380,24 @@ export function DashboardClient({
                 ) : (
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-sm">
-                      <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600">
+                      <thead className="border-b border-[var(--t-line)] bg-[var(--t-surface-2)] font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[var(--t-ink-muted)]">
                         <tr>
                           <th className="px-5 py-3">Contact</th>
                           <th className="px-5 py-3">Question</th>
                           <th className="px-5 py-3">Captured</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-100">
+                      <tbody className="divide-y divide-[var(--t-line)]">
                         {leads.map((lead) => (
-                          <tr key={lead.id}>
-                            <td className="px-5 py-3 font-medium text-slate-900">
+                          <tr key={lead.id} className="hover:bg-[var(--t-surface-2)]/70">
+                            <td className="px-5 py-3 font-medium text-[var(--t-ink)]">
                               {lead.contact}
                             </td>
-                            <td className="px-5 py-3 text-slate-600">
+                            <td className="px-5 py-3 text-[var(--t-ink-soft)]">
                               {lead.question || "—"}
                             </td>
                             <td
-                              className="whitespace-nowrap px-5 py-3 text-xs text-slate-500"
+                              className="whitespace-nowrap px-5 py-3 font-mono text-xs text-[var(--t-ink-muted)]"
                               suppressHydrationWarning
                             >
                               {new Date(lead.created_at).toLocaleString()}
@@ -1405,43 +1413,43 @@ export function DashboardClient({
 
             {/* UNANSWERED TAB */}
             {activeTab === "unanswered" && (
-              <div className="bn-tab-panel overflow-hidden rounded-2xl border border-slate-200 bg-white">
-                <div className="border-b border-slate-200 px-5 py-3.5">
-                  <h2 className="text-sm font-semibold text-slate-900">
+              <div className="bn-panel bn-tab-panel overflow-hidden rounded-2xl">
+                <div className="border-b border-[var(--t-line)] bg-[var(--t-surface-2)] px-5 py-3.5">
+                  <h2 className="text-sm font-semibold text-[var(--t-ink)]">
                     Missed Questions ({unansweredLogs.length})
                   </h2>
-                  <p className="mt-0.5 text-xs text-slate-500">
+                  <p className="mt-0.5 text-xs text-[var(--t-ink-muted)]">
                     Questions the bot could not answer from your PDF. Add these
                     details to your file so it can reply next time.
                   </p>
                 </div>
                 {unansweredLogs.length === 0 ? (
-                  <div className="p-8 text-center text-sm text-slate-500">
+                  <div className="p-8 text-center text-sm text-[var(--t-ink-muted)]">
                     No missed questions yet.
                   </div>
                 ) : (
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-sm">
-                      <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600">
+                      <thead className="border-b border-[var(--t-line)] bg-[var(--t-surface-2)] font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[var(--t-ink-muted)]">
                         <tr>
                           <th className="px-5 py-3">Question</th>
                           <th className="px-5 py-3">Top Similarity</th>
                           <th className="px-5 py-3">Logged</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-100">
+                      <tbody className="divide-y divide-[var(--t-line)]">
                         {unansweredLogs.map((log) => (
-                          <tr key={log.id}>
-                            <td className="px-5 py-3 text-slate-900">
+                          <tr key={log.id} className="hover:bg-[var(--t-surface-2)]/70">
+                            <td className="px-5 py-3 text-[var(--t-ink)]">
                               {log.question}
                             </td>
-                            <td className="px-5 py-3 font-mono text-xs text-slate-600">
+                            <td className="px-5 py-3 font-mono text-xs text-[var(--t-accent)]">
                               {typeof log.top_similarity === "number"
                                 ? log.top_similarity.toFixed(3)
                                 : "n/a"}
                             </td>
                             <td
-                              className="whitespace-nowrap px-5 py-3 text-xs text-slate-500"
+                              className="whitespace-nowrap px-5 py-3 font-mono text-xs text-[var(--t-ink-muted)]"
                               suppressHydrationWarning
                             >
                               {new Date(log.created_at).toLocaleString()}
